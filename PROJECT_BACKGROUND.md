@@ -474,6 +474,12 @@ PDFs and reading notes live in [resources/](resources/README.md).
 - Waveshare, *BME280 Environmental Sensor* board schematic, undated. Reviewed 2026-11-17. The ambient sensor board's
   header, pull-ups and level translator. Notes:
   [resources/notes/WaveshareBME280.md](resources/notes/WaveshareBME280.md).
+- G. Parodo, G. Moffa, A. Silvestri, L. Sorrentino, G. Testa, S. Turchetta, "Influence of Surface Treatments on the
+  Pull-Off Performance of Adhesively Bonded Polylactic Acid (PLA) Specimens Manufactured by Fused Deposition
+  Modeling (FDM)," *Materials* 18(17), 3965, 2025. Reviewed 2026-11-30 from the publisher's web page (no PDF). Epoxy
+  on printed PLA in pull-off: about 5.6 MPa untreated, above 8.5 MPa after an isopropyl-alcohol wipe, 3.5 MPa after
+  acetone; behind the gluing method of [D-033](DECISIONS.md). Owner check pending. Notes:
+  [resources/notes/Parodo2025.md](resources/notes/Parodo2025.md).
 
 ### Not yet reviewed
 

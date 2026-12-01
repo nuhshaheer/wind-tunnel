@@ -1,6 +1,8 @@
 # Dimension sheet: flanges, bolted joints and the glued corner pieces (drawing items 95–98)
 
-**Status: Proposed (agent, 2026-11-26)** unless marked otherwise. These build on decisions that are already Accepted:
+**Status: Proposed (agent, 2026-11-26)** unless marked otherwise. **The corner pieces' joining method is Accepted
+(D-033, 2026-11-30): a printed tongue and groove, glued with epoxy (J-B Weld ClearWeld, bought by the owner); its
+sizes are Proposed.** These build on decisions that are already Accepted:
 bolted flanges with M3 screws into brass heat-set inserts and foam tape between the faces (D-013), the 250 mm settling
 chamber (D-022), and the four-corner-piece split (D-023). The hole sizes are only starting values: the
 [test coupons](coupons.md) set the real ones. All dimensions are in mm.
@@ -33,7 +35,7 @@ Positions are measured from the section's centre line, across the flow.
 | Joint | Where | Inside | Flange outside | Bolt square (centres) | Bolts | Spacing |
 |---|---|---|---|---|---|---|
 | **J250** | diffuser exit → settling chamber, between chamber sections, chamber → contraction | 250 | 280 | 268 | **12:** four corners (±134, ±134), and two per side at ±45 from the middle: (±45, ±134), (±134, ±45) | 89–90 |
-| **J220** | contraction inlet ring → one-piece contraction, at x = 82 | 219.7 | 249.7 | none | **Glued, no bolts ([D-032](../../DECISIONS.md), owner, 2026-11-27):** both flanges 6 thick, 4 filament pins in Ø2.0 × 5 holes at the corners (±118.85, ±118.85). The bolted pattern first proposed here (12 on a 237.7 square) could not be assembled; see "Screw room" below | — |
+| **J220** | contraction inlet ring → one-piece contraction, at x = 82 | 219.7 | 249.7 | none | **Glued, no bolts ([D-032](../../DECISIONS.md), owner, 2026-11-27):** both flanges 6 thick, 4 filament pins in Ø2.0 × 5 holes at the corners (±118.85, ±118.85), slow two-part epoxy (D-033). The bolted pattern first proposed here (12 on a 237.7 square) could not be assembled; see "Screw room" below | — |
 | **J100** | contraction exit → test section | 100 | 130 | 118 | **8:** four corners (±59, ±59) and the middle of each side (0, ±59), (±59, 0) | 59 |
 
 - **No bolt in the middle of a side on a split section:** that is where the glued seam is. With bolts at ±45 the seam
@@ -104,21 +106,56 @@ downstream, so behind D1's screw flange the wall narrows away from the bolt line
   chamfer, from the wall out to the flange edge (12 out, 12 down), so it prints without supports. Nothing sits on that
   underside.
 - **Length:** a piece can be up to about 250 long (the bed height is 256).
-- **Joining:**
-  - In each seam face, drill two Ø1.9–2.0 holes, 6 deep, in each flange. Short pieces of 1.75 mm filament go in these
-    as pins, four per seam. **Positions (Proposed, agent, 2026-11-26):** at mid-thickness of the flange, 130 and 136
-    from the section's centre line (2 and 8 beyond the wall's outside). That leaves 4 of plastic to the inside face
-    and 3 to the flange edge. Model them at `pin_d`; the horizontal holes print slightly oval, so run the drill through
-    them after printing.
-  - Glue the whole seam with 5-minute epoxy, which fills gaps and gives time to line things up.
-  - Glue with the four screw-flange faces down on a flat surface, so they end up in one plane.
-  - Check the insert-flange face with a straightedge, then sand the inside seam flush (220 → 400 grit).
+- **Joining: a printed tongue and groove, glued with epoxy ([D-033](../../DECISIONS.md), owner, 2026-11-30; glue
+  bought 2026-11-30).**
+  - **Tongue on one seam face, groove on the other, at the same end of every piece.** The four pieces stay identical
+    (one model, printed four times), every seam gets one tongue and one groove, and a piece put in the wrong way
+    meets tongue against tongue and won't close.
+  - **Sizes (Proposed, agent, 2026-11-30; coupon C5):** tongue `tongue_w` 1.0 wide, standing `tongue_out` 1.5 out of
+    the face, from 1.0 to 2.0 out from the inside face. Groove `groove_w` 1.3 wide and `groove_depth` 1.8 deep, from
+    0.85 to 2.15. That leaves 0.15 each side and 0.3 at the tip for the epoxy, and 0.85 of plastic beside the groove:
+    two lines from a 0.4 mm nozzle, the joint's weak point. Both run the full length of the seam, through the flanges,
+    from the bed to the top as printed, so they need no supports and no drilling.
+  - **Drawing it in Fusion:** on one seam face, sketch a rectangle 1.0 wide, 1.0 out from the inside edge, bottom to
+    top; extrude it 1.5 outward (Join). On the other seam face, a rectangle 1.3 wide, 0.85 out from the inside edge;
+    extrude it 1.8 into the piece (Cut). On the curved pieces (inlet ring, D2), project the face's inside edge and offset
+    it (1.0 and 2.0 for the tongue, 0.85 and 2.15 for the groove), joining the ends with short lines. C3's mist-port
+    piece is its own model: give it the tongue on the same end as the other three.
+  - **Glue: J-B Weld ClearWeld 5 Minute Epoxy** (owner, bought 2026-11-30: 50112-2, two 25 ml syringes). The package
+    gives: sets in 5 minutes, cures in 1 hour, 3900 psi, dries clear, gap filling, most plastics. About 10–15 ml for
+    every seam and the joint at 82, with mixing waste (estimate), so the two syringes are plenty.
+    - **Five minutes is the limit, so first (Proposed, agent):** rehearse the halves step dry with a stopwatch: coat four
+      faces, close, tape, check both diagonals. Under about 4 minutes is fine. Rehearse the joint at 82 the same way.
+      Then glue the two C5 slices with ClearWeld as the real test.
+    - **If a rehearsal is too slow,** use a slow epoxy for that step, for example J-B Weld Original (sets in 4–6 h; a
+      thick paste, so check on C5 that the tongue still goes fully in). Devcon 2 Ton (working time 8–12 min, ITW data
+      sheet) was the first suggestion but was hard to find on Amazon (2026-11-30).
+    - **Not:** foaming polyurethane glue (Gorilla Glue's original), super glue, or J-B Weld 50133 Plastic Bonder (a
+      two-part urethane; the owner chose epoxy).
+  - **Gluing, in order (Proposed, agent, 2026-11-30):**
+    1. Dry-fit the four pieces with tape on a flat surface: flanges flat, inside seams flush to a fingernail. Shave off
+       any lip along the bottom edge, where the first layers spread.
+    2. Wipe the seam faces with 99 % isopropyl alcohol and let them dry; no acetone, and don't touch them after
+       ([Parodo2025 notes](../../resources/notes/Parodo2025.md)).
+    3. Cover the flat surface with packing tape or baking paper so squeeze-out can't stick the part down. Gloves on
+       (epoxy can cause a skin allergy), window open.
+    4. **Glue two pairs first, then the two halves.** The last piece can't be added to the other three, because its two
+       seams would close in two directions at once and the tongues block that. Mix a fresh small batch for each step.
+       Thin coat on both faces, then push the tongues fully home first, within about 2 minutes of mixing: that part
+       can't wait. Screw-flange faces down on the surface so they end up in one plane, tape across the outside, and
+       wipe the squeeze-out off the inside with an alcohol-damp paper towel while it is still soft.
+    5. After step 2, the two inside diagonals should match (353.6 for the 250 square). Leave it 24 hours before bolting or
+       sanding.
+    6. Check the insert-flange face with a straightedge, then sand the inside seam flush (220 → 400 grit).
+  - **Replaced (2026-11-26 plan, Proposed, superseded by D-033):** two Ø1.9–2.0 holes 6 deep in each flange of each
+    seam face, at 130 and 136 from the centre line, holding 1.75 mm filament pins (four per seam), glued with 5-minute
+    epoxy. This stays the fallback if coupon C5 fails, with the pins glued into one face first so it is the male face.
 - **The S-tap section:** each piece carries one tap about 20 from its seam, at the S station's position along the
   chamber. The boss and the drilling are as tested on coupon C4.
 
 ## Still open
 
-1. **Hole sizes:** from coupons C1 and C2.
+1. **Hole sizes:** from coupons C1 and C2; **the tongue-and-groove fit** from coupon C5.
 2. **The settling chamber's sections and the screen joints** (settling-chamber sheet, next), with the S ring's position:
    after the last screen (Barlow1999 notes) and at least about 70 before the contraction (Morel1975 notes). So the last
    screen sits at least about 100 before the contraction (Proposed).

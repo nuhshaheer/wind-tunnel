@@ -1,6 +1,6 @@
 # Buy List
 
-**Last updated:** 2026-11-22 (§5: the airspeed method confirmed and the probe's angle tolerance corrected from
+**Last updated:** 2026-12-01 (§2: the epoxy for the glued seams bought, J-B Weld ClearWeld, D-033); 2026-11-30 (§2: an epoxy for the glued seams); 2026-11-22 (§5: the airspeed method confirmed and the probe's angle tolerance corrected from
 Barlow1999); 2026-11-19 (§9: the weight set actually bought and the school balance; EXP-001)
 
 **2026-11-17: the owner reports that every part ordered on 2026-11-09/10 has arrived.** Read each **Ordered** status
@@ -132,7 +132,8 @@ Notes:
 | Screws, nuts, washers | An M3 and M4 assortment (stainless) for joining segments and at the balance; ~~a small **brass** M3 set for anything near the balance~~ | 1 | about $10–15 + $8–10 (typical, not checked) | Hardware store, Amazon | Now | **Stainless assortment ordered** (owner, reported 2026-11-09). **Brass set dropped** (agent, 2026-11-09): stainless is fine at the balance too (§4, magnets note) |
 | Gasket for joints | The foam tape from §4, between bolted flanges | | | | | §4 |
 | Sealant | Clear silicone, for joints that never come apart | 1 tube | about $6 (typical, not checked) | Hardware store | After sizing | Unknown |
-| Glue | Super glue and 5-minute epoxy (brass stubs into printed walls, small repairs). Neither bonds the Delrin balls (§6) | 1 each | about $5–10 each (typical, not checked) | Hardware store | Now | Unknown (may be in the house) |
+| Glue | Super glue (brass stubs into printed walls, magnets, screens on their frames, small repairs). Does not bond the Delrin balls (§6) | 1 | about $5–10 (typical, not checked) | Hardware store | Now | Unknown (may be in the house) |
+| Epoxy for the glued seams | **J-B Weld ClearWeld 5 Minute Epoxy, 50112-2 (bought by the owner 2026-11-30, Amazon)**: sets in 5 min, cures in 1 h, 3900 psi, dries clear (package). For every glued seam of the corner pieces and the joint at 82 (D-033). About 10–15 ml in all with mixing waste (estimate). Rehearse each glue-up dry with a stopwatch first; if too slow, a slow epoxy for that step (for example J-B Weld Original, sets in 4–6 h). Not foaming polyurethane glue, super glue or J-B Weld 50133 (a urethane). Does not bond the Delrin balls (§6) | 2 × 25 ml | $11.38 the pair (Amazon listing, 2026-11-30) | Amazon | Before gluing coupon C5 | Ordered (2026-11-30, owner) |
 | Contraction finish | Sandpaper, 220–600 grit; optional filler primer spray, for a smooth inside on the contraction | 1 set | about $10–15 (typical, not checked) | Hardware store | After sizing | **Ordered** (reported 2026-11-10): wet/dry, 220–600 grit (owner) |
 | Base | **Printed feet under each section instead of a plywood board** (owner, 2026-11-09). The bolted, pinned box sections keep themselves in line; the balance module mounts to the test-section frame. The fan stands apart on its own feet | | filament | Printed | After sizing | Printed |
 | Rubber pads | Under the printed feet, so the tunnel sits steady and table vibration is damped. Pads cut from the spare neoprene (§1) also work | 6–8 | covered | Hardware store | After sizing | **Covered by the 20-pack of bumper feet chosen for the fan stand (§1; owner, 2026-11-09)** |

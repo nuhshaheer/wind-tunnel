@@ -32,7 +32,8 @@ Owner tasks are physical or account actions that an agent cannot do.
       2 pin holes), glued at 82 with 4 filament pins ([D-032](DECISIONS.md)).
 
     Drawn, not exported: screen 12a's frame. Next:
-    - the corner-piece cuts, with filament-pin holes in the seam faces: C2 first (simplest), then C1, C3 (its
+    - the corner-piece cuts, with the tongue and groove in the seam faces ([D-033](DECISIONS.md); sizes and Fusion
+      steps in the [flange sheet](cad/sizing/flanges.md#the-corner-pieces-d-023)): C2 first (simplest), then C1, C3 (its
       mist-port piece is its own model) and the contraction's inlet ring;
     - the diffuser cut at the middle of its curve: 87.5 from the curve's start, 95.5 from the round flange's face.
       Flanges go around the wall there with no straight length added; D2's insert flange gets the chamfer, D1's screw
@@ -84,7 +85,8 @@ Owner tasks are physical or account actions that an agent cannot do.
     SDP810-125PA** (owner), the ±125 Pa part;
   - **filament on hand:** PLA (4 kg black arrived by 2026-11-17; the tunnel needs roughly 3–4 kg in all) and PETG-CF (the loaded
     parts need roughly 0.5–1 kg; buy plain PETG only if less is left);
-  - which **"check house" items** are at home: power strip, sealant, super glue and epoxy, heat-shrink, solder, steel
+  - which **"check house" items** are at home: power strip, sealant, super glue, ~~an epoxy for the glued
+    seams~~ (**bought 2026-11-30: J-B Weld ClearWeld 5 Minute Epoxy**, D-033), heat-shrink, solder, steel
     rule, files, hacksaw, tin snips;
   - ~~what the school lab balance reads to~~ **answered 2026-11-19: 0.01 g** (CGOLDENWALL HZ50002B, 5000 g; owner);
   - ~~which CAD program you use~~ **answered 2026-11-17: Fusion 360** (owner; note on D-017);
@@ -94,9 +96,11 @@ Owner tasks are physical or account actions that an agent cannot do.
   **Every ordered part arrived by 2026-11-17** (owner); [docs/shopping_list.md](docs/shopping_list.md) is marked "Got
   it". Now do each arrival check (P2). Outcome: each part On hand in the buy list, PROJECT_STATUS §3 and docs/experimental_setup.md, with part numbers.
   Verify: no "Ordered" row left once the parcels are in, and the sizing inputs above recorded.
-- [ ] **Owner: check the values the agent read from four documents** (2026-11-08 and 2026-11-17): the checklists at
+- [ ] **Owner: check the values the agent read from five documents** (2026-11-08, 2026-11-17 and 2026-11-30): the checklists at
   the end of [resources/notes/SDP8xx.md](resources/notes/SDP8xx.md), [Sensirion2024.md](resources/notes/Sensirion2024.md),
-  [TAL221.md](resources/notes/TAL221.md) and [WaveshareBME280.md](resources/notes/WaveshareBME280.md) (added 2026-11-17). Verify: each notes file's "owner check pending" removed, or the error
+  [TAL221.md](resources/notes/TAL221.md), [WaveshareBME280.md](resources/notes/WaveshareBME280.md) (added 2026-11-17) and
+  [Parodo2025.md](resources/notes/Parodo2025.md) (added 2026-11-30: the four pull-off strengths, the epoxy and its 60 °C
+  post-cure, and whether the Conclusions really call acetone the strongest; on the MDPI page). Verify: each notes file's "owner check pending" removed, or the error
   corrected.
 - [ ] **Owner: finish the parts-on-hand list.** Recorded: the ECE kit, a multimeter, a soldering station, a bench
   power supply and a workbench (2026-11-01). Also recorded, 2026-11-08/09:
@@ -719,3 +723,11 @@ Owner tasks are physical or account actions that an agent cannot do.
 - [x] 2026-11-27: **The contraction drawn and checked** in two parts, its inside within 0.029 mm of the equation. The
   J220 screws could not be assembled behind the sloping wall; the owner chose a glued joint ([D-032](DECISIONS.md);
   [session log](docs/sessions/2026-11-27-cad-checker-c2-c3-contraction.md)).
+- [x] 2026-11-27: Owner committed and pushed the CAD-checker session as `81e1b2a`; `/catchup` confirmed `UP_TO_DATE`
+  ([session log](docs/sessions/2026-11-30-corner-seam-gluing.md)).
+- [x] 2026-11-30: **How the corner pieces are glued, decided** ([D-033](DECISIONS.md), owner): a printed tongue and
+  groove in every corner-piece seam instead of filament pins, and a slow (20–30 min) two-part epoxy for every glued
+  joint, including the joint at 82. The owner then bought J-B Weld ClearWeld, a 5-minute epoxy (note on D-033,
+  2026-12-01). Sizes Proposed until coupon C5. Verified as documentation only: the flange sheet,
+  coupon C5, the sizing parameters, the buy and shopping lists and the register updated; `check_docs.py` 0 failures
+  ([session log](docs/sessions/2026-11-30-corner-seam-gluing.md)).

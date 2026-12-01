@@ -8,7 +8,7 @@ Proposed, Tentative, Accepted or TBD. Exported models go in `cad/`, not here.
 | Part | Sheet | Files | Status |
 |---|---|---|---|
 | Contraction (item 30) | [contraction.md](contraction.md) | `contraction.py` → `contraction_wall_fusion_cm.csv`, `contraction_wall_mm.csv` | Inside shape (D-022) and split (D-023) Accepted, 2026-11-26; flanges Proposed |
-| Flanges, bolted joints, glued corner pieces (items 95–98) | [flanges.md](flanges.md) | | Split Accepted (D-023); flange sizes and bolt patterns Proposed, 2026-11-26 |
+| Flanges, bolted joints, glued corner pieces (items 95–98) | [flanges.md](flanges.md) | | Split Accepted (D-023); joining Accepted (D-033, 2026-11-30: tongue and groove, epoxy; J-B Weld ClearWeld bought); flange sizes, bolt patterns and tongue-and-groove sizes Proposed |
 | Fan inlet ring and diffuser (items 10–13) | [diffuser.md](diffuser.md) | `profiles.py` → `diffuser_rail_flats_cm.csv`, `diffuser_rail_diagonal_cm.csv`, `profiles_mm.csv` | Screens and length Accepted (D-026); shape Proposed |
 | Settling chamber, honeycomb, S taps (items 20–24) | [settling_chamber.md](settling_chamber.md) | | Spacing Accepted (D-027); details Proposed |
 | Test section (items 40–49) | [test_section.md](test_section.md) | | Layout, window and taps Accepted (D-024, 2026-11-26); details Proposed |
@@ -39,8 +39,14 @@ sheets' starting values. The coupon named beside each one replaces it.
 | `ins_hole_d` | 4.0 | hole for the M3 × 5 heat-set inserts | coupon C1 |
 | `ins_hole_depth` | 6 | its depth | coupon C1 |
 | `clr_d` | 3.4 | M3 clearance hole | coupon C2 |
-| `pin_d` | 2.0 | holes for the 1.75 mm filament pins in the seam faces | coupon C5 |
-| `pin_depth` | 6 | their depth | coupon C5 |
+| `pin_d` | 2.0 | holes for the 1.75 mm filament pins at the glued joint at 82 (J220, D-032) | coupon C5 |
+| `pin_depth` | 5 | their depth (J220). The corner-piece seams use the tongue and groove below instead of pins (D-033) | coupon C5 |
+| `tongue_w` | 1.0 | tongue in one seam face of each corner piece, full length (D-033) | coupon C5 |
+| `tongue_out` | 1.5 | how far it stands out of the face | coupon C5 |
+| `tongue_off` | 1.0 | from the inside face to the tongue (so it spans 1.0 to 2.0) | coupon C5 |
+| `groove_w` | 1.3 | groove in the other seam face (0.15 clearance each side) | coupon C5 |
+| `groove_depth` | 1.8 | its depth (0.3 at the tip for epoxy) | coupon C5 |
+| `groove_off` | 0.85 | from the inside face to the groove (so it spans 0.85 to 2.15) | coupon C5 |
 | `mag_d` | 8.3 | pocket for the 8 × 2 magnets | coupon C3 |
 | `mag_depth` | 2.2 | its depth | coupon C3 |
 | `tap_sock_d` | 3.3 | socket for the 1/8 in brass tap stub | coupon C4 |

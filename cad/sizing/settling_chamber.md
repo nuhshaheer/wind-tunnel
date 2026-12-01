@@ -91,7 +91,7 @@ is needed. Recalibrate S − E with the grid in (Proposed).
 - **C1 as drawn** (owner, exported 2026-11-26, checked by the agent): one body, 125 long, 250 inside, 3 wall, the 8 insert
   flange with 12 × Ø4.0 × 6 deep holes and the 45° chamfer under it (12 × 12), the 6 screw flange with 12 × Ø3.4
   through, the four corner blocks at x = 17–25. Its insert holes line up with the diffuser's exit flange. Still to
-  do: cut it into four corner pieces with the pin holes.
+  do: cut it into four corner pieces with the tongue and groove in the seams (D-033).
 - **The S-tap boss clears the chamfer by about 1 mm.** In section C3 the insert flange (8) and its chamfer (12) take the
   first 20 along the wall from the x = 175 joint face. A Ø8 boss centred at x = 200 (25 into the section) starts at 21.
   Check it in the CAD, or let the boss merge into the chamfer. **As drawn: 1 mm clear** (2026-11-27).
@@ -101,7 +101,7 @@ is needed. Recalibrate S − E with the grid in (Proposed).
 - **C3 as drawn** (owner, exported 2026-11-27, three rounds): one body, 280 × 280 × 100, flanges as C2, back holes
   Ø3.4 (first drawn Ø3.2), four S taps as above (first one only, with a Ø6 boss and a Ø4.15 socket) and the mist port
   as above (first a solid Ø6 stub; in the second round one tap boss was a separate body, joined with Combine). Its
-  insert holes line up with C2's (offset 0.000). Still to do for C1–C3: cut into corner pieces with the seam pin holes.
+  insert holes line up with C2's (offset 0.000). Still to do for C1–C3: cut into corner pieces with the tongue and groove in the seams (D-033).
 
 ## Length
 

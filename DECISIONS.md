@@ -693,6 +693,9 @@ Template:
   (D-032). In C3 the mist port sits on one corner piece only (owner: one port, on the camera-side piece), so that piece
   is its own model; the other three stay identical. C1–C3 and the contraction's inlet ring are drawn whole; the cut into
   corner pieces is still to be drawn.
+- **Note, 2026-11-30:** the gluing method is decided ([D-033](#d-033-corner-piece-seams-a-printed-tongue-and-groove-glued-with-a-slow-two-part-epoxy)):
+  a printed tongue and groove in the seam faces instead of filament pins, glued with a slow (20–30 min) two-part epoxy.
+  The flange sizes, bolt patterns and the S ring's position stay Proposed.
 
 ## D-024: Test section 310 mm long in two prints; one clear window and one black printed wall; E and M tap positions
 
@@ -926,3 +929,74 @@ Template:
   [cad/sizing/contraction.md](cad/sizing/contraction.md).
 - Status: Accepted (owner, 2026-11-27). Replaces, for this one joint, D-013's bolted flange and the flange sheet's J220
   bolt pattern. The pin and hole sizes are Proposed (coupon C5).
+- **Note, 2026-11-30:** glued with a slow (20–30 min) two-part epoxy instead of 5-minute epoxy (D-033): the 249.7 mm
+  flange faces take about 14,000 mm² of glue, too much to coat and line up in a few minutes. The four filament pins stay.
+- **Note, 2026-12-01:** the owner bought J-B Weld ClearWeld, a 5-minute epoxy, for every glued joint (D-033's note of
+  2026-12-01). This joint is the largest, so rehearse it dry with a stopwatch first; if that is too slow, glue this
+  joint with a slow epoxy (for example J-B Weld Original, which sets in 4–6 h).
+
+## D-033: Corner-piece seams: a printed tongue and groove, glued with a slow two-part epoxy
+
+- Date: 2026-11-30
+- Question: Is glue strong enough for the corner pieces (D-023), which glue should it be, and how do the pieces line
+  up? The flange sheet (Proposed, 2026-11-26) put 1.75 mm filament pins in drilled Ø2.0 holes, two in each flange of
+  each seam face, and named 5-minute epoxy, as D-032 did for the joint at 82. The owner asked for a male and female
+  feature on each side of a piece that also locks its orientation.
+- Decision (owner: "B and the slow epoxy, record it"; option B on the page below):
+  - Every corner piece carries a printed **tongue** on one seam face and a **groove** on the other, at the same end of
+    every piece. The four pieces stay identical (one model printed four times), every seam gets one tongue and one
+    groove, and a piece put in the wrong way meets tongue against tongue and does not close. Both run the full length
+    of the seam, from the bed to the top as printed. They replace the filament pins in the corner-piece seams. The
+    filament pins of the joint at 82 (D-032) stay.
+  - Every glued joint (the corner-piece seams and the joint at 82) uses a **slow two-part epoxy that sets in about
+    20–30 minutes** (for example Loctite Epoxy Plastic Bonder or Devcon 2 Ton), not 5-minute epoxy.
+- Sizes (Proposed, agent, 2026-11-30; settled by coupon C5): tongue 1.0 wide and 1.5 out of the face, from 1.0 to 2.0
+  out from the inside face; groove 1.3 wide and 1.8 deep, from 0.85 to 2.15. That leaves 0.15 each side and 0.3 at
+  the tip for the epoxy, and 0.85 of plastic (two lines from a 0.4 mm nozzle) on each side of the groove.
+- Consequences (geometry, not a choice): glue in two steps, two pairs and then the two halves. The last piece cannot
+  be added to the other three, because its two seams would close in two directions at once and the tongues block
+  that. Gluing procedure in [cad/sizing/flanges.md](cad/sizing/flanges.md) ("The corner pieces"), Proposed.
+- Rationale (estimates, agent, 2026-11-30):
+  - Strength: the air (about 100 Pa inside at 13 m/s) puts at most about 0.5 MPa on a seam's glue, treating the
+    250 mm wall as a simply supported plank. The foam tape between two bolts 90 mm apart puts at most about 1.4 MPa
+    on it, treating the 6 mm flange alone. Epoxy on printed PLA held about 5.6 MPa untreated, about 8.5 MPa after an
+    isopropyl alcohol wipe, about 6 MPa sanded and about 3.5 MPa after acetone, in a pull-off test
+    ([Parodo2025 notes](resources/notes/Parodo2025.md); one study). That is at least about four times the margin.
+  - Tongue and groove over pins: no drilling (the pins need 160 holes drilled out and 80 pins across the 20 corner
+    pieces of C1, C2, C3, D2 and the inlet ring). It lines up the inside faces along the whole seam, not only at the
+    flanges. It prints without supports, because it runs along the print's height. The orientation lock comes built
+    in. Its weak point is the 0.85 mm of plastic beside the groove, hence the C5 test.
+  - Slow epoxy: time to coat a seam, line it up and wipe the squeeze-out off the inside. Fine Homebuilding notes slow
+    epoxy is usually a little stronger as well.
+- Alternatives considered: **A**, the flange sheet's filament pins, glued into one face first to make it the male
+  face (kept as the fallback if C5 fails); printed pegs (the owner's idea of 2026-11-27, rejected in D-032: weak and
+  hard to fit); 5-minute epoxy (too little working time); super glue (sets in seconds, fills no gaps, brittle);
+  foaming polyurethane glue (swells and pushes parts apart).
+- Evidence / source: the owner's private page "Gluing the Corner Pieces"
+  (https://claude.ai/artifact/Lmf18f5T2Bmvg5LxAz6HUX), with to-scale drawings of both options, the estimates and the web
+  sources (glue guides by Snapmaker and Qidi, an Instructables glue test, Hackaday 2023 on fins and slots, DigiKey
+  Maker.io on keys in split prints, Fine Homebuilding on slow and quick epoxy, epoxy listings of 2026-11-30);
+  [Parodo2025 notes](resources/notes/Parodo2025.md); the [2026-11-30 session log](docs/sessions/2026-11-30-corner-seam-gluing.md).
+- Status: Accepted (owner, 2026-11-30) for the tongue and groove; **the glue is J-B Weld ClearWeld, a 5-minute epoxy**
+  (bought by the owner 2026-11-30, recorded 2026-12-01; note below), used after a timed dry rehearsal and the C5 glue
+  test. Earlier wording: Accepted (owner, 2026-11-30) for the tongue and groove and the slow epoxy. The sizes are
+  Proposed (coupon C5). Supersedes, for the corner-piece seams, the flange sheet's filament pins and its 5-minute epoxy (both Proposed);
+  changes D-032's epoxy (note there).
+- **Note, 2026-11-30 (later the same day):** the example "Loctite Epoxy Plastic Bonder" above is wrong. Loctite sells
+  item 1360788 as "Epoxy Plastic" and "Plastic Bonder", and its data sheet (revision 2018-04-26) gives a gel time of
+  4–10 minutes: a 5-minute epoxy. The suggested glue is now Devcon 2 Ton (25 ml, item 14310): an epoxy, working time
+  8–12 min and fixture 30–35 min at 23 °C, full cure 16 h (ITW data sheet, version 5, 07/2025). The owner also
+  considered J-B Weld KwikWeld (sets in 6 min) and J-B Weld 50133 Plastic Bonder (a two-part urethane, sets in 15 min)
+  and kept epoxy, as less likely to be a risk to the thin PLA (owner, 2026-11-30). The decision is unchanged: a slow
+  two-part epoxy. Details in the [flange sheet](cad/sizing/flanges.md#the-corner-pieces-d-023).
+- **Note, 2026-12-01: the glue bought is a 5-minute epoxy, not a slow one.** Devcon 2 Ton was hard to find on Amazon
+  (its 25 ml listing showed as unavailable, 2026-11-30). The owner asked whether J-B Weld would work if they were quick;
+  the agent's answer was yes, since any epoxy is several times stronger than the seams need, and the only risk is time
+  at the halves step and the joint at 82. Gorilla's epoxies were also compared (Gorilla Epoxy sets in 5 min, Epoxy
+  Ultimate in 10; Gorilla Glue's foaming original and super glue are unsuitable). The owner bought **J-B Weld ClearWeld 5
+  Minute Epoxy, 50112-2, two 25 ml syringes** (Amazon, 2026-11-30, $11.38 listed; owner's screenshot). The package
+  gives: set 5 minutes, cures in 1 hour, 3900 psi, dries clear, gap filling, most plastics. Conditions (Proposed,
+  agent): rehearse the halves step and the joint at 82 dry with a stopwatch (under about 4 minutes is fine), mix a fresh
+  batch for each step, push the tongues home within about 2 minutes of mixing, and glue the two C5 slices with it
+  first. If a rehearsal is too slow, use a slow epoxy for that step (for example J-B Weld Original). Procedure in the
+  [flange sheet](cad/sizing/flanges.md#the-corner-pieces-d-023).

@@ -111,7 +111,8 @@ left. Fit the hardened-steel nozzle before printing PETG-CF.
 |---|---|---|---|---|
 | Power strip, UL or ETL listed, lighted on/off switch | 1 | $16–27 | | Check house |
 | Clear silicone sealant | 1 tube | ~$6 | | Check house |
-| Super glue and 5-minute epoxy | 1 each | ~$5–10 each | | Check house |
+| Super glue | 1 | ~$5–10 | | Check house |
+| **Epoxy: J-B Weld ClearWeld 5 Minute Epoxy, 50112-2**, 2 × 25 ml (sets in 5 min: rehearse each glue-up with a stopwatch first). For the glued seams (D-033) | 1 pack of 2 | $11.38 | Amazon | **Ordered** (2026-11-30) |
 | Rubber pads under the tunnel's feet | 6–8 | | | Covered by the 20-pack of bumper feet (above) |
 | Hook-up wire, **24 AWG stranded, silicone, about 6 colours**: TUOFENG, 6 colours × 30 ft, tinned copper. No solid wire needed: the ECE kit's jumpers cover the breadboard | 1 set | $15.79 | [Amazon search](https://www.amazon.com/s?k=TUOFENG+24+AWG+stranded+silicone+wire+6+colors) | **Got it** (2026-11-17); ordered (2026-11-09) |
 | Heat-shrink tubing | 1 assortment | ~$5–8 | | Check house |
