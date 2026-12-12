@@ -43,7 +43,7 @@ also supply the shield PCB's pins: P1–P7 to the Mega (five 1 × 8, one 1 × 10
 rows) and J1–J3 (4, 4 and 5 pins), 99 pins in all, which should fit within the set (the male/female split is not
 counted; [D-020](../DECISIONS.md)) | 40 strips | $10 | [Amazon search](https://www.amazon.com/s?k=male+female+header+strip+assortment+2.54mm) | **Got it** (2026-11-17); ordered (2026-11-10) |
 | 4-core cable, shielded if possible. **Maybe not needed:** four colours of the TUOFENG hook-up wire twisted together with the hand drill do the same job | ~3 m | ~$5–10 | [Amazon search](https://www.amazon.com/s?k=4+conductor+shielded+cable+24awg) | Maybe |
-| **Sensor shield PCB** (the owner's KiCad design, `PCB/arduino_shield/`, [D-020](../DECISIONS.md)): JLCPCB order Y6-12005915A, 2 layers, 101.6 × 53.34 mm, 1.6 mm, green, **OSP finish** (keep sealed until soldering), flying-probe test; build 2 days, shipping 8–10 days | 5 boards | not recorded | JLCPCB | **Ordered** (2026-11-26); arrival about 6–8 December (estimate) |
+| **Sensor shield PCB** (the owner's KiCad design, `PCB/arduino_shield/`, [D-020](../DECISIONS.md)): JLCPCB order Y6-12005915A, 2 layers, 101.6 × 53.34 mm, 1.6 mm, green, **OSP finish** (keep sealed until soldering), flying-probe test; build 2 days, shipping 8–10 days | 5 boards | not recorded | JLCPCB | **Got it** (received by 2026-12-12, date not recorded; one board assembled and tested 2026-12-12) |
 
 ## Hardware store
 
@@ -100,10 +100,10 @@ left. Fit the hardened-steel nozzle before printing PETG-CF.
 
 | Item | Qty | Price | Link | Status |
 |---|---|---|---|---|
-| **Heat-set insert tip with an M3 size, Hakko T18 series** (fits the FX-888DX). Presses the brass inserts in straight; a pointed soldering tip can catch an insert and pull it back out. Sets of several sizes are common | 1 set | about $11–26 (listings seen 2026-11-26) | [Amazon search](https://www.amazon.com/s?k=T18+heat+set+insert+tip+M3) | To buy |
-| Flush cutters (trim the shield's pin leads flat) | 1 | ~$5–10 | | To buy |
+| **Heat-set insert tip with an M3 size, Hakko T18 series** (fits the FX-888DX). Presses the brass inserts in straight; a pointed soldering tip can catch an insert and pull it back out. Sets of several sizes are common | 1 set | about $11–26 (listings seen 2026-11-26) | [Amazon search](https://www.amazon.com/s?k=T18+heat+set+insert+tip+M3) | **Bought** (owner, by 2026-12-12: "T18 tips. idk which specifc ones you wanted me to buy, so i jus picked some"). Which tips is not recorded: check that one is an M3 heat-set insert tip before coupon C1 |
+| Flush cutters (trim the shield's pin leads flat) | 1 | ~$5–10 | | **Got it** (owner, by 2026-12-12) |
 | Heat gun, two settings (owner: about 500 °F and 800 °F). For heat-shrink tubing; **keep it away from the printed parts and the acrylic** (PLA softens at about 55–60 °C) | 1 | not checked | | To buy |
-| Multimeter, your own (until now a friend's FNIRSI DST-201). **Chosen: AstroAI True RMS 6000-count auto-ranging** (owner, 2026-11-26): DC volts to 0.001 V on its 6 V range, resistance, continuity beeper, capacitance. First jobs: the shield's checks when it arrives, the HX711's excitation voltage | 1 | ~$20–35 | | To buy |
+| Multimeter, your own (until now a friend's FNIRSI DST-201). **Chosen: AstroAI True RMS 6000-count auto-ranging** (owner, 2026-11-26): DC volts to 0.001 V on its 6 V range, resistance, continuity beeper, capacitance. First jobs: the shield's checks when it arrives, the HX711's excitation voltage | 1 | ~$20–35 | | **Got it** (owner, by 2026-12-12; price not recorded) |
 
 ## Check the house first
 

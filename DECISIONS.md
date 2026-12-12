@@ -588,6 +588,14 @@ Template:
     ordered 5 boards from JLCPCB (order Y6-12005915A, OSP finish) with the zip of `gerbers/` as committed in `397c671`;
     a KiCad local-history restore the same night left the copper unchanged (checked against `397c671`)
     ([session log](docs/sessions/2026-11-26-shield-order-and-load-cell-bench-test.md)).
+  - Note (2026-12-12): **the boards arrived and the owner assembled one; it works.** The owner chose **female sockets
+    for J1, J2 and J3** (the choice this entry left to soldering), so every sensor cable ends in male pins: the SDP810's
+    spliced jumpers, male-to-male jumpers to the HX711's female header, and for now male-to-male jumpers to the
+    BME280's female Dupont ends (a long BME280 cable, about 1 m, is to be spliced later and end in male pins). Male pins
+    go to the Mega's headers; R1 and R2 are left empty. Checks before power found no bridge, the shield's 5 V reads
+    4.947 V, and all three sensors read through it as on the breadboard
+    ([setup](docs/experimental_setup.md#shield-pcb-assembled-and-tested),
+    [session log](docs/sessions/2026-12-12-shield-assembly-and-test.md)). The decision itself is unchanged.
 
 ## D-021: Capture serial data to CSV with `scripts/serial_capture.ps1` (PowerShell), stamped with the PC's clock
 

@@ -10,7 +10,8 @@ Owner tasks are physical or account actions that an agent cannot do.
 
 - [ ] **Owner: CAD from the sizing sheets, test coupons first** ([D-017](DECISIONS.md); sheets of 2026-11-26).
   - First draw and print coupons C1–C5 ([cad/sizing/coupons.md](cad/sizing/coupons.md)) with the real print settings,
-    and report the sizes that work. C1 needs the T18 insert tip (to buy).
+    and report the sizes that work. C1 needs an M3 heat-set insert tip (T18 tips bought by 2026-12-12; check that one
+    is an insert tip).
   - Then the parts, in the order of [cad/sizing/README.md](cad/sizing/README.md): the contraction (inlet ring and
     one-piece part), the test section (front body, extension, top panel, image panel, floor inserts), the settling
     chamber, the diffuser, the balance (box, door, module, mount, shield), the supports. The fan's inlet ring waits on
@@ -54,22 +55,26 @@ Owner tasks are physical or account actions that an agent cannot do.
   - Outcome: 3MF exports in `cad/main cad files/` (D-004's size rule). Verify: the agent runs `/check-cad` on each
     export (one closed body, fits the 256 mm bed or will once split, key dimensions match the sheets, mating holes line
     up), and the coupons fit.
-- [ ] **Owner: buy the build tools** (2026-11-26; [shopping list](docs/shopping_list.md), "Tools for the build"): a
-  T18 heat-set insert tip set with an M3 size, the AstroAI 6000-count multimeter, flush cutters, a heat gun (optional
-  for the tunnel). Outcome: each marked "Got it". Verify: the insert tip used on coupon C1.
+- [ ] **Owner: confirm the T18 tips** (2026-11-26; [shopping list](docs/shopping_list.md), "Tools for the build").
+  **Bought by 2026-12-12 (owner):** the AstroAI 6000-count multimeter, flush cutters, and T18 tips ("idk which specifc
+  ones you wanted me to buy, so i jus picked some"). Still: send the agent the tips' names or a photo, so it can check
+  that one is an **M3 heat-set insert tip** (a blunt cylinder for pressing inserts, not a pointed or chisel soldering
+  tip). A heat gun stays optional. Outcome: the insert tip recorded in the shopping list. Verify: the insert tip used
+  on coupon C1.
 - [ ] **Owner: close the 2026-11-23 bring-up** (new 2026-11-23; [session log](docs/sessions/2026-11-23-sensor-bring-up.md) §10).
   **Answered 2026-11-26:** the penny was 2.5 g (2.43 g at the EXP-002 sensitivity); the old C1 was marked 1 µF and is
-  replaced by the 0.1 µF film; R1 and R2 are removed. Still to send the agent:
-  - the HX711's excitation voltage: USB in, DC volts, red probe on the RED pad, black on BLK (walk-through step 3 item 5);
+  replaced by the 0.1 µF film; R1 and R2 are removed. **Answered 2026-12-12:** the HX711's excitation voltage, 4.244 V
+  ([shield tests](docs/experimental_setup.md#assembly-and-tests-2026-12-12)). **Moot since the shield replaced the
+  breadboard (2026-12-12):** the R1/R2 +5 V wires and a header strip for the BME280 in the breadboard (its connection
+  is now four jumpers to J2 until the long cable is made, P2). Still to send the agent:
   - the Adafruit BME280 Library version (Library Manager);
-  - which wire was moving when the BME280 reset at about 63 s, if remembered;
-  - that the two +5 V wires that fed R1 and R2 are out (implied on 2026-11-26, not stated).
+  - which wire was moving when the BME280 reset at about 63 s, if remembered.
 
-  And at the bench: mark the SDP810's High barb (asked 2026-11-26; not confirmed); firm up the BME280's connection (a
-  6-pin male header strip pressed into the breadboard, and the hanging jumper bundle taped down). Outcome: each value
-  recorded in [docs/experimental_setup.md](docs/experimental_setup.md#breadboard-as-built). Verify: the 2026-11-23 log's
-  §10 items closed.
-- [ ] **Agent, with the owner at the bench: the combined logging sketch** (walk-through step 4; new 2026-11-23). One CSV
+  And at the bench: mark the SDP810's High barb (asked 2026-11-26; not confirmed). Outcome: each value recorded in
+  [docs/experimental_setup.md](docs/experimental_setup.md#breadboard-as-built). Verify: the 2026-11-23 log's §10 items
+  closed.
+- [ ] **Agent, with the owner at the bench: the combined logging sketch** (walk-through step 4; new 2026-11-23;
+  **next, now that the shield carries all three sensors and works, 2026-12-12**). One CSV
   line per sample with time, HX711 counts, SDP810 dp (raw and × 96600 / p_amb), BME280 p, T and RH, and a flag column
   for BME280 resets and failed reads, following [D-019](DECISIONS.md). Details in P2 "Data-logging firmware". Since
   2026-11-26 the output can be recorded with `scripts/serial_capture.ps1` ([D-021](DECISIONS.md)). Outcome:
@@ -271,46 +276,22 @@ Owner tasks are physical or account actions that an agent cannot do.
   tutorials in its §9 (about 3–5 h, estimate), then each step's tutorials just before that step. Outcome: the owner can
   answer the six questions in its §8. Verify: the owner explains them in their own words before the breadboard, or asks
   about the ones that are unclear.
-- [ ] **Design and build the sensor interface board** (owner's plan, 2026-11-01: design the circuit, possibly test it
-  on a breadboard, then turn it into a PCB). **Owner, 2026-11-09:** when the parts arrive, build it on the breadboard,
-  test it, then order the PCB; no soldered prototyping shield in between.
-  - **2026-11-17: the circuit is drawn** (agent, at the owner's request): drawing package sheets 11 and 12
-    ([D-018](DECISIONS.md), Tentative then; Accepted 2026-11-26), explained in [docs/electronics_walkthrough.md](docs/electronics_walkthrough.md).
-    The sensors stay on cables in their own places; the shield carries only three 4-pin connectors (J1–J3), C2 and empty
-    pads for pull-ups R1 and R2, because the BME280 board already has pull-ups. This supersedes the socket list below.
-    **2026-11-18: the breadboard is started.** The Mega, power rails, C2 and signal rows are wired and the power passed
-    ([as built](docs/experimental_setup.md#breadboard-as-built)); no sensor is connected. **2026-11-23: the breadboard is complete and every sensor reads**
-    ([as built](docs/experimental_setup.md#breadboard-as-built)). Next:
-    1. ~~the breadboard, one sensor at a time~~ (done 2026-11-23); the combined logging test (walk-through step 4,
-       P0) remains;
-    2. ~~the owner chooses the PCB program and draws sheet 12 in it~~ **done 2026-11-23: KiCad 10**, the shield drawn
-       by the owner and checked by the agent ([D-020](DECISIONS.md), [session log](docs/sessions/2026-11-23-sensor-shield-pcb.md));
-    3. ~~the shield PCB and the J1–J3 connector type~~ **designed 2026-11-23:** 2.54 mm pin headers for jumper wires,
-       each in its part's pin order; Gerbers in `PCB/arduino_shield/gerbers/`. ~~The capacitor measurements and the
-       order~~ **ordered 2026-11-26** (JLCPCB Y6-12005915A, 5 boards, OSP finish; arrival about 6–8 December,
-       estimate). The breadboard already matches the shield and passes (2026-11-26). **Next, when the boards arrive:**
-       keep them sealed until soldering (OSP), hold them by the edges; solder the headers (the 40 strips on hand should
-       supply the 99 pins; count the male ones), C1 (the 0.1 µF film, legs bent to 5 mm) and C2 (+ leg to +5V); leave
-       R1 and R2 empty; with plain male pins, check the shield clears the Mega's USB socket and tape the socket's top if
-       it touches; then run the checks below. The optional SDP810 carrier board was not drawn.
-  - Proposed contents (2026-11-01/09; partly superseded on 2026-11-17, above): a shield for the Mega 2560 holding:
-    - **female header sockets** for the HX711 module and the BME280, and a connector for the SDP810's cable (its pins
-      are at 2 mm pitch), so modules plug in and can be swapped (owner's socket idea, 2026-11-09); DIP sockets for any
-      chips;
-    - I²C pull-ups and decoupling capacitors;
-    - optionally a PWM output and speed-sense input for a fan with a low-voltage control input.
+- [ ] **Make the long sensor cables (W1–W3)** (new 2026-12-12). The shield's J1–J3 are female sockets (owner,
+  2026-12-12), so each cable ends in male pins. The lengths wait on where the Arduino box (beside the contraction) and
+  the BME280 holder (on the fan stand) go ([supports sheet](cad/sizing/supports.md), items 89 and 91): the BME280's run
+  is about 1 m (our estimate: about 0.8 m apart along the bench, plus slack); the SDP810's and HX711's follow from the
+  box positions. Proposed (agent, 2026-12-12):
+  - TUOFENG 24 AWG wire spliced (soldered, heat-shrink) onto each part's own cable, as on the SDP810's, so every wire
+    has only two plug-in contacts; on the BME280's cable the female Dupont ends are cut off first;
+  - twist SDA with GND and SCL with +5V as two pairs, not SDA with SCL (general I²C wiring advice from the agent's
+    memory, not from a source in `resources/`);
+  - if the bus fails with the long cables, fit R1 and R2 (5.1 kΩ) on the shield, which lets it drive about twice the
+    cable.
 
-    No display or encoder headers (D-012, 2026-11-08). The servo-power and angle-dial inputs proposed earlier are no
-    longer needed now that the owner has chosen preset angles (2026-11-01).
-
-    Route I²C to the SDA/SCL pins next to AREF so the board also fits an Uno (if the Mega is an R3). PCB program: the
-    owner's choice (2026-11-17; PROJECT_STATUS open question 18).
-  - A breadboard is fine for testing the digital wiring. **Solder the load-cell leads directly to the HX711**, with no
-    breadboard in the bridge wiring (Weakly2024 lesson).
-  - Outcome: schematic and PCB files in the repo (`PCB/arduino_shield/`, since 2026-11-23), and an assembled
-    board.
-  - Verify: an I²C scan finds the pressure sensor and the BME280 through the board, and the HX711 gives a stable
-    zero with the wind off.
+  Open (owner, when the holder is drawn): whether the BME280 holder could sit nearer the Arduino box instead, in open
+  room air away from the Arduino's and laptop's warmth (a few tenths of a degree at most, about 0.1 % in density;
+  estimate). Outcome: three cables, their lengths recorded in docs/experimental_setup.md. Verify: with every cable in
+  place, `i2c_scan` finds 0x25 and 0x77, and a 10-minute logging run has 0 bad SDP810 reads and no BME280 reset.
 - [ ] **Replace the walk-through's sheet 12 snapshot** (`docs/images/2026-11-17_sheet12-schematic-revD.png`) with
   revision E (new 2026-11-23). Sheet 12 now shows the delivered HX711 pad names and the shield's pin orders, but Edge's
   headless screenshots stopped working during the 2026-11-23 wrap, so no new snapshot was made. Verify: `python
@@ -344,8 +325,9 @@ Owner tasks are physical or account actions that an agent cannot do.
   not given; cross pairs and body not measured); the BME280's 4.81 V on SDA and SCL and chip ID 0x60; the SDP810's zero
   (−0.022 Pa with the ports looped); the HX711's rate (10 SPS, from timing). **Done 2026-11-26:** a several-minute
   no-load zero on a firm mount (the printed bench scale, [EXP-002](docs/data_catalog.md#exp-002-load-cell-on-the-printed-bench-scale));
-  the calipers work (used for the capacitor leads). Still open below: the spare TAL221, the HX711's excitation voltage,
-  the Mega's own pull-ups, the screen and the 2026-11-10 items. Everything below not marked done
+  the calipers work (used for the capacitor leads). **Done 2026-12-12:** the HX711's excitation voltage, 4.244 V
+  ([shield tests](docs/experimental_setup.md#assembly-and-tests-2026-12-12)). Still open below: the spare TAL221, the
+  Mega's own pull-ups, the screen and the 2026-11-10 items. Everything below not marked done
   is still open.** Record each result with the date:
   - TAL221s: wire resistances (red–black about 1090 Ω, green–white about 1000 Ω, cross pairs, body open) and the
     no-load zero, as baselines for spotting damage later. Measure the resistances at the free wire ends **before**
@@ -364,7 +346,7 @@ Owner tasks are physical or account actions that an agent cannot do.
     125 Pa; the drill set has 0.8–1.0 mm and 3.0 mm bits.
 
   - added 2026-11-17, updated 2026-11-18: the HX711's RATE jumper, and its excitation voltage (RED to BLK pads, powered)
-    once wired; the Mega's pin-20-to-5V resistance, unpowered and with R1 out (about 10 kΩ if it has its own pull-ups).
+    once wired (**4.244 V, 2026-12-12**); the Mega's pin-20-to-5V resistance, unpowered and with R1 out (about 10 kΩ if it has its own pull-ups).
     Answered from photos: the HX711 pad labels, the BME280's cable, the Mega's R3 layout.
 
   Details: [docs/buy_list.md](docs/buy_list.md) §5, §6, §7 and §10. Verify: values written into
@@ -665,7 +647,7 @@ Owner tasks are physical or account actions that an agent cannot do.
   1 µF), R1 and R2 removed; scan, SDP810 zero and sign pass ([as built](docs/experimental_setup.md#breadboard-as-built)).
 - [x] 2026-11-26: **Shield PCB ordered** (owner): JLCPCB Y6-12005915A, 5 boards, OSP, from the zip of `gerbers/` as
   committed in `397c671`; schematic title block filled in, revision 1
-  ([shield PCB](docs/experimental_setup.md#shield-pcb-ordered-not-received)).
+  ([shield PCB](docs/experimental_setup.md#shield-pcb-assembled-and-tested)).
 - [x] 2026-11-26: TAL221 bench scale printed and the cell mounted (owner); **EXP-002** recorded and analysed:
   13,727.5 counts/g, straight within 0.025 g to 79 g, zero wander and lag 0.005–0.025 g (Preliminary;
   [data catalog](docs/data_catalog.md#exp-002-load-cell-on-the-printed-bench-scale)). Replaces the P0 task "print the
@@ -731,3 +713,13 @@ Owner tasks are physical or account actions that an agent cannot do.
   2026-12-01). Sizes Proposed until coupon C5. Verified as documentation only: the flange sheet,
   coupon C5, the sizing parameters, the buy and shopping lists and the register updated; `check_docs.py` 0 failures
   ([session log](docs/sessions/2026-11-30-corner-seam-gluing.md)).
+- [x] 2026-12-01: Owner committed and pushed the gluing session as `97953af`; `/catchup` confirmed `UP_TO_DATE` on
+  2026-12-12 ([session log](docs/sessions/2026-12-12-shield-assembly-and-test.md)).
+- [x] 2026-12-12: **Sensor shield built and tested** (was P2 "Design and build the sensor interface board": circuit drawn
+  2026-11-17, breadboard 2026-11-18/23, KiCad shield 2026-11-23 ([D-020](DECISIONS.md)), ordered 2026-11-26). The owner
+  soldered one board: male pins to the Mega, female sockets on J1–J3, C1 the 0.1 µF film, C2 the 10 µF, R1 and R2
+  empty. Verified: no bridge by continuity; 5 V at J3 4.947 V; `i2c_scan` finds 0x25 and 0x77 through it (chip ID
+  0x60); the SDP810 zero −0.018 Pa with the right sign, the BME280 reads room values with no reset, the HX711 zero sd 26
+  counts over 2.4 s (pan off); HX711 excitation 4.244 V. Not done: a several-minute zero through the shield and the
+  10 g step ([shield tests](docs/experimental_setup.md#assembly-and-tests-2026-12-12),
+  [session log](docs/sessions/2026-12-12-shield-assembly-and-test.md)).

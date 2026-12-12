@@ -4,7 +4,7 @@ Continued to 2026-12-01 after the wrap: the glue was chosen and bought (§2, "Af
 
 - **Session ID:** 1e417588-092f-45c2-9f49-9811ca1e62ca
 - **Agent:** Claude Opus 5.5 (Claude Code, VS Code extension)
-- **Commit:** not committed yet
+- **Commit:** `97953af`
 
 ## 1. Starting state and objective
 

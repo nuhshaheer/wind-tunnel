@@ -3,19 +3,20 @@
 The physical setup as it actually exists. **Unknown** means not yet decided or not yet recorded. Do not replace it
 with a guess. When the setup changes, update the **Current configuration** and add a row to the **Change history**.
 
-**Current configuration as of 2026-11-26: the tunnel is not built, but it is sized (build step 1, 2026-11-26;
-D-022 to D-031; dimension sheets in [cad/sizing/](../cad/sizing/README.md)). The bench breadboard carries the whole sensor circuit:
-the SDP810, the BME280 board and the HX711 with one TAL221 soldered to it, all wired as sheet 12 and each brought up
-with its own test sketch in `firmware/` ([as built](#breadboard-as-built)). Since 2026-11-26 it matches the shield
-exactly (C1 the 0.1 µF film capacitor, R1 and R2 removed), and the TAL221 sits on the printed
-[bench scale](#bench-load-cell-scale-printed), where EXP-002 characterised it. Every part ordered on
+**Current configuration as of 2026-12-12: the tunnel is not built, but it is sized (build step 1, 2026-11-26;
+D-022 to D-031; dimension sheets in [cad/sizing/](../cad/sizing/README.md)). The sensor circuit is on the shield PCB,
+assembled by the owner on 2026-12-12 and plugged onto the Mega: the SDP810 on J1, the BME280 board on J2 and the HX711
+(with one TAL221 soldered to it) on J3, each read through the shield with its own test sketch in `firmware/`
+([shield PCB](#shield-pcb-assembled-and-tested)). The breadboard that carried the same circuit from 2026-11-23
+([as built](#breadboard-as-built)) is out of the circuit. The TAL221 sits on the printed
+[bench scale](#bench-load-cell-scale-printed), where EXP-002 characterised it (its pan was off on 2026-12-12). Every part ordered on
 2026-11-09/10 has arrived (owner, 2026-11-17; most arrival checks not done yet), including the
 aluminium window screen, the SDP810-125Pa, two TAL221 100 g load cells, the SparkFun HX711, the Waveshare BME280,
 four 8 × 12 in sheets of 1/8 in cast acrylic, the 3/4 in and 1 in Delrin balls and two 1/8 in brass rods for the
 stings. The fan is bought last. Order status: [shopping_list.md](shopping_list.md). The sensor circuit is drawn and built on
 the breadboard ([D-018](../DECISIONS.md), Accepted 2026-11-26; drawing package sheet 12; [walk-through](electronics_walkthrough.md)).
-The shield PCB that replaces the breadboard is designed and **ordered (2026-11-26, JLCPCB, 5 boards)**, not yet
-received ([shield PCB](#shield-pcb-ordered-not-received), [D-020](../DECISIONS.md)).**
+The shield PCB that replaces the breadboard was ordered on 2026-11-26 (JLCPCB, 5 boards) and is **built and working
+since 2026-12-12** ([shield PCB](#shield-pcb-assembled-and-tested), [D-020](../DECISIONS.md)).**
 - Decided so far:
   - an open-circuit blower with the fan at the front ([D-007](../DECISIONS.md));
   - a 100 mm × 100 mm test section ([D-008](../DECISIONS.md));
@@ -28,7 +29,7 @@ received ([shield PCB](#shield-pcb-ordered-not-received), [D-020](../DECISIONS.m
 - The sensor circuit ([D-018](../DECISIONS.md), 2026-11-17, Accepted 2026-11-26): laptop USB power; the SDP810 and BME280 on I²C
   pins 20/21; the HX711 on pins 2/3; breadboard first, then a shield PCB on the Mega. The shield
   ([D-020](../DECISIONS.md), owner, 2026-11-23): KiCad, jumper-wire headers in each part's pin order; ordered
-  2026-11-26.
+  2026-11-26; assembled with female sockets on J1–J3 and tested 2026-12-12.
 - The fan: the AC Infinity CLOUDLINE S6 ([D-025](../DECISIONS.md), 2026-11-26, supersedes D-011), bought last.
 - The sizing (2026-11-26): 250 mm chamber and 250 mm 5th-order contraction (D-022); four-corner-piece split (D-023);
   310 mm test section with one window and a black wall, E and M taps (D-024); three-screen 175 mm diffuser (D-026);
@@ -92,7 +93,8 @@ HX711 chip facts, confirmed from the Avia datasheet rev. V2.0 ([notes](../resour
 The module was chosen on 2026-11-08: the SparkFun HX711 breakout (SEN-13879), ordered 2026-11-09, on hand since
 2026-11-17. The owner's photo shows its pads labelled RED, BLK, WHT, GRN, YLW and VDD, VCC, DAT, CLK, GND. **RATE: the 10
 samples/s setting**, found from the reading interval (95.5 ms, 2026-11-23; [as built](#breadboard-as-built)); the jumper
-itself was not looked at. Excitation voltage (RED to BLK): not measured yet.
+itself was not looked at. **Excitation voltage (RED to BLK): 4.244 V** (owner, 2026-12-12, DC, USB power through the
+shield; meter not stated). The reading is ratiometric, so this value does not change EXP-002's sensitivity.
 
 ## Data acquisition
 
@@ -246,7 +248,8 @@ rest overhanging; one US penny was set on the free end and lifted off by hand. O
 Observed, not explained: after loading, the reading settled about 400 counts within a second and the last "on" line
 fell about 450 counts more; after unloading it undershot by about 300 counts and recovered over about 3 s. Likely the
 soft tape mount letting the bar sag and recover (not tested). Load-cell creep is to be measured on the real mount at the
-calibration (build step 5). Still to do for step 3: the excitation voltage across the RED and BLK pads.
+calibration (build step 5). The excitation voltage across the RED and BLK pads, the last item of step 3: 4.244 V
+(2026-12-12, [shield tests](#assembly-and-tests-2026-12-12)).
 
 **SDP810 zero and direction, 2026-11-23: Verified that it reads, zeroes and has the right sign** (walk-through §6
 step 2). `firmware/sdp810_read/sdp810_read.ino`: continuous mode 0x3615 (average till read), 10 reads 100 ms apart per
@@ -332,9 +335,10 @@ shield. All three SDP810 zeros so far (−0.022, −0.042, −0.075 Pa) are insi
 accuracy; they differ by more than its 0.04 Pa repeatability, at different chip temperatures. The capacitor does not set
 the zero.
 
-## Shield PCB (ordered, not received)
+## Shield PCB (assembled and tested)
 
-**Status: Implemented, unverified (designed 2026-11-23; ordered 2026-11-26).** The owner drew a shield for the Mega in
+**Status: assembled 2026-12-12 and Verified for function** (every sensor reads through it;
+[tests below](#assembly-and-tests-2026-12-12)). Designed 2026-11-23, ordered 2026-11-26. The owner drew a shield for the Mega in
 KiCad 10 from KiCad's Arduino Mega shield template; it carries what the breadboard carries ([D-020](../DECISIONS.md),
 [session log](sessions/2026-11-23-sensor-shield-pcb.md)). Files: `PCB/arduino_shield/` (design) and `PCB/arduino_shield/gerbers/` (manufacturing files).
 **Ordered by the owner on 2026-11-26** from JLCPCB (order Y6-12005915A): 5 boards, FR-4 TG135, 2 layers, 1.6 mm, 1 oz,
@@ -343,7 +347,8 @@ green with white silkscreen, **OSP finish**, tented vias, flying-probe test, ord
 `397c671` (checked byte for byte). The schematic's title block was filled in afterwards (revision 1); a KiCad
 local-history restore the same night left the copper unchanged ([session log](sessions/2026-11-26-shield-order-and-load-cell-bench-test.md)).
 OSP is bare copper under a thin organic coat: keep the boards sealed until soldering, solder within a few months, hold
-them by the edges, and add flux if solder is slow to wet. Not received, built or tested.
+them by the edges, and add flux if solder is slow to wet. Received by 2026-12-12 (date not recorded); one of the five
+boards assembled on 2026-12-12.
 
 | Item | As designed |
 |---|---|
@@ -358,9 +363,66 @@ them by the edges, and add flux if solder is slow to wet. Not received, built or
 | Silkscreen | Each connector's sensor and pin names; "By: Nuh Shaheer 2026" |
 | Checks | Final ERC: 0 errors (69 warnings: the template's labels on unused pins). Final DRC with schematic parity: 0 unconnected items, 0 parity issues, 9 harmless warnings |
 
-Jumper wires plug onto J1–J3 (male pins or female sockets fit the same holes; to choose at soldering). Every cable runs
-pin 1 to pin 1. The breadboard stays the working circuit until the shield is made and passes the same checks: an I²C
-scan finding 0x25 and 0x77 through it, and a steady HX711 zero.
+Jumper wires plug onto J1–J3: **female sockets, fitted 2026-12-12** (owner), so every cable ends in male pins. Every
+cable runs pin 1 to pin 1. Since 2026-12-12 the shield, not the breadboard, is the working circuit: it passed the same
+checks (below).
+
+### Assembly and tests, 2026-12-12
+
+The owner soldered one board at the bench; the agent guided from the KiCad file, read on a copy
+([session log](sessions/2026-12-12-shield-assembly-and-test.md)). Meter for every reading below: not stated (the
+AstroAI was new that day; earlier readings were on a friend's FNIRSI DST-201).
+
+| Part | As fitted |
+|---|---|
+| C1 | The kit's 0.1 µF film (108.9 nF), legs bent to the 5 mm holes; soldered first (owner) |
+| J1, J2, J3 | Female 2.54 mm sockets on top (4, 4 and 5 ways) |
+| C2 | 10 µF electrolytic, the long (+) leg in the square pad, which is +5V in the design file |
+| R1, R2 | Empty |
+| To the Mega | Male pins from underneath, soldered on top, the Mega holding them straight. Advised: the six single rows (8, 10, 8, 8, 8, 8 pins). The owner reported "done soldering the board"; which rows were fitted, and whether the 36-pin double row was, is not recorded |
+
+**Which Mega pins the shield uses** (from the KiCad file, 2026-12-12). The template's names P1–P7 are not printed on
+the board, so bench checks name the pins as on Arduino's Mega 2560 Rev3 pinout. Power header: +5V and both GND.
+The 10-pin header by AREF: SCL, SDA, GND. The D7–D0 header: D3 and D2. The D14–D21 header: D20/SDA and D21/SCL. The
+36-pin double row: only a spare +5V and GND, already on the power header. The two analog headers: nothing.
+
+**Checks before power** (owner; beep mode, shield off the Mega, USB out):
+
+| Touch | Result |
+|---|---|
+| +5V ↔ GND (power header) | No beep |
+| +3V3 ↔ +5V (power header) | No beep |
+| AREF ↔ GND | No beep |
+| D2 ↔ D1/TX0 | No beep |
+| J1 and J2, each pin to its neighbour; J3 pins 2–3, 3–4, 4–5 | No beep |
+| J3 pins 1–2 (both +5V) | Beep |
+
+Not reported: the J1-to-J2 SDA and SCL beeps (the I²C scan below shows both lines work). The owner said "plugged in"
+before reporting these checks; whether USB power was on at that moment is not recorded, and nothing failed.
+
+**Powered, one sensor at a time** (laptop USB; sketches in `firmware/` at 115200 baud; pasted outputs in the
+[session log](sessions/2026-12-12-shield-assembly-and-test.md#6-measurements-and-results)):
+
+| Step | Result |
+|---|---|
+| 5 V, J3 pin 1 to pin 5, no sensor | 4.947 V DC (the breadboard's rails read 4.947 V on 2026-11-23) |
+| SDP810 on J1, `i2c_scan` | 0x25 |
+| `sdp810_read` | 9 lines: −0.016 to −0.021 Pa, mean −0.018 Pa; chip 25.13–25.15 °C; 0 bad reads. + on High, − on Low (owner). Whether the ports were joined by a tube, as asked, was not confirmed |
+| BME280 on J2 (four male-to-male jumpers; orange ADDR and green CS left free), `i2c_scan` | 0x25 and 0x77, chip ID 0x60 |
+| `bme280_read` | 17 lines: 101,058.6–101,064.7 Pa; 21.95 falling to 21.87 °C; 31.2–31.6 %; SDP810 factor 0.9558–0.9559; no reset |
+| HX711 on J3 (five male-to-male jumpers, straight across), `hx711_raw_counts` (`AVERAGE_OVER = 1`) | 26 readings in 2.4 s: −50,099 to −49,999 counts, mean −50,061.7, sd 26.1 counts (0.0019 g at EXP-002's 13,727.5 counts/g); one reading every 95.5 ms. The bench scale's pan was not fitted |
+| HX711 excitation, RED to BLK pads | 4.244 V DC |
+| 10 g step through the shield | Not done (pan not fitted; owner: "i think its fine") |
+
+**Verified for function:** the shield passes D-020's test: an I²C scan finds 0x25 and 0x77 through it, and the HX711
+gives a steady zero (over 2.4 s only). Each sensor reads as it did on the breadboard. Not tested: a several-minute zero
+through the shield, the HX711's sensitivity through it (the 10 g step), and the I²C bus with the long cables still to
+be made.
+
+Interpretation (not a result): 4.947 − 4.244 = 0.70 V of headroom, against the 0.1 V the HX711 needs between its supply
+and the excitation ([HX711 notes](../resources/notes/HX711.md)). At EXP-002's 0.639 mV/V, 4.244 V gives about 2.7 mV
+at the cell's 100 g, so the 0.3–2.3 g drag range is about 8–63 µV (our arithmetic). The 26-count zero with the pan off,
+against 40 counts with the pan on in EXP-002, hints that the pan picks up some noise; 2.4 s is not a test.
 
 ## Bench load-cell scale (printed)
 
@@ -412,8 +474,9 @@ Recorded 2026-11-01. Nothing here has been tested except the Mega 2560 board (20
 | Filament and nozzle | Owner, 2026-11-09 | PLA and PETG-CF, amounts unknown; a hardened-steel nozzle for the P1S |
 | School lab balance | Owner, 2026-11-08 (access); model 2026-11-19 | CGOLDENWALL HZ50002B, capacity 5000 g, d = 0.01 g (owner); calibration status Unknown. Used 2026-11-19 to weigh the calibration masses ([EXP-001](data_catalog.md#exp-001-calibration-mass-weighing)) |
 | Calibration weight set | Owner, 2026-11-19 | Bought on Amazon (listing not recorded): 50, 2 × 20, 6 × 10, 2 × 5 and 3 × 2 g, plus a 10 g hanging rod; the multiples labelled #1, #2, ... on tape. Measured masses in [EXP-001](data_catalog.md#exp-001-calibration-mass-weighing) |
-| Multimeter | A friend’s FNIRSI DST-201, borrowed (owner, 2026-11-26: "i have been using my friends so far"); an AstroAI 6000-count meter to buy | The bench readings since 2026-11-18 were taken on it |
-| Soldering station | Owner, 2026-11-01 | Hakko FX-888DX with T18 tips (owner, 2026-11-26); an M3 heat-set insert tip (T18) to buy |
+| Multimeter | A friend’s FNIRSI DST-201, borrowed (owner, 2026-11-26: "i have been using my friends so far"); **the owner's own AstroAI True RMS 6000-count meter, bought by 2026-12-12** | The bench readings from 2026-11-18 to 2026-11-26 were taken on the FNIRSI. Which meter took the 2026-12-12 shield readings: not stated |
+| Soldering station | Owner, 2026-11-01 | Hakko FX-888DX with T18 tips (owner, 2026-11-26). More T18 tips bought by 2026-12-12 (owner: "i jus picked some"); which ones, and whether one is an M3 heat-set insert tip, is not recorded. The tip used for the shield: not stated |
+| Flush cutters | Owner, bought by 2026-12-12 | Model unknown; used on the shield's leads |
 | Bench power supply | Owner, 2026-11-01 | Model, maximum voltage and current unknown |
 | Workbench | Owner, 2026-11-01 ("a bench that I have access to") | Size unknown |
 | ECE2010 Lab 2 kit (WPI) | Its packing list, scanned as `PartsListECE2010.pdf` (owner's Downloads folder, not in the repo) | Quantities below are the packed ones; the owner has not counted what remains |
@@ -470,10 +533,11 @@ Preliminary). The rest are not quantified yet.
 | 2026-11-18 | Breadboard started by the owner: Mega power, rails, C2 and signal rows wired, no sensor connected; rails and C2 read 4.962 V; BME280 cable checked by resistance; delivered boards' labels recorded | [2026-11-18](sessions/2026-11-18-breadboard-power-and-part-checks.md) |
 | 2026-11-19 | Calibration weights weighed by the owner on the school balance (CGOLDENWALL HZ50002B, d = 0.01 g; EXP-001); the weight set recorded as bought. BME280 placement: room air near the fan inlet, in its own vented holder (proposed). Breadboard unchanged. After the wrap the owner pushed a ready-made PH 2.0 cable onto the SDP810's pins (stiff fit; not powered, colours not yet mapped to pins) | [2026-11-19](sessions/2026-11-19-bme280-advice-and-mass-weighing.md) |
 | 2026-11-23 | Breadboard completed by the owner: female header on the HX711, one TAL221 soldered to it, the SDP810's cable spliced to jumpers (taped joints), the BME280 on jumpers, C1 at the breadboard end. Rails 4.947 V, SDA/SCL 4.81 V. Four bring-up sketches in `firmware/`; I²C scan found 0x25 and 0x77 (chip ID 0x60); HX711 penny step about 33,300 counts at 10 SPS; SDP810 zero −0.022 Pa, scale 240, correct sign; BME280 99.6 kPa, responds to breath and touch, reset once under handling (detected and recovered) | [2026-11-23](sessions/2026-11-23-sensor-bring-up.md) |
-| 2026-11-23 | Shield PCB designed by the owner in KiCad (not made): jumper-wire headers J1–J3 in each part's pin order, five-pin J3, C1 beside J1, R1/R2 unfitted pads, full Mega size, Gerbers ready ([D-020](../DECISIONS.md); [shield PCB](#shield-pcb-ordered-not-received)). The owner recalls the breadboard's C1 is 1 µF. Sheet 12 redrawn as revision E. Breadboard unchanged | [2026-11-23 shield PCB](sessions/2026-11-23-sensor-shield-pcb.md) |
+| 2026-11-23 | Shield PCB designed by the owner in KiCad (not made): jumper-wire headers J1–J3 in each part's pin order, five-pin J3, C1 beside J1, R1/R2 unfitted pads, full Mega size, Gerbers ready ([D-020](../DECISIONS.md); [shield PCB](#shield-pcb-assembled-and-tested)). The owner recalls the breadboard's C1 is 1 µF. Sheet 12 redrawn as revision E. Breadboard unchanged | [2026-11-23 shield PCB](sessions/2026-11-23-sensor-shield-pcb.md) |
 | 2026-11-24 | A printable TAL221 bench scale filed (Thingiverse thing:4665143 by bwilless, CC BY) in `cad/third-party/`; checked against the TAL221 notes; not printed ([bench scale](#bench-load-cell-scale-printed)) | [2026-11-23 shield PCB, continued](sessions/2026-11-23-sensor-shield-pcb.md) |
 | 2026-11-26 | Breadboard brought to the shield's configuration: C1 changed from the 1 µF electrolytic to the 0.1 µF film; R1, R2 and their +5 V wires removed; scan, SDP810 zero and sign pass. Shield footprints confirmed and the shield ordered (JLCPCB, 5 boards, OSP). TAL221 bench scale printed and the soldered cell mounted on it; EXP-002 recorded through `scripts/serial_capture.ps1` with `hx711_raw_counts` at `AVERAGE_OVER = 1` | [2026-11-26](sessions/2026-11-26-shield-order-and-load-cell-bench-test.md) |
 | 2026-11-26 | Sized (build step 1; design and documentation only, nothing built or tested): decisions D-022 to D-031, dimension sheets and Fusion points files in `cad/sizing/`, drawing package revision F. The S6 fan chosen. Tools recorded: the meter so far is a friend’s FNIRSI DST-201, the soldering station a Hakko FX-888DX; the M3 inserts are a Kadrick kit | [2026-11-26 build step 1](sessions/2026-11-26-build-step-1-sizing.md) |
 | 2026-11-26 | First CAD exports (design only, nothing printed): the honeycomb, settling chamber C1, the whole diffuser and the fan inlet ring, drawn by the owner and checked by the agent from the meshes. Owner's changes kept: diffuser 189 overall (curve 175 plus end flanges), socket 27 deep; tunnel about 1.40 m long including the joints (estimate) | [2026-11-26 first CAD exports](sessions/2026-11-26-first-cad-exports-checked.md) |
 | 2026-11-27 | More CAD (design only, nothing printed): settling chambers C2 and C3 (four S taps, one mist port on the camera-side piece) and the contraction in two parts, glued at 82 with filament pins because screws could not be put in behind its sloping wall (D-032). Checked with the new `scripts/check_mesh.py` | [2026-11-27](sessions/2026-11-27-cad-checker-c2-c3-contraction.md) |
 | 2026-11-30 | Joining method chosen (design only, nothing drawn, printed or glued): the corner pieces' seams get a printed tongue and groove (tongue 1.0 wide and 1.5 out, groove 1.3 wide and 1.8 deep; Proposed until coupon C5), and every glued joint epoxy, with an isopropyl-alcohol wipe and no acetone; the owner bought J-B Weld ClearWeld (a 5-minute epoxy, 2 × 25 ml), to be rehearsed dry with a stopwatch before each glue-up ([D-033](../DECISIONS.md); [flange sheet](../cad/sizing/flanges.md#the-corner-pieces-d-023)) | [2026-11-30](sessions/2026-11-30-corner-seam-gluing.md) |
+| 2026-12-12 | Shield PCB received and one board assembled by the owner: male pins to the Mega, female sockets on J1–J3, C1 the 0.1 µF film, C2 the 10 µF, R1 and R2 empty. No bridge found by continuity; 5 V at J3 4.947 V; the SDP810 (J1), BME280 (J2) and HX711 (J3) moved over one at a time and read as on the breadboard (scan 0x25 and 0x77, chip ID 0x60; SDP810 zero −0.018 Pa; HX711 zero sd 26 counts over 2.4 s, pan off). HX711 excitation 4.244 V. The breadboard is out of the circuit. Bought by the owner: an AstroAI meter, flush cutters, T18 tips (which not recorded) | [2026-12-12](sessions/2026-12-12-shield-assembly-and-test.md) |
