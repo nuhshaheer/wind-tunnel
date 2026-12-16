@@ -49,6 +49,9 @@ Earlier: revision D 2026-11-17 with sheet 12 at revision E 2026-11-23; revision 
     inlet is Ø142, not Ø152 ([D-034](../../DECISIONS.md)); the fan ring is a slotted socket held by one of the fan's
     clamps ([D-035](../../DECISIONS.md)); the fan stand is a block with four pegs in the fan's base
     ([supports sheet](../../cad/sizing/supports.md)). The drawings still show the Ø152 inlet and the old cradle.
+  - **Added 2026-12-16:** the round joint between the fan ring and the diffuser has 6 bolts on Ø166 and Ø178 flanges
+    (note on [D-034](../../DECISIONS.md)), and the ring's socket is straight, Ø150.5 inside and Ø156.5 outside, running
+    straight down to the flange (note on [D-035](../../DECISIONS.md)).
   - **Added 2026-11-27:**
     - The mist port is drawn as a layout block with a cap, 20 proud, at mid-height on the seam. In the CAD it is a Ø8
       boss 6 proud with a Ø4.5 stub and a Ø3.3 hole, 20 beside the seam on the camera-side piece only

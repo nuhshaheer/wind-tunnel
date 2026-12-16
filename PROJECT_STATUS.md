@@ -1,18 +1,18 @@
 # Project Status
 
-**Last updated:** 2026-12-15
-**Last commit:** `52c7cb0` (2026-12-12, the sensor shield's assembly and bench tests), pushed by the owner to
-`origin/main` (`UP_TO_DATE` at the 2026-12-15 catch-up and wrap).
+**Last updated:** 2026-12-16
+**Last commit:** `a4e45f8` (2026-12-15, the S6's arrival, the Ø142 diffuser inlet and the fan stand), pushed by the
+owner to `origin/main` (`UP_TO_DATE` at the 2026-12-16 catch-up and wrap).
 - The repo is https://github.com/nuhshaheer/wind-tunnel, **public since 2026-11-26** ([D-031](DECISIONS.md); account
   renamed from `nuhshaheer-2007` on 2026-11-02; the old URL redirects).
-- **Not committed yet (2026-12-15, [log](docs/sessions/2026-12-15-s6-arrival-and-fan-stand.md)):** the S6's arrival and
-  measurements; D-034 (diffuser inlet Ø142, points files regenerated) and D-035 (a slotted fan socket; the fan stand
-  holds the base with four pegs); 12 photos; a filament estimate. Sizing and documentation only (`cad/sizing/profiles.py`
-  changed one constant).
+- **Not committed yet (2026-12-16, [log](docs/sessions/2026-12-16-diffuser-and-fan-ring-redraw.md)):** the diffuser
+  re-exported at the Ø142 inlet and checked; the fan ring re-exported, in progress; notes on D-034 (the round joint's
+  bolts on Ø166, flanges Ø178) and D-035 (a straight Ø150.5 socket); the sheets brought up to date. CAD and
+  documentation only.
 
-**Current stage:** pre-build, **sized (build step 1 done 2026-11-26), CAD in progress (owner, started 2026-11-26; no new export since 2026-11-27),
-sensor shield built and working (2026-12-12).** Every printed part has a dimension sheet in [cad/sizing/](cad/sizing/README.md) (decisions D-022 to D-031), with points files for Fusion 360, and the [drawing package](docs/drawings/README.md) is at revision F. The owner draws the CAD (D-017). **Exported and checked (2026-11-26/27, `cad/main cad files/`, 3MF):** the honeycomb, settling chambers C1, C2 and C3 (each whole, still to split into corner pieces; C3 with its four S taps and the mist port), the whole diffuser (still to cut at its mid joint; to redraw at the Ø142 inlet, D-034), the fan inlet ring (to redraw
-as a slotted socket, D-035), and the contraction in two parts (inlet ring 0–82, still to split; one-piece part 82–250), glued at 82 ([D-032](DECISIONS.md)). Each export is checked with `scripts/check_mesh.py` (`/check-cad`): all match the sheets, with the owner's kept changes. Also drawn, not exported: screen 12a's frame. Test coupons C1–C5 come before any big part is printed. The layout is decided and **a full buy list exists
+**Current stage:** pre-build, **sized (build step 1 done 2026-11-26), CAD in progress (owner, started 2026-11-26; the diffuser and fan ring redrawn 2026-12-16),
+sensor shield built and working (2026-12-12).** Every printed part has a dimension sheet in [cad/sizing/](cad/sizing/README.md) (decisions D-022 to D-031), with points files for Fusion 360, and the [drawing package](docs/drawings/README.md) is at revision F. The owner draws the CAD (D-017). **Exported and checked (2026-11-26/27, `cad/main cad files/`, 3MF):** the honeycomb, settling chambers C1, C2 and C3 (each whole, still to split into corner pieces; C3 with its four S taps and the mist port), the whole diffuser (redrawn at the Ø142 inlet 2026-12-16, D-034; its round flange to redo at Ø178 with holes on
+Ø166; still to cut at its mid joint), the fan inlet ring (being redrawn 2026-12-16 as a straight slotted socket, D-035), and the contraction in two parts (inlet ring 0–82, still to split; one-piece part 82–250), glued at 82 ([D-032](DECISIONS.md)). Each export is checked with `scripts/check_mesh.py` (`/check-cad`): all match the sheets, with the owner's kept changes. Also drawn, not exported: screen 12a's frame. Test coupons C1–C5 come before any big part is printed. The layout is decided and **a full buy list exists
 ([docs/buy_list.md](docs/buy_list.md), about $315–505 before tax and shipping). Everything ordered on 2026-11-09/10 has
 arrived (owner, 2026-11-17): all the sensors and boards, the screen, tubing and fittings, brass, balls, acrylic,
 fasteners, tools, 4 kg of black PLA. Most arrival checks are not done yet. **The S6 fan is bought and has arrived
@@ -94,7 +94,7 @@ This is the authoritative snapshot of the project. Status labels used below:
 ## Decisions: what is decided and what is not
 
 **Read this before treating anything as settled.** Checked against every Status line in [DECISIONS.md](DECISIONS.md) on
-2026-12-15. Older text elsewhere in this file (the history tables in §2, the open questions in §10, session logs) may
+2026-12-16. Older text elsewhere in this file (the history tables in §2, the open questions in §10, session logs) may
 quote an earlier status. Where it disagrees with this section, this section and DECISIONS.md win.
 
 Rules for agents:
@@ -110,7 +110,7 @@ Rules for agents:
   - update this section;
   - correct every document that quotes the old status, all in the same session.
 
-### Decided: every DECISIONS.md entry (none is Tentative as of 2026-12-15)
+### Decided: every DECISIONS.md entry (none is Tentative as of 2026-12-16)
 
 | ID | Decision | Status |
 |---|---|---|
@@ -147,8 +147,8 @@ Rules for agents:
 | D-031 | Public repository; copyrighted PDFs local only (option (a)) | Accepted 2026-11-26 |
 | D-032 | The contraction's joint at x = 82 glued with 4 filament pins, not bolted (screws cannot go in behind its sloping wall) | Accepted 2026-11-27; pin and hole sizes Proposed; glue: J-B Weld ClearWeld, a 5-minute epoxy (notes, 2026-12-01) |
 | D-033 | Corner-piece seams: a printed tongue and groove (tongue on one seam face, groove on the other); epoxy for every glued joint: J-B Weld ClearWeld, a 5-minute epoxy (bought by the owner 2026-11-30), after a timed dry rehearsal and the C5 glue test | Accepted 2026-11-30 (the glue changed from a slow epoxy, note 2026-12-01); tongue and groove sizes Proposed (coupon C5) |
-| D-034 | Diffuser inlet Ø142, matched to the S6's measured collar (141 inside); the fan ring redrawn with a ledge for the collar's tip | Accepted 2026-12-15; flange sizes Proposed (Ø172, 6 bolts on Ø160) |
-| D-035 | Fan inlet ring: a slotted socket in PETG-CF, held by one of the S6's own clamps, over the neoprene-wrapped collar; duct tape over the joint. Note the same day: the fan stand holds the fan's riveted base with four pegs in its large holes | Accepted 2026-12-15; sizes Proposed (the socket's mouth waits on one collar measurement) |
+| D-034 | Diffuser inlet Ø142, matched to the S6's measured collar (141 inside); the fan ring redrawn with a ledge for the collar's tip | Accepted 2026-12-15; round flanges Ø178 with 6 bolts on Ø166 (owner, 2026-12-16: on Ø160 the fan socket blocked the screw heads); other flange details Proposed |
+| D-035 | Fan inlet ring: a slotted socket in PETG-CF, held by one of the S6's own clamps, over the neoprene-wrapped collar; duct tape over the joint. Note the same day: the fan stand holds the fan's riveted base with four pegs in its large holes | Accepted 2026-12-15; sizes Proposed (since 2026-12-16 a straight socket, Ø150.5 inside, Ø156.5 outside; no further collar measurement needed) |
 
 ### Decided by the owner, recorded outside DECISIONS.md
 
@@ -265,7 +265,7 @@ listings on 2026-11-01 unless marked otherwise; they are guides, not quotes.
 | Microcontroller | **On hand, working: Elegoo Mega 2560.** Blink upload **Verified** 2026-11-02 (owner's test) | Evidence, 2026-11-02:<br>• The owner read ATMEGA2560 on the main chip. The owner's 2026-11-18 photos show the R3 header layout: IOREF on the power header and pins marked SDA1 and SCL1 beside AREF. Whether those two pins join pins 20/21 is not measured.<br>• Windows listed it on COM3 with USB ID 2341:0042, which the Arduino AVR core (1.8.8, `boards.txt`) lists under "Arduino Mega or Mega 2560". USB serial number `13448474939351C0E828` identifies this board.<br>• The owner uploaded Blink with both delays changed from 1000 to 200 ms (Arduino IDE 2.3.10, board "Arduino Mega or Mega 2560", processor ATmega2560), and the "L" LED blinked faster. A faster blink proves the upload, because a blinking LED alone could be a factory-loaded sketch.<br>From the Mega 2560 Rev3 documentation (retailer pages; not checked on this board): 5 V logic; I²C on pins 20 (SDA) and 21 (SCL), also brought out next to AREF on R3 boards; ATmega16U2 USB-serial. Covers every planned sensor (no display or knob since D-012). **Wired to the breadboard 2026-11-18 (sheet 12, D-018; [as built](docs/experimental_setup.md#breadboard-as-built)):** SDA 20, SCL 21, HX711 DAT 2 and CLK 3, powered from the laptop's USB. **Reads all three sensors with the bring-up sketches (2026-11-23; [as built](docs/experimental_setup.md#breadboard-as-built))** |
 | USB A-to-B cable for the board | On hand, carries data: the board enumerated on COM3 through it (2026-11-02) | The board's original cable was lost. The owner was ordering a UGREEN 5 ft cable (2026-11-01); which cable was used on 2026-11-02 is not recorded |
 | Blower / fan | **On hand: the AC Infinity CLOUDLINE S6 (D-025, chosen 2026-11-26), bought and arrived 2026-12-15 (owner), before the airspeed readout works; not yet run.** Measured (owner, 2026-12-15): collar 141 inside, 144.5–145 outside at its tip ([D-034](DECISIONS.md)); axis 110.5 above the bottom of its base; base plate 129.52 × 140.92, riveted to the fan, four Ø11.49 and four oval holes ([supports sheet](cad/sizing/supports.md)). It came with its own circular duct clamps (one holds the fan socket, [D-035](DECISIONS.md)). Order date, seller, price paid and return deadline not recorded. History: open between two (D-011, 2026-11-09); the agent recommended the S6 | • **Why the S6 (agent, 2026-11-09; [buy list](docs/buy_list.md) §1):** about 2.0–2.1 m/s faster whatever the tunnel's true loss factor; maker's figures, where the VEVOR's 300 Pa is a seller's (at 250 Pa it would reach about 10.75 m/s, at 200 Pa about 10.0); an EC motor, likely steadier at low speed; a wider matched-Re range for the two-ball check.<br>• **AC Infinity CLOUDLINE S6, model AI-CLS6**: $99.00; maker's page (read 2026-11-08): 425 CFM, 503 Pa, PWM-controlled EC motor, 10 speed levels, 32.0 cm long. Retailers list 402 CFM. About 13.0–13.4 m/s with five window screens (straight-line estimate; 12.3–12.7 at 90 % of the curve).<br>• **VEVOR 6-inch inline duct fan, model VV-GDFJ-AC6**: $53.90 (owner, 2026-11-09); seller's figures 400 CFM, 300 Pa, AC motor with a speed controller, 60 W. About 11.3 m/s (10.8). Its "34 dB" claim is unlikely, so its 300 Pa may be optimistic.<br>Both validate; the VEVOR gives about 73 % of the S6's force at top speed. Earlier candidates and the unsuitable fans: [2026-11-07 log](docs/sessions/2026-11-07-top-speed-and-fan-search.md). Estimates: [buy list](docs/buy_list.md) §1 |
-| Fan-to-tunnel joint | Owner's design (2026-11-08); **since 2026-12-15 a slotted PETG-CF socket squeezed onto the wrapped collar by one of the S6's own clamps ([D-035](DECISIONS.md); sizes Proposed)** | The fan's collar, wrapped in one layer of 1/16 in 40A neoprene (on hand: 2 sheets of 12 × 12 in, arrived by 2026-11-17; no single 480 mm strip fits, so two ~240 mm pieces butted end to end), slides snugly into a printed inlet sized from the measured collar (paper strip ÷ π); duct tape seals it. The fan stands on its own feet and never touches the print. [Buy list](docs/buy_list.md) §1 |
+| Fan-to-tunnel joint | Owner's design (2026-11-08); **since 2026-12-15 a slotted PETG-CF socket squeezed onto the wrapped collar by one of the S6's own clamps ([D-035](DECISIONS.md); sizes Proposed)**; drawn straight 2026-12-16 (Ø150.5 inside, Ø156.5 outside, 27 deep; bolts to the diffuser on Ø166, flange Ø178, note on [D-034](DECISIONS.md)) | The fan's collar, wrapped in one layer of 1/16 in 40A neoprene (on hand: 2 sheets of 12 × 12 in, arrived by 2026-11-17; no single 480 mm strip fits, so two ~240 mm pieces butted end to end), slides snugly into a printed inlet sized from the measured collar (paper strip ÷ π); duct tape seals it. The fan stands on its own feet and never touches the print. [Buy list](docs/buy_list.md) §1 |
 | Honeycomb + screens | **Screens on hand** (ordered 2026-11-09; arrived by 2026-11-17, owner; wire count not checked yet); honeycomb printed | **Screens: aluminium window insect screen, Saint-Gobain ADFORS FCS9222-M, Bright, 36 × 84 in roll from Home Depot, ordered 2026-11-09.** The maker's spec gives 18 × 16 mesh and 0.011 in wire, so 66.1 % open (computed); price paid not recorded; wire count and diameter to be checked on arrival. Also checked 2026-11-09: a 35 × 35 × 0.011 in mesh (37.9 % open) rejected; McNichols' and New York Wire's 18 × 16 × 0.011 in screens suitable ([buy list](docs/buy_list.md) §3). Four or five screens (two or three in the diffuser, two in the settling chamber; Mehta1977/1979, Scheiman1981). Rejected: McMaster 30 × 30 filter mesh (0.012–0.013 in wire, 37–41 % open: about 11.8 m/s top speed and patchy flow), Online Metals 24 × 24 × 0.014 in (44 %), McNichols perforated sheet, a TWP quote of about $200, Zoro's $65.59 sheet (too expensive). **Honeycomb: printed (owner, 2026-11-08)**, for example 6 mm hexagons with 0.4 mm walls, about 50 mm long; straws as the upgrade. Details: [buy list](docs/buy_list.md) §3 |
 | Pitot tube | **Made in-house (owner, 2026-11-08)** | A 1/8 in brass total-pressure tube facing upstream, with wall static taps (four per station) at three stations: S (settling chamber), E (test-section entrance), M (model station). Probe − M gives q at the model position (flow map, calibration); S − E gives the airspeed during force runs, calibrated once against the probe (open question 10). Brass tube, 1/8 in silicone tubing and barbed tees **on hand** (ordered, reported 2026-11-10; arrived by 2026-11-17; [buy list](docs/buy_list.md) §5). The Dwyer 166-6 ($140–167) was not chosen |
 | Differential pressure sensor | **On hand, arrived by 2026-11-17** (owner). The owner's photo shows `SDP810 - 125Pa`, `PN:1-101597-01`, the datasheet's order number. **On the breadboard, 2026-11-23: it reports scale factor 240 (the ±125 Pa part), zeroes at −0.022 Pa with the ports looped and reads + on High, − on Low (Verified for function; span not calibrated).** **2026-11-26, with the 0.1 µF film as C1 and no R1/R2: zero −0.042 Pa, later −0.075 Pa (chip 2 °C warmer), correct sign, 0 bad reads.** Connected by a PH 2.0 cable spliced to jumpers. Ordered 2026-11-09 from Mouser (owner; price paid not recorded; **order confirmed 2026-11-10: Mouser 403-SDP810-125PA, maker's part SDP810-125PA**, the ±125 Pa part): **one Sensirion SDP810-125Pa** (owner chose one, 2026-11-08), $29–35 (DigiKey 1649-1073-ND, Mouser 403-SDP810-125PA) | Datasheet reviewed 2026-11-08 ([notes](resources/notes/SDP8xx.md)): 0.08 Pa + 3 % of reading; 2.7–5.5 V; I²C address 0x25 on every 125 Pa part (a second sensor would need a multiplexer); four solder pins at 2 mm pitch; Ø3.5/5.2 mm barbs. **Every reading must be multiplied by 966 mbar / p_amb** (×0.95 at sea level; [Sensirion2024 notes](resources/notes/Sensirion2024.md)). Tubes are swapped between probe/M and S/E at two couplers on short pigtails |
@@ -298,15 +298,15 @@ checked).
 | Serial capture (`scripts/serial_capture.ps1`) | **Implemented 2026-11-26 and used once** ([D-021](DECISIONS.md), Accepted 2026-11-26): records every line from the Mega to a new CSV with the PC's time in front; refuses to overwrite; Windows PowerShell 5.1, nothing to install. EXP-002 run02: 20,180 lines over 32 min, steady 95 ms interval. No automated test. Close the Arduino IDE first (it holds COM3) |
 | Drawing package ([docs/drawings/](docs/drawings/README.md)) | Implemented 2026-11-09; a preliminary, pre-sizing design, not checked against anything built. **Revision C, 2026-11-10:** one full-length sting per ball, no sleeve or separate stems (D-016); stainless short M3 screws at the balance; the shield attached to the sphere floor insert; every parts-list status as ordered; the unused draft sheet code deleted (the page rebuilt byte-identical before the content changes). `python docs/drawings/page.py` rebuilds the page (standard library only). Checked: every callout has a parts-list row and every part is drawn (`parts never drawn: []`). The owner's private published copy on claude.ai matched revision B and has not been republished as C or D (owner's call; TODO P0). **Revision D, 2026-11-17:** electrical sheets 11 (system block diagram) and 12 (interface schematic, electrical parts list, net list); sheet 9's wiring note and HX711 pins point to sheet 12; parts-list statuses Ordered → On hand. `wtlib.py` gained an electrical key and title-block fields, refactored first with byte-identical output. **Sheet 12 revision E, 2026-11-23:** the connectors in each part's pin order (straight cables), a five-pin J3, C1 on the shield, the HX711 in board order with its pad names (D-020); sheets 1–11 unchanged; the last text-only edits could not be previewed (Edge stopped writing screenshots). **Revision F, 2026-11-26: sized** from D-022 to D-031 (stations, joints, bolt patterns, seams, taps, window and black wall, sealed box, image run as view H, cradles; parts list with items 55–57; TBD register cut to measurements and test prints; findings resolved). Every changed sheet previewed and the overlaps fixed; `parts never drawn: []`. **Not rebuilt for D-033 (2026-11-30):** item 98 still shows filament pins in the corner-piece seams, not the tongue and groove; listed as a known difference in the [drawings README](docs/drawings/README.md) |
 | Sizing sheets ([cad/sizing/](cad/sizing/README.md)) | **Implemented 2026-11-26** (documentation): one dimension sheet per part (contraction, flanges, coupons, test section, diffuser, settling chamber, balance, supports) and two standard-library scripts, `contraction.py` and `profiles.py`, which write the Fusion points files in cm (ImportSplineCSV reads cm) and mm copies. Not checked against anything built; hole sizes wait on the test coupons. **Updated 2026-11-30 for D-033:** the tongue-and-groove sizes, Fusion steps and gluing order in the [flange sheet](cad/sizing/flanges.md#the-corner-pieces-d-023), coupon C5 now tests that fit |
-| Owner's CAD exports (`cad/main cad files/`, 3MF from Fusion 360) | **In progress (2026-11-26/27):** the honeycomb, settling chambers C1–C3, the whole diffuser, the fan inlet ring and the contraction (two parts), drawn by the owner (D-017). Each checked by measuring the mesh: sizes, walls, flanges, every hole's size, position and depth, chamfers, curves against their equations (the contraction's inside within 0.029 mm), and mating holes lining up. All match the sheets, with the owner's kept changes (diffuser 189 overall, socket 27 deep; [diffuser sheet](cad/sizing/diffuser.md)). Still whole: C1–C3 and the contraction's inlet ring are to be cut into corner pieces, with the tongue and groove in the seam faces (D-033); the diffuser is to be cut at its mid joint. Nothing printed |
+| Owner's CAD exports (`cad/main cad files/`, 3MF from Fusion 360) | **2026-12-16:** the diffuser re-exported at the Ø142 inlet and passing in its third round (inside within 0.05 of the S-curve, wall 3.00); its round flange then changed to Ø178 with holes on Ø166, to redo. The fan ring re-exported with a straight Ø150.5 socket and the new flange, in progress: one wall diameter to correct, the lip and four slots to add ([diffuser sheet](cad/sizing/diffuser.md)). **In progress (2026-11-26/27):** the honeycomb, settling chambers C1–C3, the whole diffuser, the fan inlet ring and the contraction (two parts), drawn by the owner (D-017). Each checked by measuring the mesh: sizes, walls, flanges, every hole's size, position and depth, chamfers, curves against their equations (the contraction's inside within 0.029 mm), and mating holes lining up. All match the sheets, with the owner's kept changes (diffuser 189 overall, socket 27 deep; [diffuser sheet](cad/sizing/diffuser.md)). Still whole: C1–C3 and the contraction's inlet ring are to be cut into corner pieces, with the tongue and groove in the seam faces (D-033); the diffuser is to be cut at its mid joint. Nothing printed |
 | CAD checker (`scripts/check_mesh.py`, `/check-cad`) | **Implemented and tested 2026-11-27** (owner's request: "why not make a skill"): `info`, `layers`, `cut`, `match` on 3MF meshes, standard library; 15 unit tests in `tests/test_check_mesh.py`; procedure in `.claude/skills/check-cad/SKILL.md`. Reproduces the 2026-11-26 checks of the first four exports, and reads holes at their drawn size (Ø4.000 where the old area method read 3.98). Fixed the same day to notice small bosses on flat walls |
 | Electronics walk-through ([docs/electronics_walkthrough.md](docs/electronics_walkthrough.md)) | Written 2026-11-17 for a beginner: the ideas needed, how the wiring and pins were decided, reading the schematic, power, the breadboard bring-up steps (Planned), breadboard to PCB, self-check questions, resources. Documentation only. Corrected 2026-11-18 from the delivered parts (HX711 pad names, SDP810 pin view, BME280 cable and first checks); steps 1–3 done on the bench 2026-11-23; §7 and §10 updated 2026-11-23 for the shield PCB (pin order, connector type, KiCad) |
 | Shield PCB (`PCB/arduino_shield/`, KiCad 10) | **Built 2026-12-12 and Verified for function** (one of five boards, soldered by the owner; [tests](docs/experimental_setup.md#assembly-and-tests-2026-12-12)). Designed 2026-11-23, ordered 2026-11-26: drawn by the owner from KiCad's Arduino Mega shield template ([D-020](DECISIONS.md)). Final ERC: 69 warnings, all the template's labels on unused pins, 0 errors. Final DRC with schematic parity: 0 unconnected items, 0 parity issues, 9 harmless warnings. Gerbers (7 layers) and drill files in `gerbers/`, checked by the agent (layers, outline 101.6 × 53.34 mm, 112 pads and 113 mask openings per side, 118 holes); ordered from JLCPCB with these files (zip checked byte for byte), received by 2026-12-12. **2026-11-26:** title block filled in (revision 1); a KiCad local-history restore that night changed only the title block, one note's position and the plot settings (copper, nets and outline compared with `397c671`: identical). Agents check it with `kicad-cli` on a copy (commands in the [session log](docs/sessions/2026-11-23-sensor-shield-pcb.md#5-commands-and-scripts-executed)) |
 | Weighing form ([docs/forms/calibration-mass-weighing.xlsx](docs/forms/calibration-mass-weighing.xlsx)) | Implemented 2026-11-19 and used once ([EXP-001](docs/data_catalog.md#exp-001-calibration-mass-weighing)): one sheet in Times New Roman (owner's request), the balance details, three readings per piece, and mean, spread and mean − nominal by formula; Excel computed them on the owner's copy. Reset to a blank template after the filled copy was filed in `data/raw/`. Built by an agent script in the scratchpad (not kept) |
 | `scripts/sync_status.py`: Git sync check for agents | Verified by `tests/test_sync_status.py` (10 tests on throwaway local repos: behind, ahead, diverged, local-change collisions, empty remote). States seen live so far, each correct for the situation: `NO_COMMITS_YET`, `UP_TO_DATE`, `FETCH_FAILED`, `AHEAD` (the last two on 2026-10-31, in the owner's terminal) |
 | `scripts/check_docs.py`: documentation consistency check | Verified by `tests/test_check_docs.py` (10 tests) and clean runs on this repo |
-| `/catchup` | Verified 2026-10-29 by a fresh agent. States exercised live so far: `NO_COMMITS_YET` (2026-10-29) and `UP_TO_DATE` (2026-10-30, 2026-10-31, 2026-11-01, 2026-11-02, 2026-11-05, 2026-11-08, 2026-11-09, 2026-11-10, 2026-11-15, 2026-11-17, 2026-11-19, 2026-11-22, 2026-11-23, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-30, 2026-12-12, 2026-12-15); the others are covered by unit tests. |
-| `/wrap` | Verified 2026-10-31. Run by an agent that did not write the skill, with `check_docs.py` at 0 failures. The owner committed and pushed with the commands it gave (`cc51fff..5bc60f0`, then `b710093`, `7db221f`, `9b42a07`, `748dae9`, `8fda08f`, `c04de1b`, `b22a45b`, `36f39eb`, `d7f5cdf`, `0351407`, `b08a151`, `0558370`, `507f71c`, `c768e2c`, `f4fa904`, `f5616a3`, `2ac0809`, `5cb8b7a`, `ce69a57`, `8904785`, `ff2ac6e`, `fd20afe`, `604ee42`, `1ffd4a1`, `f10f315`, `397c671`, `ac895a3`, `f210b9e`, `83d6fad`, `163e568`, `81e1b2a`, `97953af` and `52c7cb0`; `UP_TO_DATE` afterwards). One content error in its first run was corrected by the second ([log](docs/sessions/2026-10-31-literature-review-and-design-inputs.md)). |
+| `/catchup` | Verified 2026-10-29 by a fresh agent. States exercised live so far: `NO_COMMITS_YET` (2026-10-29) and `UP_TO_DATE` (2026-10-30, 2026-10-31, 2026-11-01, 2026-11-02, 2026-11-05, 2026-11-08, 2026-11-09, 2026-11-10, 2026-11-15, 2026-11-17, 2026-11-19, 2026-11-22, 2026-11-23, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-30, 2026-12-12, 2026-12-15, 2026-12-16); the others are covered by unit tests. |
+| `/wrap` | Verified 2026-10-31. Run by an agent that did not write the skill, with `check_docs.py` at 0 failures. The owner committed and pushed with the commands it gave (`cc51fff..5bc60f0`, then `b710093`, `7db221f`, `9b42a07`, `748dae9`, `8fda08f`, `c04de1b`, `b22a45b`, `36f39eb`, `d7f5cdf`, `0351407`, `b08a151`, `0558370`, `507f71c`, `c768e2c`, `f4fa904`, `f5616a3`, `2ac0809`, `5cb8b7a`, `ce69a57`, `8904785`, `ff2ac6e`, `fd20afe`, `604ee42`, `1ffd4a1`, `f10f315`, `397c671`, `ac895a3`, `f210b9e`, `83d6fad`, `163e568`, `81e1b2a`, `97953af`, `52c7cb0` and `a4e45f8`; `UP_TO_DATE` afterwards). One content error in its first run was corrected by the second ([log](docs/sessions/2026-10-31-literature-review-and-design-inputs.md)). |
 | No-push guard (`.claude/settings.json`) | Verified 2026-10-29: `git push -h` was blocked by Claude Code for both the Bash and PowerShell tools. |
 
 Dependencies: Python 3 standard library only, developed with Python 3.13 on Windows 11.
@@ -642,6 +642,19 @@ bring-up of every sensor (2026-11-23) and the 2026-11-26 breadboard checks are r
   - Photos filed: the base (10) and the assembled shield (2). A filament estimate from the CAD exports: about
     4.5–6 kg of PLA, all black (owner), against 4 kg ordered ([buy list](docs/buy_list.md) §2). See
     [the session log](docs/sessions/2026-12-15-s6-arrival-and-fan-stand.md).
+  - Committed and pushed as `a4e45f8` (2026-12-15).
+- 2026-12-16: the diffuser and the fan ring redrawn for the S6 (CAD only; nothing printed, run or measured).
+  - `/catchup`: `UP_TO_DATE` at `a4e45f8`. Found: the docs still called the 2026-12-15 session uncommitted, and two
+    lists still asked whether solder is at home.
+  - **The diffuser at the Ø142 inlet** passed its check in the third round (the outside loft first started at the old
+    Ø158, then the chamfer under the round flange kept its fixed 7). Inside within 0.05 of the S-curve, wall 3.00.
+  - **The fan ring:** the socket redrawn straight, Ø150.5 inside and Ø156.5 outside, 27 deep (note on
+    [D-035](DECISIONS.md)). The owner's "about 147 over about 42" was a caliper reading, so the collar measurement
+    27 mm in is no longer needed. In progress.
+  - **Screw room (agent's 2026-12-15 error, found by measuring the ring):** on the Ø160 bolt circle the socket
+    blocked every screw head by 1.0 mm. **The owner chose Ø166 bolts and Ø178 flanges** for the ring, the diffuser
+    and screen 12a's frame (note on [D-034](DECISIONS.md)). Screen 12a's frame was never exported and is drawn new.
+    See [the session log](docs/sessions/2026-12-16-diffuser-and-fan-ring-redraw.md).
 
 ## 7. Data and analyses
 
@@ -699,11 +712,12 @@ Estimates are spread across these files; all are **calculations from assumed val
 
 ## 9. Bugs, equipment issues, blockers
 
-- **Not blocked: the sizing is done and the CAD is in progress (2026-12-15; no new export since 2026-11-27).**
-  - The owner is drawing the parts first. Exported and checked: honeycomb, C1–C3, diffuser, fan ring, contraction (two
-    parts). **The diffuser and fan ring exports have the old Ø152 inlet: to redraw at Ø142 (D-034), with screen 12a's
-    frame, and the ring as a slotted socket (D-035).** Next: that redraw, the corner-piece cuts with the tongue and
-    groove (D-033), the diffuser's mid cut, the fan stand, then the test section.
+- **Not blocked: the sizing is done and the CAD is in progress (2026-12-16).**
+  - The owner is drawing the parts first. Exported and checked: honeycomb, C1–C3, diffuser (Ø142 inlet, 2026-12-16),
+    contraction (two parts). **In progress:** the fan ring (straight socket; one wall diameter to correct, the lip and
+    slots to add). **To redo:** the diffuser's round flange at Ø178 with holes on Ø166 (note on D-034). Next: those,
+    screen 12a's frame (drawn new), the corner-piece cuts with the tongue and groove (D-033), the diffuser's mid cut,
+    the fan stand, then the test section.
   - Printing waits on test coupons C1–C5, and C1 needs an M3 heat-set insert tip (T18 tips bought by 2026-12-12;
     whether one is an insert tip is to confirm).
   - **The S6 arrived 2026-12-15**, before the tunnel can run (note on D-025), so its return window will probably close
@@ -856,7 +870,7 @@ screen's pressure drop). **Answered, kept for their history:** 1–5, 7, 10–12
    - other electronics the owner thinks they have;
    - the bench supply's maximum voltage and current (needed only for a 12 V DC fan);
    - the filament amounts, and which "check house" items are at home (power strip, sealant, super glue,
-     heat-shrink, solder, steel rule, files, hacksaw, tin snips); not yet reported. Sandpaper, duct tape, screws,
+     heat-shrink, steel rule, files, hacksaw, tin snips; solder, flux and wick are at home, 2026-11-26); not yet reported. Sandpaper, duct tape, screws,
      rubber feet and the scoring knife were bought instead (2026-11-09/10).
 10. **Where is the airspeed reference measured during force runs? Answered 2026-11-26:** S taps in the settling
     chamber 75 before the contraction (D-023, D-027), E taps 56 into the test section and M taps in the side walls at
@@ -1090,16 +1104,18 @@ design are summarized in the notes under `resources/notes/`. Worth noting:
 See [TODO.md](TODO.md) for the full list. In order:
 
 1. **Owner:**
-   - commit and push this session ([commands](docs/sessions/2026-12-15-s6-arrival-and-fan-stand.md#13-manual-git-commands-as-given-to-the-owner));
+   - commit and push this session ([commands](docs/sessions/2026-12-16-diffuser-and-fan-ring-redraw.md#13-manual-git-commands-as-given-to-the-owner));
    - **run the S6 on its own** at all 10 speed levels while it can still be returned, and note the return deadline;
-     measure the collar's outside 27 mm in from its tip (the socket's mouth) and one stick-on foot's height (the
-     stand's block);
+     measure one stick-on foot's height (the stand's block). The collar 27 mm in is no longer needed (2026-12-16);
    - send the agent the T18 tips' names or a photo, so it can check that one is an M3 heat-set insert tip (coupon C1
      needs it); a heat gun is optional;
-   - **CAD (D-017), in progress** (exported and checked: honeycomb, C1–C3, diffuser, fan ring, contraction in two
-     parts; nothing new since 2026-11-27):
-     - **first, redraw the diffuser at Ø142** (`fan_in_d` = 142; round flange Ø172, 6 bolts on Ø160; check 79.44 across
-       the flats at x = 43.75) and screen 12a's frame to match ([diffuser sheet](cad/sizing/diffuser.md), D-034);
+   - **CAD (D-017), in progress** (exported and checked: honeycomb, C1–C3, the diffuser at Ø142 (2026-12-16),
+     contraction in two parts; the fan ring in progress):
+     - **first, finish the fan ring:** the outside from the socket's floor to the flange back to Ø156.5 (it is
+       Ø158.5), the lip at the mouth (Ø158.5, 2 long) and the four slots (3 wide, 22 long, 90° apart)
+       ([diffuser sheet](cad/sizing/diffuser.md), "As drawn (2026-12-16)");
+     - **then the diffuser's round flange:** Ø178, holes Ø4 × 6 deep on Ø166, chamfer 15 (note on D-034); and screen
+       12a's frame, drawn new: Ø142 inside, Ø178 outside, 2 thick, 6 × Ø3.4 on Ø166;
      - then the corner-piece cuts: C2 first (simplest), then C1, C3 (its mist-port piece is its own model) and the
        contraction's inlet ring, with the tongue and groove in the seam faces ([D-033](DECISIONS.md), [flange sheet](cad/sizing/flanges.md));
      - the diffuser cut at the middle of its curve (87.5 from the curve's start), flanges around the wall there;
@@ -1110,8 +1126,8 @@ See [TODO.md](TODO.md) for the full list. In order:
      - print and report test coupons C1–C5 before any big part, with C4 standing on its edge and C5 testing the
        tongue-and-groove fit and the ClearWeld glue, after a timed dry rehearsal of the halves step
        ([cad/sizing/coupons.md](cad/sizing/coupons.md));
-     - the fan ring as a slotted socket (D-035; coupon C7 first) and the fan stand, a block with four Ø11 pegs 6 tall
-       ([supports sheet](cad/sizing/supports.md)), once the two measurements above are in;
+     - coupon C7 (a full-depth slice of the finished fan ring, PETG-CF, tried on the fan with its clamp) and the fan
+       stand, a block with four Ø11 pegs 6 tall ([supports sheet](cad/sizing/supports.md)), once the foot is measured;
      - check the agent's Fig. 5 reading at A = 4.0 ([TODO.md](TODO.md) P0, the document checklists);
    - **close the bring-up** (TODO P0): the Adafruit BME280 Library version, which wire moved when the BME280 reset;
      mark the SDP810's High barb;
@@ -1136,6 +1152,6 @@ See [TODO.md](TODO.md) for the full list. In order:
 - Local path: `C:\Users\nuhbm\OneDrive\Desktop\nuhs projects\2 - Wind Tunnel`
 - Remote: `origin` → https://github.com/nuhshaheer/wind-tunnel (**public since 2026-11-26**, D-031; holds `cc51fff`, `5bc60f0`, `b710093`,
   `7db221f`, `9b42a07`, `748dae9`, `8fda08f`, `c04de1b`, `b22a45b`, `36f39eb`, `d7f5cdf`, `0351407`, `b08a151`,
-  `0558370`, `507f71c`, `c768e2c`, `f4fa904`, `f5616a3`, `2ac0809`, `5cb8b7a`, `ce69a57`, `8904785`, `ff2ac6e`, `fd20afe`, `604ee42`, `1ffd4a1`, `f10f315`, `397c671`, `ac895a3`, `f210b9e`, `83d6fad`, `163e568`, `81e1b2a`, `97953af` and `52c7cb0`). The account was `nuhshaheer-2007` until
-  2026-11-02, and the old URL redirects. The local `origin` points at the new URL (checked 2026-11-02, 2026-11-15, 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-22, 2026-11-23, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-30, 2026-12-12 and 2026-12-15).
+  `0558370`, `507f71c`, `c768e2c`, `f4fa904`, `f5616a3`, `2ac0809`, `5cb8b7a`, `ce69a57`, `8904785`, `ff2ac6e`, `fd20afe`, `604ee42`, `1ffd4a1`, `f10f315`, `397c671`, `ac895a3`, `f210b9e`, `83d6fad`, `163e568`, `81e1b2a`, `97953af`, `52c7cb0` and `a4e45f8`). The account was `nuhshaheer-2007` until
+  2026-11-02, and the old URL redirects. The local `origin` points at the new URL (checked 2026-11-02, 2026-11-15, 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-22, 2026-11-23, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-30, 2026-12-12, 2026-12-15 and 2026-12-16).
 - Branch: `main`

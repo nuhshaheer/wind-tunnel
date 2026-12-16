@@ -23,7 +23,9 @@ Emboss each hole's size beside it (for example "3.9") so the pieces can't get mi
   the mouth), in PETG-CF, sized from the measured collar ([D-035](../../DECISIONS.md); sizes in the
   [README](README.md)). Wrap the collar in the neoprene, push the socket on with the clamp loose, then tighten.
   **Pass:** it slides on by hand with the clamp loose, sits square on the collar's tip, and holds firmly once tightened,
-  with no finger cracked. Waits on the collar's outside diameter 27 from its tip.
+  with no finger cracked. ~~Waits on the collar's outside diameter 27 from its tip.~~ Since 2026-12-16 the socket is
+  straight, Ø150.5 inside (note on [D-035](../../DECISIONS.md)), so C7 can be drawn and printed once the ring passes
+  its check.
 
 ## Record the results
 

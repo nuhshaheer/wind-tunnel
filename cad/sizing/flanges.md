@@ -90,6 +90,7 @@ straight or leans away from the bolt line. Measured on the owner's exported cont
 | J250, C3 → contraction | C3's wall, straight at 128; bolt line 134 | unlimited | works |
 | J220, at x = 82 | the inlet ring's wall leans outward toward the inlet: it reaches the head's edge (116.1) 1.4 behind the flange and the bolt line (118.85) 9 behind it | 9 mm | **cannot be assembled**; glued instead (D-032) |
 | J100, contraction exit | the wall flares outward upstream, crossing the bolt line (59) about 51 behind the exit flange | about 50 mm | works (an L-key or a short driver) |
+| Round joint, fan ring → diffuser (found 2026-12-16) | the ring's socket, straight at Ø156.5 (78.25 from the axis), with its lip at Ø158.5, runs 34 upstream of the screw flange | with bolts on Ø160 the heads (77.25–82.75 from the axis) overlap the socket by 1.0: none | **could not be assembled on Ø160** (the 2026-12-15 sizing); bolts moved to Ø166 and the flanges to Ø178 (owner, note on [D-034](../../DECISIONS.md)): the heads clear the socket by 2.0 and the lip by 1.0 |
 
 The bolts at J220 cannot move outward either: the one-piece part prints whole on the 256 bed, which caps its flange at
 249.7, and screws far enough out to clear the wall (about 126 from the centre) need a flange about 264 wide. **Check this

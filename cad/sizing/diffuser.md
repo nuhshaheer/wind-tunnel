@@ -59,16 +59,16 @@ the margin is about 20 %: 3.2 against the 2.6 needed.)
 
 | Part | x | Print | Joints |
 |---|---|---|---|
-| **Fan inlet ring** (item 10) | −40 to 0 | One piece | Upstream: a socket for the fan collar, inside Ø = collar Ø + 2 × 1.6 (neoprene) + about 0.5, **27 deep as drawn** (owner, 2026-11-26; 28 proposed, see "As drawn" below). Size it from the measured collar; print a 10 mm test ring first (coupon C7). **To redraw (2026-12-15, D-034):** the collar is 144.5–145 outside at its tip and widens toward the fan, so the socket's floor must step in to the Ø142 bore as a ledge for the collar's tip (the drawn step to Ø152 would let it slide through). It grips the collar with a **slotted socket held by one of the S6's own clamps** ([D-035](../../DECISIONS.md), owner, 2026-12-15), printed in PETG-CF; sizes in the [README](README.md) (Proposed). Downstream: a round screw flange, 6 thick, Ø172 with 6 bolts on Ø160 (Proposed, 2026-12-15) |
+| **Fan inlet ring** (item 10) | −40 to 0 | One piece | Upstream: a socket for the fan collar, inside Ø = collar Ø + 2 × 1.6 (neoprene) + about 0.5, **27 deep as drawn** (owner, 2026-11-26; 28 proposed, see "As drawn" below). Size it from the measured collar; print a 10 mm test ring first (coupon C7). **To redraw (2026-12-15, D-034):** the collar is 144.5–145 outside at its tip and widens toward the fan, so the socket's floor must step in to the Ø142 bore as a ledge for the collar's tip (the drawn step to Ø152 would let it slide through). It grips the collar with a **slotted socket held by one of the S6's own clamps** ([D-035](../../DECISIONS.md), owner, 2026-12-15), printed in PETG-CF; sizes in the [README](README.md) (Proposed; **straight since 2026-12-16:** Ø150.5 inside, Ø156.5 outside, 27 deep, the outside straight down to the flange). Downstream: a round screw flange, 6 thick, **Ø178 with 6 bolts on Ø166** (owner, 2026-12-16, note on D-034; Ø172 and Ø160 on 2026-12-15 left the screw heads blocked by the socket) |
 | **Screen 12a** | 0 | Round frame | Clamped between the ring and the diffuser's front half |
-| **Diffuser, front half** (D1) | 0 to 87.5 | **One piece, standing on its mid-section screw flange** (226 across the flats with the Ø142 inlet; 231 before), so the screw-head face is flat on the bed like every other part. The round insert flange is on top, with the 45° chamfer under it. The walls narrow going up, at most 42.2° from vertical (along the diagonal; 40.8° before), so the inside needs no supports. (Corrected 2026-11-26. The first version stood D1 on its inlet end, which put the screw-head face underneath, where it would need supports or a chamfer under the heads) | Upstream: round insert flange (Ø142 inside, Ø172 outside, 6 bolts on a Ø160 circle; the standard flange, Proposed, 2026-12-15. It was Ø152, Ø182 and Ø170). Downstream: screw flange around the mid-section, 12 beyond the wall |
+| **Diffuser, front half** (D1) | 0 to 87.5 | **One piece, standing on its mid-section screw flange** (226 across the flats with the Ø142 inlet; 231 before), so the screw-head face is flat on the bed like every other part. The round insert flange is on top, with the 45° chamfer under it. The walls narrow going up, at most 42.2° from vertical (along the diagonal; 40.8° before), so the inside needs no supports. (Corrected 2026-11-26. The first version stood D1 on its inlet end, which put the screw-head face underneath, where it would need supports or a chamfer under the heads) | Upstream: round insert flange (Ø142 inside, **Ø178 outside, 6 bolts on a Ø166 circle**, owner, 2026-12-16, so the ring's screws clear its socket; note on D-034. The 45° chamfer under it is then 15 out and 15 down. It was Ø172 and Ø160 on 2026-12-15, and Ø152, Ø182 and Ø170 before). Downstream: screw flange around the mid-section, 12 beyond the wall |
 | **Screen 12b** | 87.5 | Frame of the mid-section's shape | Clamped in the mid joint |
 | **Diffuser, back half** (D2) | 87.5 to 175 | **Four corner pieces** (D-023), seams mid-wall | Upstream: insert flange around the mid-section. Downstream: J250 screw flange |
 | **Screen 12c** | 175 | J250 frame | Clamped between the diffuser and the settling chamber |
 
 | Joint | Bolts |
 |---|---|
-| Ring → D1 (round, with 12a) | 6 on a Ø160 circle (Ø170 before 2026-12-15), 60° apart, none at the top or bottom centre |
+| Ring → D1 (round, with 12a) | 6 on a **Ø166** circle (owner, 2026-12-16; Ø160 on 2026-12-15, Ø170 before), 60° apart, none at the top or bottom centre. The heads (Ø5.5) then clear the ring's socket (Ø156.5) by 2.0 and its lip (Ø158.5) by 1.0 |
 | D1 → D2 (mid-section, with 12b) | 12: four on the diagonals and two each side of every flat, ±45 from its middle, all on the curve 9 out from the inside face (D2's seams stay clear) |
 | D2 → chamber (J250, with 12c) | 12, the J250 pattern |
 
@@ -97,7 +97,18 @@ checked the exports by cutting sections through the meshes (millimetres, closed 
 | Wall | 3 measured across the axis. The outside was lofted, not shelled, so measured square to the wall it is about 2.8 where the wall is steepest. Fine as is | Drawn |
 
 **Changed 2026-12-15 ([D-034](../../DECISIONS.md)):** the inlet is now Ø142, so the ring, the whole diffuser and screen
-12a's frame are redrawn from the new numbers above before the cut. Then:
+12a's frame are redrawn from the new numbers above before the cut.
+
+**As drawn (2026-12-16, `scripts/check_mesh.py`):**
+
+| Part | As drawn | Status |
+|---|---|---|
+| Diffuser, whole (export 13:17) | One closed body, 189 overall. Inlet Ø142; round insert flange Ø172, 8 thick, 6 × Ø4.000 holes 6 deep on Ø160; a straight chamfer from the Ø172 edge to the wall, 11.98 down. Inside within 0.05 of the S-curve at x = 10, 21.875, 43.75, 87.5, 131.25, 153.125 and 170 across the flats (79.397 at 43.75 against 79.438; 97.974 at 87.5 against 98.000) and within 0.015 along the diagonal (87.528 and 123.888, exact). Wall 3.00–3.03 across the flats. Square end as before (12 × Ø3.4 on the J250 pattern, no chamfer). Volume 572.2 cm³ | Matches the sheet as it stood. **The round flange is to redraw at Ø178 with holes on Ø166 and a 15 chamfer** (decided after this export, 2026-12-16) |
+| Fan inlet ring (export 14:06) | One closed body, 40 long. Socket Ø150.5 inside, Ø156.5 outside, 27 deep; the Ø142 bore from the socket's floor through; flange Ø178, 6 thick, 6 × Ø3.4 on Ø166; volume 120.2 cm³ | In progress: the outside from the socket's floor to the flange is Ø158.5 (should be Ø156.5), and the lip at the mouth and the four slots are not drawn yet |
+
+Three diffuser rounds that day: the outside loft still started at the old Ø158, which left the wall 8 thick at the
+inlet (5.5 at mid-length); then the chamfer under the round flange kept its fixed 7, which left a flat 5 wide ring
+under the flange (it would sag when D1 prints with that flange on top); then it passed. Then:
 
 Still to draw: the cut at the middle of the curve, **x = 87.5 from where the curve starts (95.5 from the round flange's
 face)**. There the flanges go around the wall, with no straight length added, because the wall is at its steepest. D1
@@ -108,8 +119,9 @@ D2 is cut into four corner pieces.
 
 1. The fan's collar: **measured 2026-12-15 (owner, calipers, several times):** 141 inside and 144.5–145 outside at
    its tip (a tape wrap gave 143.5 outside), widening toward the fan to about 147 over about 42 (owner's estimate).
-   Still to measure: the outside 27 in from the tip, where the socket's mouth sits. It sets the ring's socket
-   (coupon C7), with how the socket grips the collar.
+   ~~Still to measure: the outside 27 in from the tip, where the socket's mouth sits.~~ **Not needed (2026-12-16):** the
+   "about 147 over about 42" came from a caliper reading (owner), and the straight Ø150.5 socket fits anything from 145
+   to 147 there (note on [D-035](../../DECISIONS.md)). Coupon C7 tests the fit.
 2. ~~Whether the inlet Ø152 matches the collar's inside~~ **Answered 2026-12-15 (D-034):** the inlet is Ø142.
 
 Sources: D-023, D-025, D-026, D-034 in [DECISIONS.md](../../DECISIONS.md); [Mehta1977](../../resources/notes/Mehta1977.md) and

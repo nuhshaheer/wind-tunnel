@@ -14,8 +14,8 @@ Owner tasks are physical or account actions that an agent cannot do.
     is an insert tip).
   - Then the parts, in the order of [cad/sizing/README.md](cad/sizing/README.md): the contraction (inlet ring and
     one-piece part), the test section (front body, extension, top panel, image panel, floor inserts), the settling
-    chamber, the diffuser, the balance (box, door, module, mount, shield), the supports. The fan's inlet ring waits on
-    one more collar measurement (coupon C7, D-035).
+    chamber, the diffuser, the balance (box, door, module, mount, shield), the supports. The fan's inlet ring is being
+    redrawn (2026-12-16) with a straight socket that needs no further collar measurement (note on D-035).
   - **In progress (started 2026-11-26,
     [log](docs/sessions/2026-11-26-pdfs-decisions-register-and-cad-start.md)).** The owner is drawing the parts
     first and will print the coupons before any big part. **Exported as 3MF to `cad/main cad files/` and checked by the
@@ -25,8 +25,9 @@ Owner tasks are physical or account actions that an agent cannot do.
     - the diffuser, whole: 189 overall, the 175 curve plus its end flanges (owner kept it);
     - the fan inlet ring: a straight Ø156.1 socket 27 deep (owner kept it), on the 6 in collar placeholder.
 
-    **The diffuser and the ring have the old Ø152 inlet: redraw both at Ø142 (D-034, 2026-12-15), the ring as a slotted
-    socket (D-035).**
+    **Redrawn at Ø142 on 2026-12-16 (D-034; [log](docs/sessions/2026-12-16-diffuser-and-fan-ring-redraw.md)):** the
+    diffuser passes its check (third round), but its round flange is to redo at Ø178 with holes on Ø166, decided after
+    that export (note on D-034). The ring is in progress (below).
 
     **Exported and checked 2026-11-27** ([log](docs/sessions/2026-11-27-cad-checker-c2-c3-contraction.md); with `scripts/check_mesh.py`, `/check-cad`):
     - settling chamber C2, whole (passed first time);
@@ -35,10 +36,16 @@ Owner tasks are physical or account actions that an agent cannot do.
     - the contraction in two parts: the inlet ring (0–82) and the one-piece part (82–250, exit flange with 8 holes and
       2 pin holes), glued at 82 with 4 filament pins ([D-032](DECISIONS.md)).
 
-    Drawn, not exported: screen 12a's frame (to redraw at Ø142 too). Next:
-    - **first, the diffuser redrawn at Ø142** (`fan_in_d` = 142; round flange Ø172, 6 bolts on Ø160; at x = 43.75 the
-      rails are 79.44 across the flats and 87.53 along the diagonal) and screen 12a's frame to match
-      ([diffuser sheet](cad/sizing/diffuser.md));
+    Screen 12a's frame: drawn at Ø152 on 2026-11-26 but never exported, and the owner could not find it (2026-12-16), so
+    it is drawn new. Next:
+    - **first, finish the fan ring** (export of 14:06, 2026-12-16; [diffuser sheet](cad/sizing/diffuser.md), "As drawn
+      (2026-12-16)"): the outside between the socket's floor and the flange back from Ø158.5 to **Ø156.5**; the lip at
+      the mouth (Ø158.5, 2 long); the four slots (3 wide, 22 long from the mouth, 90° apart). Already right: socket
+      Ø150.5 / Ø156.5, 27 deep; Ø142 bore; flange Ø178 with 6 × Ø3.4 on Ø166; one body;
+    - **the diffuser's round flange at Ø178, holes Ø4 × 6 deep on Ø166, chamfer 15** (note on D-034); then `match` its
+      holes against the ring's;
+    - **screen 12a's frame:** two layers 2 thick, Ø142 inside, Ø178 outside, 6 × Ø3.4 on Ø166, holes at the same angles
+      as the flanges';
     - the corner-piece cuts, with the tongue and groove in the seam faces ([D-033](DECISIONS.md); sizes and Fusion
       steps in the [flange sheet](cad/sizing/flanges.md#the-corner-pieces-d-023)): C2 first (simplest), then C1, C3 (its
       mist-port piece is its own model) and the contraction's inlet ring;
@@ -50,8 +57,9 @@ Owner tasks are physical or account actions that an agent cannot do.
     - the fan stand (new 2026-12-15): a PLA block about 160 along × 150 across, its top 64.5 above the bench with the
       stick-on feet on, four Ø11.0 pegs 6 tall with a 1 × 45° chamfer at ±40.18 along and ±52.47 across
       ([supports sheet](cad/sizing/supports.md); note on D-035). Waits on one foot's height;
-    - the fan ring as a slotted PETG-CF socket ([sizing README](cad/sizing/README.md), D-035), after coupon C7. Waits on
-      the collar's outside 27 mm in from its tip.
+    - coupon C7, a full-depth slice of the finished fan ring in PETG-CF, tried on the fan with its clamp
+      ([coupons.md](cad/sizing/coupons.md)). ~~Waits on the collar's outside 27 mm in from its tip~~: not needed since
+      the straight socket (2026-12-16).
   - **Owner, before drawing the spacers and 12d's frame:** choose what the spacers push on. Proposed: four small corner
     tabs on the upstream layer of 12d's frame, spacers 50 long
     ([settling_chamber.md](cad/sizing/settling_chamber.md#found-while-preparing-the-cad-2026-11-26)).
@@ -60,8 +68,8 @@ Owner tasks are physical or account actions that an agent cannot do.
   - ~~Owner, before drawing C3: choose the mist port's place~~ **answered 2026-11-27: one port, on the camera-side
     corner piece** ([settling-chamber sheet](cad/sizing/settling_chamber.md#found-while-preparing-the-cad-2026-11-26)).
   - ~~Owner: say whether the S6 is bought now or last; measure its collar~~ **answered 2026-12-15: bought and arrived;
-    collar 141 inside, 144.5–145 outside at its tip (`collar_d` = 145; D-034).** Still to measure: the collar's outside
-    27 mm in from its tip (the socket's mouth) and one stick-on foot's height (the stand's block).
+    collar 141 inside, 144.5–145 outside at its tip (`collar_d` = 145; D-034).** Still to measure: one stick-on foot's
+    height (the stand's block). ~~The collar's outside 27 mm in from its tip~~: not needed (2026-12-16, note on D-035).
   - Estimate 12–25 h (owner's own estimate about 10 h).
   - Outcome: 3MF exports in `cad/main cad files/` (D-004's size rule). Verify: the agent runs `/check-cad` on each
     export (one closed body, fits the 256 mm bed or will once split, key dimensions match the sheets, mating holes line
@@ -108,8 +116,8 @@ Owner tasks are physical or account actions that an agent cannot do.
     (owner, 2026-12-15), so perhaps 1–2 kg more black later: estimate 2026-12-15, [buy list](docs/buy_list.md) §2) and
     PETG-CF (the loaded parts need roughly 0.5–1 kg; weigh the spools; buy plain PETG only if less is left);
   - which **"check house" items** are at home: power strip, sealant, super glue, ~~an epoxy for the glued
-    seams~~ (**bought 2026-11-30: J-B Weld ClearWeld 5 Minute Epoxy**, D-033), heat-shrink, solder, steel
-    rule, files, hacksaw, tin snips;
+    seams~~ (**bought 2026-11-30: J-B Weld ClearWeld 5 Minute Epoxy**, D-033), heat-shrink, ~~solder~~ (solder, flux
+    and wick at home, owner 2026-11-26), steel rule, files, hacksaw, tin snips;
   - ~~what the school lab balance reads to~~ **answered 2026-11-19: 0.01 g** (CGOLDENWALL HZ50002B, 5000 g; owner);
   - ~~which CAD program you use~~ **answered 2026-11-17: Fusion 360** (owner; note on D-017);
   - optional: **hours a week and any deadline** (added 2026-11-15), to narrow the schedule estimate (about 70–155 h to
@@ -759,3 +767,13 @@ Owner tasks are physical or account actions that an agent cannot do.
   failures ([session log](docs/sessions/2026-12-15-s6-arrival-and-fan-stand.md)).
 - [x] 2026-12-15: **Filament estimate recomputed from the CAD exports** (was "recompute at sizing" in the buy list):
   about 4.5–6.2 kg of PLA and 0.5–1 kg of PETG-CF, Preliminary, not sliced ([buy list](docs/buy_list.md) §2).
+- [x] 2026-12-15: Owner committed and pushed the S6 session as `a4e45f8`; `/catchup` confirmed `UP_TO_DATE` on
+  2026-12-16 ([session log](docs/sessions/2026-12-16-diffuser-and-fan-ring-redraw.md)).
+- [x] 2026-12-16: **The diffuser redrawn at the Ø142 inlet and checked** (owner draws, agent measures the 3MF, three
+  rounds): one body, 189 overall, inside within 0.05 of the S-curve, wall 3.00, round flange Ø172 with 6 × Ø4 on Ø160
+  and its chamfer 11.98 down. CAD geometry only, not printed. Its round flange then changed (next item)
+  ([diffuser sheet](cad/sizing/diffuser.md), "As drawn (2026-12-16)").
+- [x] 2026-12-16: **Screw room at the round joint fixed by decision** (owner, note on [D-034](DECISIONS.md)): bolts
+  on Ø166 and flanges Ø178 on the fan ring, the diffuser and screen 12a's frame, because on Ø160 the socket blocked
+  every screw head by 1.0 mm (agent's 2026-12-15 sizing error, found by measuring the ring). The ring's socket is
+  straight, Ø150.5 inside (note on [D-035](DECISIONS.md)), so the collar measurement 27 mm in is no longer needed.

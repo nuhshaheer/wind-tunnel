@@ -1050,8 +1050,19 @@ Template:
   just ahead of screen 12a).
 - Evidence / source: the owner's measurements and sketch of 2026-12-15 (the session log of that day);
   [Mehta1977 notes](resources/notes/Mehta1977.md), Figs. 5 and 7; [diffuser sheet](cad/sizing/diffuser.md).
-- Status: Accepted (owner, 2026-12-15). The flange sizes are Proposed. How the socket grips the collar: D-035, decided
-  the same day.
+- Status: Accepted (owner, 2026-12-15). The round flanges are Ø178 with 6 bolts on Ø166, chosen by the owner on
+  2026-12-16 (note below); the other flange details are Proposed. Before that: "The flange sizes are Proposed." How the
+  socket grips the collar: D-035, decided the same day.
+- Note 2026-12-16 (owner: "yes go with 166 and 178"): **the round joint's six bolts move out to a Ø166 circle and its
+  flanges to Ø178 outside**, on the fan ring, the diffuser and screen 12a's frame (were Ø160 and Ø172 above). Found by
+  the agent while checking the redrawn fan ring with `scripts/check_mesh.py`: the socket's outside (Ø156.5, 78.25 from
+  the axis) stood 1.0 mm into the path of every M3 head (Ø5.5) on the Ø160 circle, so no screw could be put in from the
+  fan side. The 2026-12-15 sizing above moved the bolts in from Ø170 without checking them against the socket (the
+  agent's error). On Ø166 the heads clear the socket by 2.0 and its lip (Ø158.5) by 1.0, and the insert keeps 3.75 of
+  plastic to the flange's edge, as on every other flange. With the heads clear, the ring's outside runs straight at
+  Ø156.5 from the socket's mouth to its flange. The diffuser's chamfer under its round flange becomes 15 (Ø178 down to
+  the wall). Alternatives weighed and not chosen: screws from the diffuser side (no flat seat under the chamfer), a
+  1.5 mm socket wall (weak fingers), gluing the ring on (screen 12a could not come out).
 
 ## D-035: Fan inlet ring: a slotted socket held by one of the fan's own clamps
 
@@ -1086,10 +1097,19 @@ Template:
   ([supports sheet](cad/sizing/supports.md)).
 - Evidence / source: the owner's messages and sketches of 2026-12-15 (the session log of that day); D-034;
   [diffuser sheet](cad/sizing/diffuser.md); [sizing README](cad/sizing/README.md).
-- Status: Accepted (owner, 2026-12-15). The sizes are Proposed; the socket's mouth waits on the collar's outside
-  diameter 27 mm from the tip.
+- Status: Accepted (owner, 2026-12-15). The sizes are Proposed; since 2026-12-16 the socket is straight, Ø150.5
+  inside, and needs no further collar measurement (note below). Before that: "the socket's mouth waits on the collar's
+  outside diameter 27 mm from the tip."
 - Note 2026-12-15 (later the same day): the base's holes were measured (four Ø11.49 and four 4.55 × 5.90, rows 80.3
   apart; [supports sheet](cad/sizing/supports.md)). The base is riveted to the fan, and **the owner chose to hold it on
   the stand with four printed pegs in its large holes** ("i think we just go with the simplest option"), over bolts
   through the small holes with nuts on top. Pegs 6 mm tall (owner, the same day, over the 4 first proposed); the
   other peg and platform sizes are Proposed.
+- Note 2026-12-16: **the socket is drawn straight, not tapered.** The owner chose to edit the existing socket ("its
+  easier just to fix it"); the agent gave the numbers: Ø150.5 inside and Ø156.5 outside, 27 deep, on a floor that steps
+  in to the Ø142 bore. The outside runs straight at Ø156.5 down to the flange (D-034 note of the same day), with a lip
+  Ø158.5 × 2 at the mouth and the four 3 mm slots, 22 long from the mouth. The owner's "about 147 over about 42" of
+  2026-12-15 was estimated from a caliper reading (owner, 2026-12-16), so the collar is between 145 and 147 wherever the
+  socket covers it. With the neoprene (2 × 1.6), Ø150.5 leaves about 0.3–1.0 of room near the mouth and about 2.3 at
+  the tip, which the clamp closes through the slots. So the collar's outside 27 mm from its tip no longer needs
+  measuring; coupon C7 is the test. Sizes Proposed.
