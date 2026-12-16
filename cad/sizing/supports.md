@@ -14,7 +14,7 @@ flanges 140. With the axis 175 above the bench:
 | Bottom of the chamber's flanges | 35 |
 | Bottom of the load-cell box (hangs free) | 30 |
 | Bottom of the contraction's exit and test section's flanges (65 below the axis) | 110 |
-| S6 fan's outlet axis | 175: the stand lifts the fan about 69 if its outlet axis is at the middle of its 212 tall body (check on arrival) |
+| S6 fan's outlet axis | 175. **Measured (owner, 2026-12-15): the axis is 110.5 above the bottom of the fan's base**, so the stand's top is 64.5 above the bench, bumper feet included (the first guess, the middle of the 212 tall body, gave a lift of about 69) |
 
 The box hangs freely, clear of the bench, so the balance never carries the tunnel's weight.
 
@@ -35,9 +35,55 @@ sideways.
 
 ## Fan stand (items 6, 7) and inlet guard (item 8)
 
-- A printed cradle under the S6 (body 200 × 320 × 212, maker), raising its outlet axis to 175, with four bumper feet.
-  The fan touches the tunnel only through the neoprene-wrapped collar in the inlet ring (owner's design, 2026-11-08).
-  Size it from the fan on arrival.
+- A printed platform under the S6's base, raising its outlet axis to 175, with four bumper feet. **Measured (owner,
+  2026-12-15):** the base is 130 × 141 (141 along the flow) with mounting holes; the axis is 110.5 above the base's
+  bottom. So the platform's top is 64.5 above the bench, bumper feet included. It holds the base with **four pegs in
+  the base's large holes: Accepted (owner, 2026-12-15: "i think we just go with the simplest option")**; sizes below
+  are Proposed. Also weighed: the owner's sketch of bolts up from below through the small holes, with nuts on top
+  reached from the open sides (it works, but needs hardware, tipping the fan over, and nuts about 70 in under the
+  body). The fan touches the tunnel only through the neoprene-wrapped collar in the inlet ring (owner's design,
+  2026-11-08; slotted socket and clamp, D-035).
+- **The S6's base plate, measured (owner, calipers, 2026-12-15;** photos `docs/images/2026-12-15_s6-base-*.jpg`, each
+  named for its reading). The readings are the agent's from the photos' displays; the hole centres are the agent's
+  arithmetic (reading + half the hole):
+
+  | Feature | Measured | Centre (derived) |
+  |---|---|---|
+  | Plate | 129.52 across the flow × 140.92 along it | |
+  | 4 large holes | Ø11.49 | 6.55 + 5.75 = **12.30** from the side edge; 24.53 + 5.75 = **30.28** from the end edge |
+  | 4 small holes, slightly oval | 4.55 along the flow × 5.90 across it | 32.40 + 2.95 = **35.35** from the side edge; 28.07 + 2.28 = **30.35** from the end edge |
+
+  - **The pattern is the same at all four corners** (owner, 2026-12-15, a marked-up photo,
+    `docs/images/2026-12-15_s6-base-symmetry-marked.jpg`: each of the four distances above is the same at every
+    corner). So, from the plate's centre, x along the flow and y across it:
+
+    | Holes | x | y | Apart, along × across |
+    |---|---|---|---|
+    | 4 large, Ø11.49 | ±40.18 | ±52.47 | 80.37 × 104.93 |
+    | 4 small, 4.55 × 5.90 oval (long across the flow) | ±40.11 | ±29.41 | 80.23 × 58.82 |
+
+    The large and small holes of a row lie on one line to within 0.07, so use **80.3** between the rows for both.
+    Cross-checks: hole centres found in the width photo give small/large spacing across the flow 0.572 (calipers
+    0.561), and rows about 78–81 apart (rough). The end edges are scalloped; the jaw sat on their outermost part.
+  - **The fan does not rock on a flat table** (owner, 2026-12-15), so a flat platform top holds it as the table does
+    and the 110.5 axis height stays true. **It stands on the flat plate; the two ribs are indents** (owner,
+    2026-12-15), so the platform's top can be flat everywhere.
+  - **The base is riveted to the fan** (owner, 2026-12-15, from a picture of the bracket: a U-shaped sheet bracket
+    whose two upturned ends cradle the body, held by rivets), so it does not come off. Screws through its holes
+    would have their heads between the plate and the fan body, out of reach, so the stand uses pegs.
+  - The plate is about 2 thick (owner's estimate, 2026-12-15; not measured).
+- **The platform (sizes Proposed, agent, 2026-12-15; pegs chosen by the owner):**
+  - A flat-topped block about 150 across the flow × 160 along it (the base plus about 10 each way), printed in PLA
+    with sparse infill, so the CAD can be a solid block. Four stick-on bumper feet near the corners underneath.
+  - Height: top 64.5 above the bench with the feet on. The feet are listed as 0.38 in (about 9.7); **measure one**,
+    then the printed block is 64.5 − that (about 55).
+  - Four pegs on top, **Ø11.0, 6 tall (owner, 2026-12-15) with a 1 × 45° chamfer**, at x = ±40.18 (along the flow)
+    and y = ±52.47 (across) from the top's centre. Ø11.0 leaves about 0.5 of play in the Ø11.49 holes; 6 tall pokes
+    about 4 above a 2 plate, so a knock has to lift the fan that far before it comes off (chosen over 4 for that).
+    The room above the large holes is about 21 (estimate, from the body's Ø200).
+    Through the large holes there is open space (the owner's hand shows through one in the width photo).
+  - The block's centre sits under the base's centre; the fan's axis is taken to be over that centre across the flow
+    (the bracket looks symmetric; not measured).
 - Inlet guard: a printed open grille over the fan's inlet. Later.
 
 ## Probe stand (items 50, 51; D-030)

@@ -15,7 +15,7 @@ Owner tasks are physical or account actions that an agent cannot do.
   - Then the parts, in the order of [cad/sizing/README.md](cad/sizing/README.md): the contraction (inlet ring and
     one-piece part), the test section (front body, extension, top panel, image panel, floor inserts), the settling
     chamber, the diffuser, the balance (box, door, module, mount, shield), the supports. The fan's inlet ring waits on
-    the S6's collar (coupon C7).
+    one more collar measurement (coupon C7, D-035).
   - **In progress (started 2026-11-26,
     [log](docs/sessions/2026-11-26-pdfs-decisions-register-and-cad-start.md)).** The owner is drawing the parts
     first and will print the coupons before any big part. **Exported as 3MF to `cad/main cad files/` and checked by the
@@ -25,6 +25,9 @@ Owner tasks are physical or account actions that an agent cannot do.
     - the diffuser, whole: 189 overall, the 175 curve plus its end flanges (owner kept it);
     - the fan inlet ring: a straight Ø156.1 socket 27 deep (owner kept it), on the 6 in collar placeholder.
 
+    **The diffuser and the ring have the old Ø152 inlet: redraw both at Ø142 (D-034, 2026-12-15), the ring as a slotted
+    socket (D-035).**
+
     **Exported and checked 2026-11-27** ([log](docs/sessions/2026-11-27-cad-checker-c2-c3-contraction.md); with `scripts/check_mesh.py`, `/check-cad`):
     - settling chamber C2, whole (passed first time);
     - settling chamber C3, whole: four S taps (Ø8 boss, Ø3.3 socket, Ø0.9 hole) and the mist port (Ø8 boss, Ø4.5 stub,
@@ -32,7 +35,10 @@ Owner tasks are physical or account actions that an agent cannot do.
     - the contraction in two parts: the inlet ring (0–82) and the one-piece part (82–250, exit flange with 8 holes and
       2 pin holes), glued at 82 with 4 filament pins ([D-032](DECISIONS.md)).
 
-    Drawn, not exported: screen 12a's frame. Next:
+    Drawn, not exported: screen 12a's frame (to redraw at Ø142 too). Next:
+    - **first, the diffuser redrawn at Ø142** (`fan_in_d` = 142; round flange Ø172, 6 bolts on Ø160; at x = 43.75 the
+      rails are 79.44 across the flats and 87.53 along the diagonal) and screen 12a's frame to match
+      ([diffuser sheet](cad/sizing/diffuser.md));
     - the corner-piece cuts, with the tongue and groove in the seam faces ([D-033](DECISIONS.md); sizes and Fusion
       steps in the [flange sheet](cad/sizing/flanges.md#the-corner-pieces-d-023)): C2 first (simplest), then C1, C3 (its
       mist-port piece is its own model) and the contraction's inlet ring;
@@ -40,7 +46,12 @@ Owner tasks are physical or account actions that an agent cannot do.
       Flanges go around the wall there with no straight length added; D2's insert flange gets the chamfer, D1's screw
       flange doesn't. Then D2 into four corner pieces;
     - the 50 mm corner spacers and screen frames 12b–12e, after the spacer choice below;
-    - the test section: its front flange's two pins must match the contraction's exit, at (−29.5, 59) and (29.5, −59).
+    - the test section: its front flange's two pins must match the contraction's exit, at (−29.5, 59) and (29.5, −59);
+    - the fan stand (new 2026-12-15): a PLA block about 160 along × 150 across, its top 64.5 above the bench with the
+      stick-on feet on, four Ø11.0 pegs 6 tall with a 1 × 45° chamfer at ±40.18 along and ±52.47 across
+      ([supports sheet](cad/sizing/supports.md); note on D-035). Waits on one foot's height;
+    - the fan ring as a slotted PETG-CF socket ([sizing README](cad/sizing/README.md), D-035), after coupon C7. Waits on
+      the collar's outside 27 mm in from its tip.
   - **Owner, before drawing the spacers and 12d's frame:** choose what the spacers push on. Proposed: four small corner
     tabs on the upstream layer of 12d's frame, spacers 50 long
     ([settling_chamber.md](cad/sizing/settling_chamber.md#found-while-preparing-the-cad-2026-11-26)).
@@ -48,13 +59,18 @@ Owner tasks are physical or account actions that an agent cannot do.
     not Fillet, and that each part is one body.
   - ~~Owner, before drawing C3: choose the mist port's place~~ **answered 2026-11-27: one port, on the camera-side
     corner piece** ([settling-chamber sheet](cad/sizing/settling_chamber.md#found-while-preparing-the-cad-2026-11-26)).
-  - **Owner, also:**
-    - say whether the S6 is being bought now ("im buying the s6", 2026-11-26) or last, as D-025 says;
-    - once it arrives, measure its collar and update `collar_d`, so the ring's socket follows.
+  - ~~Owner: say whether the S6 is bought now or last; measure its collar~~ **answered 2026-12-15: bought and arrived;
+    collar 141 inside, 144.5–145 outside at its tip (`collar_d` = 145; D-034).** Still to measure: the collar's outside
+    27 mm in from its tip (the socket's mouth) and one stick-on foot's height (the stand's block).
   - Estimate 12–25 h (owner's own estimate about 10 h).
   - Outcome: 3MF exports in `cad/main cad files/` (D-004's size rule). Verify: the agent runs `/check-cad` on each
     export (one closed body, fits the 256 mm bed or will once split, key dimensions match the sheets, mating holes line
     up), and the coupons fit.
+- [ ] **Owner: run the S6 on its own while it can still be returned** (new 2026-12-15; note on D-025). It arrived
+  before the tunnel can run, so check it now: it starts, runs at all 10 speed levels, no rattle or rubbing. Note the
+  seller's return deadline (and, if you like, the order date, seller and price paid). Outcome: recorded in the fan row
+  of [docs/experimental_setup.md](docs/experimental_setup.md#flow-generation-and-control). Verify: all 10 levels
+  reported, or a return started before the deadline.
 - [ ] **Owner: confirm the T18 tips** (2026-11-26; [shopping list](docs/shopping_list.md), "Tools for the build").
   **Bought by 2026-12-12 (owner):** the AstroAI 6000-count multimeter, flush cutters, and T18 tips ("idk which specifc
   ones you wanted me to buy, so i jus picked some"). Still: send the agent the tips' names or a photo, so it can check
@@ -88,8 +104,9 @@ Owner tasks are physical or account actions that an agent cannot do.
     up to about 305 mm long;
   - ~~the SDP810 part number on the Mouser order~~ **answered 2026-11-10: Mouser 403-SDP810-125PA, maker's part
     SDP810-125PA** (owner), the ±125 Pa part;
-  - **filament on hand:** PLA (4 kg black arrived by 2026-11-17; the tunnel needs roughly 3–4 kg in all) and PETG-CF (the loaded
-    parts need roughly 0.5–1 kg; buy plain PETG only if less is left);
+  - **filament on hand:** PLA (4 kg black arrived by 2026-11-17; the tunnel needs about 4.5–6 kg in all, every part black
+    (owner, 2026-12-15), so perhaps 1–2 kg more black later: estimate 2026-12-15, [buy list](docs/buy_list.md) §2) and
+    PETG-CF (the loaded parts need roughly 0.5–1 kg; weigh the spools; buy plain PETG only if less is left);
   - which **"check house" items** are at home: power strip, sealant, super glue, ~~an epoxy for the glued
     seams~~ (**bought 2026-11-30: J-B Weld ClearWeld 5 Minute Epoxy**, D-033), heat-shrink, solder, steel
     rule, files, hacksaw, tin snips;
@@ -101,7 +118,11 @@ Owner tasks are physical or account actions that an agent cannot do.
   **Every ordered part arrived by 2026-11-17** (owner); [docs/shopping_list.md](docs/shopping_list.md) is marked "Got
   it". Now do each arrival check (P2). Outcome: each part On hand in the buy list, PROJECT_STATUS §3 and docs/experimental_setup.md, with part numbers.
   Verify: no "Ordered" row left once the parcels are in, and the sizing inputs above recorded.
-- [ ] **Owner: check the values the agent read from five documents** (2026-11-08, 2026-11-17 and 2026-11-30): the checklists at
+- [ ] **Owner: check the values the agent read from six documents** (2026-11-08, 2026-11-17, 2026-11-30 and 2026-12-15).
+  **Most important, new 2026-12-15: Mehta1977 Fig. 5** (printed p. 69, PDF p. 11): at area ratio A = 4.0 on the
+  horizontal axis, read the largest 2θ that the two-screen curve (2) and the three-screen curve (3) allow. Both axes
+  are linear; the labels use a raised decimal point ("0·1" is 0.1). Read it before opening the notes, which hold the
+  agent's reading ([Mehta1977.md](resources/notes/Mehta1977.md)). Then the checklists at
   the end of [resources/notes/SDP8xx.md](resources/notes/SDP8xx.md), [Sensirion2024.md](resources/notes/Sensirion2024.md),
   [TAL221.md](resources/notes/TAL221.md), [WaveshareBME280.md](resources/notes/WaveshareBME280.md) (added 2026-11-17) and
   [Parodo2025.md](resources/notes/Parodo2025.md) (added 2026-11-30: the four pull-off strengths, the epoxy and its 60 °C
@@ -298,7 +319,9 @@ Owner tasks are physical or account actions that an agent cannot do.
   docs/drawings/preview.py 12` writes a PNG that shows "J1 … SCL" at pin 1, and the walk-through links it.
 - [ ] **Agent: bring the drawing package to the owner's CAD (revision G)** (new 2026-11-26). Revision F puts the
   diffuser's flanges inside its 175 mm (the CAD has them outside: 189 overall), the socket 28 deep (CAD 27), and the TBD
-  register's collar row at 150/153.7 (now 152.4/156.1). Do it once more parts are drawn
+  register's collar row at 150/153.7 (now 152.4/156.1). **Also since 2026-12-15:** the diffuser's inlet Ø142 (D-034),
+  the measured collar (141 inside, 145 outside at the tip), the slotted socket (D-035) and the fan stand's pegs. Do it
+  once more parts are drawn
   ([drawings README](docs/drawings/README.md)). Verify: `python docs/drawings/page.py` rebuilds with
   `parts never drawn: []`, the changed sheets previewed, and the README's "Known differences" list cleared.
 - [ ] **Data-logging firmware** (replaces the 2026-11-01 "firmware with an on-tunnel display and knob menu", dropped by
@@ -723,3 +746,16 @@ Owner tasks are physical or account actions that an agent cannot do.
   counts over 2.4 s (pan off); HX711 excitation 4.244 V. Not done: a several-minute zero through the shield and the
   10 g step ([shield tests](docs/experimental_setup.md#assembly-and-tests-2026-12-12),
   [session log](docs/sessions/2026-12-12-shield-assembly-and-test.md)).
+- [x] 2026-12-12: Owner committed and pushed the shield session as `52c7cb0`; `/catchup` confirmed `UP_TO_DATE` on
+  2026-12-15 ([session log](docs/sessions/2026-12-15-s6-arrival-and-fan-stand.md)).
+- [x] 2026-12-15: **The S6 bought and arrived; the collar measured** (was P0 "say whether the S6 is bought now or
+  last" and "measure its collar"). **[D-034](DECISIONS.md), owner:** the diffuser's inlet Ø142; `cad/sizing/profiles.py`
+  rerun and the points files regenerated (check prints 79.438 / 87.528 at x = 43.75 match the sheet)
+  ([session log](docs/sessions/2026-12-15-s6-arrival-and-fan-stand.md)).
+- [x] 2026-12-15: **How the fan ring holds the collar, and how the stand holds the fan, decided**
+  ([D-035](DECISIONS.md) and its note, owner): a slotted PETG-CF socket held by one of the S6's own clamps; a printed
+  block with four Ø11 pegs, 6 tall, in the riveted base's large holes. The base measured from nine photos. Verified as
+  documentation only: the supports, diffuser, coupon and sizing sheets and the register updated; `check_docs.py` 0
+  failures ([session log](docs/sessions/2026-12-15-s6-arrival-and-fan-stand.md)).
+- [x] 2026-12-15: **Filament estimate recomputed from the CAD exports** (was "recompute at sizing" in the buy list):
+  about 4.5–6.2 kg of PLA and 0.5–1 kg of PETG-CF, Preliminary, not sliced ([buy list](docs/buy_list.md) §2).

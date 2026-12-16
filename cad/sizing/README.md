@@ -55,13 +55,28 @@ sheets' starting values. The coupon named beside each one replaces it.
 | `ts_in` | 100 | test section inside at the contraction exit | D-008 (Accepted) |
 | `con_len` | 250 | contraction length | D-022 (Accepted) |
 | `dif_len` | 175 | diffuser length: the curve. The drawn part is 189 with its two end flanges added (owner, 2026-11-26) | D-026 (Accepted) |
-| `fan_in_d` | 152 | diffuser inlet, inside diameter: match the S6 collar's **inside** diameter, so the air sees no step | Proposed; measure the S6's collar on arrival |
-| `collar_d` | 152.4 | the S6 collar's **outside** diameter. Placeholder: the nominal 6 in (owner, 2026-11-26). Measure the real one (paper strip ÷ π, or calipers in two directions) | measurement on arrival, then coupon C7 |
+| `fan_in_d` | **142** | diffuser inlet, inside diameter: 1 over the S6 collar's **inside** diameter (141 at its tip), so the air sees no step up. Was 152 | Accepted, D-034 (owner, 2026-12-15) |
+| `collar_d` | **145** | the S6 collar's **outside** diameter at its tip: 144.5–145 by calipers, several times (owner, 2026-12-15; a tape wrap gave 143.5). It widens toward the fan, to about 147 over about 42 (owner's estimate). Was the 152.4 placeholder | measured at the tip; the outside 27 in from the tip still to measure; then coupon C7 |
 | `neo_t` | 1.6 | the neoprene wrap, one layer of 1/16 in | on hand (buy list §1) |
 | `ring_clear` | 0.5 | print clearance on the socket's diameter | coupon C7 |
 | `side_bolt` | 45 | J250 side bolts, distance from the seam (from the middle of the side) | Proposed |
 
-**Fan inlet ring socket** (item 10, owner's design, 2026-11-08):
+**Fan inlet ring socket** (item 10, owner's design, 2026-11-08). **To redraw from the measured collar (2026-12-15,
+[D-034](../../DECISIONS.md)):** the collar is 145 outside at its tip and widens toward the fan, so a straight socket
+fits it at one depth only. The socket's floor becomes a ledge stepping in to the Ø142 bore, so the collar's tip rests
+on it (the drawn step to Ø152 would let a Ø145 collar slide through). **It is slotted and held by one of the S6's own
+clamps ([D-035](../../DECISIONS.md), owner, 2026-12-15).** Proposed (agent, 2026-12-15):
+- PETG-CF, so it doesn't creep under the clamp. 3 wall. Prints standing on its screw flange, socket up, slots vertical.
+- Socket inside at the floor (where the collar's tip sits): 145 + 2 × `neo_t` + 0.3 = **148.5**. At the mouth: the
+  collar's outside 27 in from its tip + 2 × `neo_t` + 0.5 (**to measure**; about 150–150.7 if the collar is 146.3–147
+  there). Socket 27 deep.
+- Four slots, about 3 wide, from the mouth to about 5 above the floor, so the floor stays a whole ring.
+- A lip about 1 high around the mouth, so the clamp can't slide off.
+- The floor: a ledge stepping in to the Ø142 bore (D-034), so the collar's tip rests on it.
+- Then the Ø142/Ø148 section and the round screw flange, Ø172 with 6 × Ø3.4 on Ø160, 6 thick.
+- Neoprene: one layer round the collar is about 455 long (145 × π), so two pieces of about 228 from the 12 in sheets.
+
+The figures below are the 6 in placeholder's (2026-11-26):
 - Inside Ø = `collar_d + 2*neo_t + ring_clear`, 28 deep: 156.1 with the 6 in placeholder, outside Ø 162.1.
   **Drawn 27 deep** with a 1 mm floor (owner, 2026-11-26; [diffuser sheet](diffuser.md#as-drawn-2026-11-26)).
 - Outside Ø = inside Ø + `2*wall`: the wall is added outside the hole, never taken from it.

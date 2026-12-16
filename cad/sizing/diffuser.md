@@ -2,68 +2,73 @@
 
 **Status:** three screens and 175 mm length are **Accepted** ([D-026](../../DECISIONS.md), 2026-11-26); the S6 fan is
 **Accepted** (D-025); the four-corner-piece split of the 250 mm end is **Accepted** (D-023). The rest is **Proposed**
-(agent, 2026-11-26). Joints follow the [flange sheet](flanges.md). All dimensions in mm; x runs along the flow from the
-diffuser's inlet face.
+(agent, 2026-11-26). **The inlet is Ø142, matched to the S6's measured collar ([D-034](../../DECISIONS.md), owner,
+2026-12-15; it was Ø152, the nominal 6 in).** Joints follow the [flange sheet](flanges.md). All dimensions in mm; x runs
+along the flow from the diffuser's inlet face.
 
 ## What it does
 
-The diffuser widens the flow from the fan's round 152 mm outlet to the 250 mm square settling chamber in a short
-length. Its area ratio is 3.44, more than an unaided diffuser can manage, so three screens hold the flow attached:
-Mehta1977's rule A < 1.14 K_sum + 1 needs K_sum ≥ 2.1, and three window screens give about 3.2.
+The diffuser widens the flow from the fan's round outlet (the collar, 141 inside at its tip) to the 250 mm square
+settling chamber in a short length. From the Ø142 inlet its area ratio is 3.95 (3.44 from the Ø152 of 2026-11-26), more
+than an unaided diffuser can manage, so three screens hold the flow attached: Mehta1977's rule A < 1.14 K_sum + 1 needs
+K_sum ≥ 2.6 (2.1 before), and three window screens give about 3.2. Mehta's diffuser angle 2θ (straight lines from the
+inlet's edge to the outlet's, across the flats) is 34.3° (31.3° before); his Fig. 5 allows about 48° at A ≈ 4.0 with
+three screens and about 43° with two (agent's reading of the page image, 2026-12-15, ±1°; owner check pending).
 
 ## Shape
 
 | Item | Value | Status |
 |---|---|---|
-| Inlet | Round, inside Ø152 (6 in fan outlet; **check against the S6's collar on arrival**) | Proposed |
+| Inlet | Round, inside **Ø142**: 1 over the collar's 141 inside, so a small error leaves a small step down, never a lip facing the air. The collar measured 141 inside and 144.5–145 outside at its tip (owner, calipers, 2026-12-15). Was Ø152 (the nominal 6 in) | Accepted (D-034, owner, 2026-12-15) |
 | Exit | 250 × 250 square, sharp corners (matches the settling chamber) | Accepted (D-022) |
 | Length | 175 | Accepted (D-026) |
-| Wall growth | Smooth S-curve, zero slope at both ends: half-width h = h0 + (h1 − h0)(3u² − 2u³), u = x/175. Across the flats 76 → 125; along the diagonal 76 → 176.8 | Proposed |
-| Steepest wall | At mid-length (x = 87.5): 22.8° each side across the flats (2θ = 45.6°, inside Mehta1977's three-screen limit of about 53°), 40.8° along the diagonal | computed |
-| Loft rails | **Each rail is exactly a degree-3 control point spline** with four control points, evenly spaced along the flow: (0, h0), (175/3, h0), (2 × 175/3, h1), (175, h1). In parameters: x every `dif_len/3`, h0 = `fan_in_d/2`, h1 = `sc_in/2` across the flats and `sc_in/2 * sqrt(2)` along the diagonal ([README.md](README.md)). Numbers: flats (0, 76), (58.333, 76), (116.667, 125), (175, 125); diagonal the same with 176.777. `python cad/sizing/profiles.py` prints them and checks them against the equation (identical to 10⁻¹³ mm). Check in Fusion: at x = 43.75 the flats rail is at 83.656 and the diagonal rail at 91.746. With parameters, measuring the S6's collar later changes `fan_in_d` and both rails follow. Or import [`diffuser_rail_flats_cm.csv`](diffuser_rail_flats_cm.csv) and [`diffuser_rail_diagonal_cm.csv`](diffuser_rail_diagonal_cm.csv) (cm, for ImportSplineCSV; mm values in `profiles_mm.csv`). Loft from the Ø152 circle to the 250 square through both rails, mirrored to all four flats and corners | Proposed |
+| Wall growth | Smooth S-curve, zero slope at both ends: half-width h = h0 + (h1 − h0)(3u² − 2u³), u = x/175. Across the flats 71 → 125; along the diagonal 71 → 176.8 | Proposed |
+| Steepest wall | At mid-length (x = 87.5): 24.8° each side across the flats, 42.2° along the diagonal (22.8° and 40.8° with the Ø152 inlet). Mehta's 2θ is measured between straight lines from edge to edge (34.3°, see above); the steepest local angle, 2 × 24.8 = 49.7°, is about at his three-screen limit, the stricter comparison this sheet used at first | computed |
+| Loft rails | **Each rail is exactly a degree-3 control point spline** with four control points, evenly spaced along the flow: (0, h0), (175/3, h0), (2 × 175/3, h1), (175, h1). In parameters: x every `dif_len/3`, h0 = `fan_in_d/2`, h1 = `sc_in/2` across the flats and `sc_in/2 * sqrt(2)` along the diagonal ([README.md](README.md)). Numbers (Ø142 inlet, 2026-12-15): flats (0, 71), (58.333, 71), (116.667, 125), (175, 125); diagonal the same with 176.777. `python cad/sizing/profiles.py` prints them and checks them against the equation (identical to 10⁻¹³ mm). Check in Fusion: at x = 43.75 the flats rail is at 79.438 and the diagonal rail at 87.528; at x = 87.5, 98.000 and 123.888. With parameters, setting `fan_in_d` to 142 moves both rails. Or import [`diffuser_rail_flats_cm.csv`](diffuser_rail_flats_cm.csv) and [`diffuser_rail_diagonal_cm.csv`](diffuser_rail_diagonal_cm.csv) (cm, for ImportSplineCSV; mm values in `profiles_mm.csv`). Loft from the Ø142 circle to the 250 square through both rails, mirrored to all four flats and corners | Proposed |
 | Walls | 3, PLA | Proposed |
 
 **Drawing the curved loft in Fusion (no equation needed; agent, 2026-11-26).** A plain loft from the circle to the
 square gives straight walls. That breaks two Mehta1977 rules ([notes](../../resources/notes/Mehta1977.md)): curved walls
-when 2θ > 10 (A − 1) ≈ 24° (straight walls here give 31° across the flats), and no sharp corners at the inlet and
+when 2θ > 10 (A − 1) ≈ 30° (straight walls here give 34° across the flats), and no sharp corners at the inlet and
 outlet. Use rails instead:
 1. **Top rail:** a sketch on a plane through the axis and the middle of the square's top edge. Control Point Spline,
-   **degree 3**, four points (along the axis from the round end, height from the axis): (0, 76), (58.333, 76),
+   **degree 3**, four points (along the axis from the round end, height from the axis): (0, 71), (58.333, 71),
    (116.667, 125), (175, 125). Points 1–2 and 3–4 each lie on a line parallel to the axis. Mirror it about the axis
    for the bottom rail.
 2. **Side rails:** the same on the plane at 90°.
-3. **Corner rails:** Construct → Plane at Angle, the axis, 45°: the same spline with heights 76, 76, 176.777, 176.777, so
+3. **Corner rails:** Construct → Plane at Angle, the axis, 45°: the same spline with heights 71, 71, 176.777, 176.777, so
    it ends at the square's corner. Mirror it, then repeat at −45°.
-4. **Loft:** profiles are the Ø152 circle and the 250 square; rails are all eight splines. Then the 3 mm wall: loft
+4. **Loft:** profiles are the Ø142 circle and the 250 square; rails are all eight splines. Then the 3 mm wall: loft
    only the inside (air) shape as a solid, then Modify → Shell with both end faces selected, 3 thick, direction
-   **Outside**. The inside stays exactly 152 and 250 and the wall is 3 everywhere. (A loft between two thin rings,
-   e.g. Ø152/Ø155, gives the wrong thickness: Ø155 is a 1.5 wall.)
+   **Outside**. The inside stays exactly 142 and 250 and the wall is 3 everywhere. (A loft between two thin rings,
+   e.g. Ø142/Ø145, gives the wrong thickness: Ø145 is a 1.5 wall.)
 
 **Simpler alternative (try first):** in the Loft dialog, set **both** profiles' end condition to **Direction**,
 takeoff angle 0°. The walls then leave the circle and arrive at the square parallel to the axis: curved, with no
 sharp corners. The shape is close to the S-curve but not exact. Check the side view looks like an S (sheet WT-02,
 section A–A), not straight lines. Use the rails if Fusion doesn't offer Direction, or if the shape looks wrong.
-5. **Check:** at 43.75 along the axis, a flat rail is 83.656 from the axis and a corner rail 91.746.
+5. **Check:** at 43.75 along the axis, a flat rail is 79.438 from the axis and a corner rail 87.528.
 
 **In Fusion:** make the whole diffuser as one loft, then split it at x = 87.5. Both halves then share exactly the same
 section at the joint. The corners expand about twice as steeply as the flats (Mehta1977 notes). Screen 12b sits at the
 steepest point, where it helps most. Corner fillets (Mehta1977's advice) were weighed and left out: they would have to
-fade out through the settling chamber, and the third screen already gives about 50 % K margin.
+fade out through the settling chamber, and the third screen already gives about 50 % K margin. (With the Ø142 inlet
+the margin is about 20 %: 3.2 against the 2.6 needed.)
 
 ## Parts and joints
 
 | Part | x | Print | Joints |
 |---|---|---|---|
-| **Fan inlet ring** (item 10) | −40 to 0 | One piece | Upstream: a socket for the fan collar, inside Ø = collar Ø + 2 × 1.6 (neoprene) + about 0.5, **27 deep as drawn** (owner, 2026-11-26; 28 proposed, see "As drawn" below). Size it from the measured collar; print a 10 mm test ring first (coupon C7). Downstream: a round screw flange, 6 thick |
+| **Fan inlet ring** (item 10) | −40 to 0 | One piece | Upstream: a socket for the fan collar, inside Ø = collar Ø + 2 × 1.6 (neoprene) + about 0.5, **27 deep as drawn** (owner, 2026-11-26; 28 proposed, see "As drawn" below). Size it from the measured collar; print a 10 mm test ring first (coupon C7). **To redraw (2026-12-15, D-034):** the collar is 144.5–145 outside at its tip and widens toward the fan, so the socket's floor must step in to the Ø142 bore as a ledge for the collar's tip (the drawn step to Ø152 would let it slide through). It grips the collar with a **slotted socket held by one of the S6's own clamps** ([D-035](../../DECISIONS.md), owner, 2026-12-15), printed in PETG-CF; sizes in the [README](README.md) (Proposed). Downstream: a round screw flange, 6 thick, Ø172 with 6 bolts on Ø160 (Proposed, 2026-12-15) |
 | **Screen 12a** | 0 | Round frame | Clamped between the ring and the diffuser's front half |
-| **Diffuser, front half** (D1) | 0 to 87.5 | **One piece, standing on its mid-section screw flange** (231 across the flats), so the screw-head face is flat on the bed like every other part. The round insert flange is on top, with the 45° chamfer under it. The walls narrow going up, at most 40.8° from vertical (along the diagonal), so the inside needs no supports. (Corrected 2026-11-26. The first version stood D1 on its inlet end, which put the screw-head face underneath, where it would need supports or a chamfer under the heads) | Upstream: round insert flange (Ø152 inside, Ø182 outside, 6 bolts on a Ø170 circle). Downstream: screw flange around the mid-section, 12 beyond the wall |
+| **Diffuser, front half** (D1) | 0 to 87.5 | **One piece, standing on its mid-section screw flange** (226 across the flats with the Ø142 inlet; 231 before), so the screw-head face is flat on the bed like every other part. The round insert flange is on top, with the 45° chamfer under it. The walls narrow going up, at most 42.2° from vertical (along the diagonal; 40.8° before), so the inside needs no supports. (Corrected 2026-11-26. The first version stood D1 on its inlet end, which put the screw-head face underneath, where it would need supports or a chamfer under the heads) | Upstream: round insert flange (Ø142 inside, Ø172 outside, 6 bolts on a Ø160 circle; the standard flange, Proposed, 2026-12-15. It was Ø152, Ø182 and Ø170). Downstream: screw flange around the mid-section, 12 beyond the wall |
 | **Screen 12b** | 87.5 | Frame of the mid-section's shape | Clamped in the mid joint |
 | **Diffuser, back half** (D2) | 87.5 to 175 | **Four corner pieces** (D-023), seams mid-wall | Upstream: insert flange around the mid-section. Downstream: J250 screw flange |
 | **Screen 12c** | 175 | J250 frame | Clamped between the diffuser and the settling chamber |
 
 | Joint | Bolts |
 |---|---|
-| Ring → D1 (round, with 12a) | 6 on a Ø170 circle, 60° apart, none at the top or bottom centre |
+| Ring → D1 (round, with 12a) | 6 on a Ø160 circle (Ø170 before 2026-12-15), 60° apart, none at the top or bottom centre |
 | D1 → D2 (mid-section, with 12b) | 12: four on the diagonals and two each side of every flat, ±45 from its middle, all on the curve 9 out from the inside face (D2's seams stay clear) |
 | D2 → chamber (J250, with 12c) | 12, the J250 pattern |
 
@@ -77,7 +82,7 @@ see the screen frame below.
 | Screens 12a, 12b, 12c | Aluminium window screen (Saint-Gobain ADFORS FCS9222-M, 18 × 16 mesh, 0.011 in wire, 66 % open, on hand); K about 0.75–1.3 each depending on the local speed (buy list §3) | Accepted (D-026) |
 | Frame | Two printed layers, each **2 thick**, the joint's own outline (inside = the duct's inside, outside = the flange's outside, bolt holes Ø3.4 on the bolt line). Stretch the screen over one layer, glue it with super glue along the band, press the second layer on and trim the screen at the outer edge and the bolt holes. 250 frames are made of four corner pieces glued flat (D-023) | Proposed |
 | Seal at a frame joint | Foam tape on the screw-flange side only; the frame's other face meets the insert flange directly | Proposed |
-| Lands | Each frame meets flat, parallel walls on both sides: the walls at every joint run parallel to the axis for at least 5 before they start to grow (2026-11-22 proposal #7, Bradshaw1964). **Corrected 2026-11-26: this holds at 12a and 12c,** where the S-curve starts and ends parallel to the axis: within 5 of either end the wall rises less than 0.1. **At 12b (x = 87.5) the walls are at their steepest** (22.8° across the flats, 40.8° along the diagonal), so a land there would mean changing the curve. Its frame meets the walls at that angle | Proposed |
+| Lands | Each frame meets flat, parallel walls on both sides: the walls at every joint run parallel to the axis for at least 5 before they start to grow (2026-11-22 proposal #7, Bradshaw1964). **Corrected 2026-11-26: this holds at 12a and 12c,** where the S-curve starts and ends parallel to the axis: within 5 of either end the wall rises less than 0.1. **At 12b (x = 87.5) the walls are at their steepest** (24.8° across the flats, 42.2° along the diagonal, with the Ø142 inlet), so a land there would mean changing the curve. Its frame meets the walls at that angle | Proposed |
 
 ## As drawn (2026-11-26)
 
@@ -91,6 +96,9 @@ checked the exports by cutting sections through the meshes (millimetres, closed 
 | Chamfer under the round flange | Straight, from the flange's Ø182 edge to the wall about 12 down, about 43° from the print direction | Drawn |
 | Wall | 3 measured across the axis. The outside was lofted, not shelled, so measured square to the wall it is about 2.8 where the wall is steepest. Fine as is | Drawn |
 
+**Changed 2026-12-15 ([D-034](../../DECISIONS.md)):** the inlet is now Ø142, so the ring, the whole diffuser and screen
+12a's frame are redrawn from the new numbers above before the cut. Then:
+
 Still to draw: the cut at the middle of the curve, **x = 87.5 from where the curve starts (95.5 from the round flange's
 face)**. There the flanges go around the wall, with no straight length added, because the wall is at its steepest. D1
 gets the 6 mm screw flange (no chamfer: it stands on it), D2 the 8 mm insert flange (with the 45° chamfer under it). Then
@@ -98,8 +106,11 @@ D2 is cut into four corner pieces.
 
 ## Still open
 
-1. The fan's collar diameter: measure on arrival; it sets the ring's socket (coupon C7).
-2. Whether the inlet Ø152 matches the collar's inside: adjust the loft's inlet circle to the collar's inside diameter.
+1. The fan's collar: **measured 2026-12-15 (owner, calipers, several times):** 141 inside and 144.5–145 outside at
+   its tip (a tape wrap gave 143.5 outside), widening toward the fan to about 147 over about 42 (owner's estimate).
+   Still to measure: the outside 27 in from the tip, where the socket's mouth sits. It sets the ring's socket
+   (coupon C7), with how the socket grips the collar.
+2. ~~Whether the inlet Ø152 matches the collar's inside~~ **Answered 2026-12-15 (D-034):** the inlet is Ø142.
 
-Sources: D-023, D-025, D-026 in [DECISIONS.md](../../DECISIONS.md); [Mehta1977](../../resources/notes/Mehta1977.md) and
+Sources: D-023, D-025, D-026, D-034 in [DECISIONS.md](../../DECISIONS.md); [Mehta1977](../../resources/notes/Mehta1977.md) and
 [Mehta1979](../../resources/notes/Mehta1979.md) notes; [buy list](../../docs/buy_list.md) §1, §3; drawing sheet WT-02.

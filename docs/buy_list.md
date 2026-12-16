@@ -1,10 +1,10 @@
 # Buy List
 
-**Last updated:** 2026-12-01 (§2: the epoxy for the glued seams bought, J-B Weld ClearWeld, D-033); 2026-11-30 (§2: an epoxy for the glued seams); 2026-11-22 (§5: the airspeed method confirmed and the probe's angle tolerance corrected from
+**Last updated:** 2026-12-15 (§1: the S6 bought and arrived, the slotted socket and the fan stand's pegs; §2: the filament estimate recomputed from the CAD, all PLA black); 2026-12-01 (§2: the epoxy for the glued seams bought, J-B Weld ClearWeld, D-033); 2026-11-30 (§2: an epoxy for the glued seams); 2026-11-22 (§5: the airspeed method confirmed and the probe's angle tolerance corrected from
 Barlow1999); 2026-11-19 (§9: the weight set actually bought and the school balance; EXP-001)
 
 **2026-11-17: the owner reports that every part ordered on 2026-11-09/10 has arrived.** Read each **Ordered** status
-below as **On hand**; the per-row arrival checks are still to do ([TODO.md](../TODO.md) P2). The fan is still to buy.
+below as **On hand**; the per-row arrival checks are still to do ([TODO.md](../TODO.md) P2). The fan (the S6) arrived on 2026-12-15 (owner).
 
 Everything the tunnel needs, from the fan to the screws, with what is already on hand. Started 2026-11-08 with the
 owner. It is worked through category by category; a section marked **Not reviewed yet** lists what is expected there,
@@ -25,7 +25,7 @@ without a chosen part.
 
 | Section | Status | Subtotal (to buy) |
 |---|---|---|
-| 1. Fan and air supply | Reviewed 2026-11-08/09; fan S6 or VEVOR (owner to choose; bought last). **Neoprene, duct tape and bumper feet ordered** (reported 2026-11-10) | about $118–123 with the S6, or $73–78 with the VEVOR, plus up to about $37 for duct tape and a power strip if not on hand |
+| 1. Fan and air supply | Reviewed 2026-11-08/09; **the S6 chosen (D-025), bought and arrived 2026-12-15** (owner; price paid not recorded). **Neoprene, duct tape and bumper feet ordered** (reported 2026-11-10) | about $118–123 with the S6, or $73–78 with the VEVOR, plus up to about $37 for duct tape and a power strip if not on hand |
 | 2. Tunnel body | Reviewed 2026-11-09: PLA, PETG-CF and a hardened nozzle on hand; printed feet, no plywood. **Heat-set inserts, the stainless screw assortment, sandpaper and 4 kg of black PLA ordered** (2026-11-09/10) | about $30–90, plus any PLA top-up |
 | 3. Flow conditioning | **Screen ordered 2026-11-09** (aluminium insect screen, Saint-Gobain ADFORS FCS9222-M; five screens planned); printed honeycomb (owner) | about $10 (ordered) |
 | 4. Test section and model access | Proposed 2026-11-09; magnets on hand (8 × 2 mm); top panel on magnets and a replaceable floor insert with the sting shield attached (D-014). **Acrylic (four 8 × 12 in sheets), scoring knife and gasket tape ordered** (reported 2026-11-10) | about $20–29 |
@@ -41,18 +41,19 @@ without a chosen part.
 ## 1. Fan and air supply (reviewed 2026-11-08)
 
 Decided: [D-010](../DECISIONS.md) (13 m/s target). **Chosen 2026-11-26: the AC Infinity CLOUDLINE S6
-([D-025](../DECISIONS.md)).** History: open between two ([D-011](../DECISIONS.md), 2026-11-09), chosen on budget. The fan has not been ordered. **The agent recommends
+([D-025](../DECISIONS.md)).** History: open between two ([D-011](../DECISIONS.md), 2026-11-09), chosen on budget. **Bought and arrived 2026-12-15**
+(owner; order date, seller and price paid not recorded). **The agent recommends
 the S6** (2026-11-09; reasons in the notes below, "Choosing between the two").
 
 | Item | What to buy | Qty | Price seen | Where | When | Status |
 |---|---|---|---|---|---|---|
-| Fan, **option 1** | **AC Infinity CLOUDLINE S6, model AI-CLS6**, with its 10-speed controller. EC motor; 425 CFM and 503 Pa (maker). About 13.0–13.4 m/s (estimate) | 1 | $99.00 (AC Infinity, 2026-11-08) | [acinfinity.com](https://acinfinity.com/hydroponics-growers/ventilation/inline-fan-systems/cloudline-pro-s6-quiet-inline-duct-fan-system-with-speed-controller-6-inch/) | Now | To buy, if chosen |
-| Fan, **option 2** | **VEVOR 6-inch inline duct fan, model VV-GDFJ-AC6**, with its variable speed controller. AC motor, 60 W, 2600 rpm; 400 CFM and 300 Pa (seller's figures); 306 × 255 × 212 mm, 2.84 kg. About 11.3 m/s (estimate) | 1 | $53.90 (listing pasted by the owner, 2026-11-09) | VEVOR | Now | To buy, if chosen |
-| Fan-to-tunnel joint | **Owner's design (2026-11-08):** a printed diffuser inlet about 25–30 mm deep, as small as possible: the fan's collar, wrapped in one layer of the neoprene, is a snug slide fit. Duct tape seals the outside of the joint | 1 | filament | Printed | After the fan arrives | Printed |
+| Fan, **option 1** | **AC Infinity CLOUDLINE S6, model AI-CLS6**, with its 10-speed controller. EC motor; 425 CFM and 503 Pa (maker). About 13.0–13.4 m/s (estimate) | 1 | $99.00 (AC Infinity, 2026-11-08) | [acinfinity.com](https://acinfinity.com/hydroponics-growers/ventilation/inline-fan-systems/cloudline-pro-s6-quiet-inline-duct-fan-system-with-speed-controller-6-inch/) | Now | **On hand** (arrived 2026-12-15, owner). It came with its own circular duct clamps; one holds the fan socket ([D-035](../DECISIONS.md)) |
+| Fan, **option 2** | **VEVOR 6-inch inline duct fan, model VV-GDFJ-AC6**, with its variable speed controller. AC motor, 60 W, 2600 rpm; 400 CFM and 300 Pa (seller's figures); 306 × 255 × 212 mm, 2.84 kg. About 11.3 m/s (estimate) | 1 | $53.90 (listing pasted by the owner, 2026-11-09) | VEVOR | Now | Not chosen (D-025) |
+| Fan-to-tunnel joint | **Owner's design (2026-11-08):** a printed diffuser inlet about 25–30 mm deep, as small as possible: the fan's collar, wrapped in one layer of the neoprene, is a snug slide fit. Duct tape seals the outside of the joint. **Since 2026-12-15 ([D-035](../DECISIONS.md)): the socket is slotted, in PETG-CF, and squeezed onto the wrapped collar by one of the fan's own clamps; the diffuser's inlet matches the measured collar, Ø142 ([D-034](../DECISIONS.md))** | 1 | filament | Printed | After the fan arrives | Printed |
 | Neoprene sheet | **40A (soft), 1/16 in (1.6 mm) × 12 × 24 in**, smooth, no adhesive backing (Rubber-Cal 30-004-062). For the collar wrap and the stand-foot pads, with plenty spare | 2 (sold in pairs) | $6.89 each, $13.78 a pair (Zoro, 2026-11-08) | [Zoro](https://www.zoro.com/rubber-cal-neoprene-sheet-40a-smooth-finish-no-backing-0062-thick-x-12-width-x-24-length-black-30-004-062/i/G3210068/) | Now | **Ordered** (reported 2026-11-10): 2 sheets of 12 × 12 in instead (owner); wrap the collar with two ~240 mm pieces butted end to end |
 | Duct tape | Cloth duct tape | 1 roll | about $5–10 (typical, not checked) | Hardware store | Now | **Ordered** (reported 2026-11-10) |
 | Fan stand feet | 4 soft rubber or silicone bumper feet, about 20–25 mm, the softest available. **Chosen (owner, 2026-11-09): a 20-pack of stick-on polyurethane feet, 0.78 × 0.38 in (about 20 × 10 mm), "soft" per the listing**, which also covers the tunnel's rubber pads (§2). Probably firmer than a "super soft" rubber 4-pack (1 × 0.437 in, metal insert) that was also considered; the neoprene sleeve does most of the isolating, and that 4-pack is the upgrade if the load-cell noise test with the fan on shows vibration getting through | 4 (of the 20) | about $5–10 (typical, not checked) | Hardware store | Now | **Ordered** (reported 2026-11-10): the 20-pack |
-| Fan stand | A printed or plywood cradle, separate from the tunnel base | 1 | filament or scrap wood | Printed | After sizing | Printed |
+| Fan stand | A printed block, separate from the tunnel base. **Since 2026-12-15 (owner, note on [D-035](../DECISIONS.md)):** four printed pegs, Ø11, 6 tall, in the fan's riveted base's large holes; top 64.5 above the bench ([supports sheet](../cad/sizing/supports.md)) | 1 | filament, about 0.3 kg (estimate) | Printed | Sized 2026-12-15; waits on one foot's height | Printed |
 | Inlet guard | A printed open grille over the fan inlet | 1 | filament | Printed | Later | Printed |
 | Power switch | A UL- or ETL-listed power strip with a lighted on/off switch, within reach at the bench. **Buy it; do not build it** (see notes). The fan has a US NEMA 5-15 plug | 1 | about $16–27 for the listings seen (2026-11-08) | Any hardware store | Now | Unknown (check the house first) |
 
@@ -126,7 +127,7 @@ Notes:
 
 | Item | What to buy | Qty | Price seen | Where | When | Status |
 |---|---|---|---|---|---|---|
-| Filament, PLA | **PLA** for the shells (diffuser, settling chamber, contraction, test-section frame), the printed honeycomb, boxes, the fan stand and the base feet: stiffest and most accurate. **Black** for the test section and contraction, for contrast in any later mist visualization and less glare in photos | 2.5–3 kg | about $15–20/kg for any top-up (typical, not checked) | Bambu, Amazon | After sizing | **On hand** (owner, 2026-11-09; amount unknown); **4 kg black ordered** (reported 2026-11-10) |
+| Filament, PLA | **PLA** for the shells (diffuser, settling chamber, contraction, test-section frame), the printed honeycomb, boxes, the fan stand and the base feet: stiffest and most accurate. **Black** for the test section and contraction, for contrast in any later mist visualization and less glare in photos. **The owner expects every PLA part in black (2026-12-15)** | about 4.5–6 kg (estimate 2026-12-15, below; was 2.5–3 kg) | about $15–20/kg for any top-up (typical, not checked) | Bambu, Amazon | After sizing | **On hand** (owner, 2026-11-09; amount unknown); **4 kg black ordered** (reported 2026-11-10) |
 | Filament for loaded parts | For anything clamped or under steady load: screen frames, the sting mount (D-015), overload stops, the load-cell base, the ball-drilling jig. **PETG-CF is on hand** (owner, 2026-11-09; amount unknown): stiffer than PETG and creeps less, but abrasive. Use it only with a hardened-steel nozzle; otherwise buy plain PETG | 0.5–1 kg | | | After sizing | **On hand:** PETG-CF, and a hardened-steel nozzle (owner, 2026-11-09). Nothing to buy unless the PETG-CF runs short |
 | Heat-set inserts | Brass, M3, for screws into printed parts | 1 pack of 100 | about $11–20 (listings) | Amazon, electronics distributors | Now | **Ordered** (reported 2026-11-10); size (length × outside diameter) to be sent to the agent |
 | Screws, nuts, washers | An M3 and M4 assortment (stainless) for joining segments and at the balance; ~~a small **brass** M3 set for anything near the balance~~ | 1 | about $10–15 + $8–10 (typical, not checked) | Hardware store, Amazon | Now | **Stainless assortment ordered** (owner, reported 2026-11-09). **Brass set dropped** (agent, 2026-11-09): stainless is fine at the balance too (§4, magnets note) |
@@ -165,6 +166,28 @@ Notes:
 - **Filament estimate (rough, our arithmetic):** about 0.75 m² of tunnel wall at 2–3 mm thick is about 1.9–2.8 kg; the
   printed honeycomb about 0.5 kg; frames, boxes, stands and jigs about 0.5 kg; plus about 20 % for failed prints:
   about 3–4 kg. Recompute at sizing.
+- **Filament estimate recomputed 2026-12-15 from the CAD exports** (agent; Preliminary, not checked in a slicer).
+  Volumes from `python scripts/check_mesh.py info` on each 3MF in `cad/main cad files/`; PLA taken as 1.24 g/cm³, a
+  typical density, not measured:
+  - **Drawn shells:** the old Ø152 diffuser, C1–C3 and the contraction's two parts. 3100 cm³, 3.8 kg if solid. A 3 mm
+    wall prints at about 60 % of solid with 2 walls and sparse infill, and nearly solid with 4 walls: about
+    2.3–3.5 kg.
+  - **Honeycomb:** 426 cm³, about 0.5 kg; its thin walls print solid.
+  - **Not drawn yet (guesses):**
+    - the test section, about 0.3 kg (its sheet);
+    - the fan stand block, about 0.3 kg (160 × 150 × 55 at 15 % infill);
+    - feet, boxes, inserts, guides, the inlet guard and the coupons, about 0.3–0.6 kg.
+  - **Failed prints:** about 20 % on top.
+  - **PLA total: about 4.5–6.2 kg, against the 4 kg of black on hand.**
+    - The black-only parts (the contraction and test section) take about 1.2–1.6 kg.
+    - The owner expects every PLA part in black, so perhaps 1–2 kg more black will be needed. It is cheapest to buy
+      after seeing what the first big prints use.
+  - **PETG-CF:**
+    - the fan ring, about 0.13 kg (98 cm³ in the old export, at 1.30 g/cm³);
+    - the four screen frames, perhaps 0.1–0.2 kg each (not drawn);
+    - the sting mount, stops, load-cell base and jig, about 0.1 kg.
+    - In all about 0.5–1 kg, against an amount on hand that is not recorded.
+  - Bambu Studio's sliced weight of each part replaces these numbers.
 
 ## 3. Flow conditioning (proposed 2026-11-08; owner to choose the honeycomb)
 

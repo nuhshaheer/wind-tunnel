@@ -6,28 +6,30 @@ Other statuses: **Deciding**, **Maybe**, **Optional**, **Check house** (buy only
 Why each part was chosen, and the alternatives, are in [buy_list.md](buy_list.md). When something arrives, tell the
 agent so it can mark it On hand there too.
 
-**Last updated:** 2026-11-26 (the shield PCB order; later the same day, tools for the build and the inserts' sizes). **Everything ordered on 2026-11-09/10 has arrived** (owner, 2026-11-17); arrival checks
+**Last updated:** 2026-12-15 (the S6 bought and arrived; the filament estimate). Before that 2026-11-26 (the shield PCB
+order; later the same day, tools for the build and the inserts' sizes). **Everything ordered on 2026-11-09/10 has arrived** (owner, 2026-11-17); arrival checks
 are still to do (TODO P2). Prices were seen on listings on 2026-11-08/09. A **~** means a typical price that has not
 been checked. Tax and shipping are not included. Prices paid are not recorded unless stated.
 
 | | Rough cost |
 |---|---|
-| Fan | $99.00, the S6 (chosen 2026-11-26, D-025); **bought last** (owner, 2026-11-10), once the airspeed readout works |
+| Fan | the S6 (D-025): **Got it**, arrived 2026-12-15 (owner; price paid not recorded) |
 | Everything else marked To buy | nothing: **everything ordered 2026-11-09/10 has arrived** (owner, 2026-11-17) |
 | "Check house" items, if none are at home | up to about $65–100 more (solder not priced) |
-| PLA | 4 kg black arrived (2026-11-17); about $15–20 per kg if more is needed |
+| PLA | 4 kg black arrived (2026-11-17). The whole tunnel needs about 4.5–6 kg, all black (estimate and owner, 2026-12-15; [buy list](buy_list.md) §2), so perhaps 1–2 kg more black later, about $15–20 per kg (typical, not checked) |
 
-## Fan (chosen 2026-11-26: the S6, D-025; buy last)
+## Fan (the S6, D-025; got it 2026-12-15)
 
 | Item | Qty | Price | Link | Status |
 |---|---|---|---|---|
-| AC Infinity CLOUDLINE S6, model AI-CLS6 (about 13 m/s) | 1 | $99.00 | [AC Infinity](https://acinfinity.com/cloudline-s6-quiet-inline-fan-6-with-speed-controller/) | **To buy, last** (chosen 2026-11-26, D-025) |
+| AC Infinity CLOUDLINE S6, model AI-CLS6 (about 13 m/s) | 1 | $99.00 | [AC Infinity](https://acinfinity.com/cloudline-s6-quiet-inline-fan-6-with-speed-controller/) | **Got it** (arrived 2026-12-15, owner) |
 | *or* VEVOR 6" inline fan, model VV-GDFJ-AC6 (about 11.3 m/s) | 1 | $53.90 | your VEVOR listing (search the model number) | Not chosen (2026-11-26) |
 
 The agent recommends the S6 (2026-11-09): about 2 m/s faster, makers' figures more trustworthy, likely steadier at low
 speed. The VEVOR still works if the $45 matters. Reasons and worst cases: [buy_list.md](buy_list.md) §1. **Timing
 (owner, 2026-11-10):** buy it when the prints are ready, so the 30-day return window covers the real test (top speed
-and load-cell noise with the fan running). Choose the model before the fan stand is designed.
+and load-cell noise with the fan running). Choose the model before the fan stand is designed. **Bought early (owner,
+2026-12-15):** run it on its own at all 10 speed levels while the seller's return window is still open (TODO P0).
 
 ## Electronics
 

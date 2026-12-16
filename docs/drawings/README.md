@@ -45,6 +45,10 @@ Earlier: revision D 2026-11-17 with sheet 12 at revision E 2026-11-23; revision 
   - The TBD register's collar row still reads "collar 150, socket ≈153.7". The sheets now use the nominal 6 in collar
     (152.4) as the placeholder, which gives a socket of Ø156.1 ([sizing README](../../cad/sizing/README.md)). The CAD
     has Ø156.2 (2026-11-27).
+  - **Added 2026-12-15:** the S6's collar is measured (141 inside, 144.5–145 outside at its tip), so the diffuser's
+    inlet is Ø142, not Ø152 ([D-034](../../DECISIONS.md)); the fan ring is a slotted socket held by one of the fan's
+    clamps ([D-035](../../DECISIONS.md)); the fan stand is a block with four pegs in the fan's base
+    ([supports sheet](../../cad/sizing/supports.md)). The drawings still show the Ø152 inlet and the old cradle.
   - **Added 2026-11-27:**
     - The mist port is drawn as a layout block with a cap, 20 proud, at mid-height on the seam. In the CAD it is a Ø8
       boss 6 proud with a Ø4.5 stub and a Ø3.3 hole, 20 beside the seam on the camera-side piece only

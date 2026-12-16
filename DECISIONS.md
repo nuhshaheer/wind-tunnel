@@ -752,7 +752,14 @@ Template:
   page); the collar diameter is measured on arrival.
 - Alternatives considered: the VEVOR VV-GDFJ-AC6 ($53.90; about 11.3 m/s, about 73 % of the S6's force at top speed).
 - Evidence / source: [buy list](docs/buy_list.md) §1; D-011.
-- Status: Accepted (owner, 2026-11-26).
+- Status: Accepted (owner, 2026-11-26); bought and arrived by 2026-12-15, before the airspeed readout works (note below).
+- **Note, 2026-12-15: the S6 is bought and has arrived** (owner: "s6 has been purchased", "and arrived"; order date,
+  seller and price not stated). That is earlier than "bought last, once the airspeed readout works", so the return
+  window will probably close before the tunnel runs. Proposed (agent): check it on its own while it can still be
+  returned (it starts, runs at all 10 speed levels, no rattle) and note the seller's return deadline. The choice of
+  fan is unchanged. Its collar is smaller than the 6 in placeholder: see D-034. The owner also reported the fan's base
+  as 130 × 141 mm (141 along the flow) with mounting holes, and its axis about 90–93 mm above the base's bottom (not
+  certain; re-measured the same day as 110.5 mm, see D-035).
 
 ## D-026: Wide-angle diffuser: three screens, 175 mm long
 
@@ -1008,3 +1015,81 @@ Template:
   batch for each step, push the tongues home within about 2 minutes of mixing, and glue the two C5 slices with it
   first. If a rehearsal is too slow, use a slow epoxy for that step (for example J-B Weld Original). Procedure in the
   [flange sheet](cad/sizing/flanges.md#the-corner-pieces-d-023).
+
+## D-034: Diffuser inlet Ø142, matched to the S6's measured collar
+
+- Date: 2026-12-15
+- Question: The S6 has arrived (D-025 note). Its collar measures 141 mm inside and 144.5–145 mm outside at its tip
+  (owner, calipers, several times; a tape wrap gave 143.5 mm outside), widening toward the fan to about 147 mm over
+  about 42 mm (owner's estimate). The diffuser was sized and drawn for the nominal 6 in outlet: Ø152 inside. The air
+  would leave the collar at Ø141 and meet a Ø152 inlet, a 5.5 mm step all round. Keep the step, or match the
+  diffuser to the collar?
+- Decision (owner: "go with option A"): **the diffuser's inlet is Ø142 inside** (`fan_in_d` = 142), 1 mm over the
+  collar's inside, so a small error leaves a small step down, never a lip facing the air (the rule used for the test
+  section's 100.3). The fan inlet ring is redrawn to match: a socket for the collar whose floor steps in to the Ø142
+  bore as a ledge for the collar's tip.
+- Consequences (sizing, agent, 2026-12-15; `python cad/sizing/profiles.py`):
+  - area ratio 3.44 → 3.95. Mehta1977's rule A < 1.14·K_sum + 1 needs K_sum ≥ 2.6 (was 2.1); three window screens
+    give about 3.2 ([diffuser sheet](cad/sizing/diffuser.md));
+  - Mehta's diffuser angle 2θ (straight lines from the inlet's edge to the outlet's, across the flats): 31.3° → 34.3°.
+    His Fig. 5 (p. 69) allows about 48° at A ≈ 4.0 with three screens and about 43° with two (agent's reading of the
+    page image, 2026-12-15, ±1°; the same method read about 0.5° above the 2026-11-02 readings at A = 3.4; owner check
+    pending);
+  - the steepest local wall: 22.8° → 24.8° each side across the flats, 40.8° → 42.2° along the diagonal;
+  - loft rails: half-width 71 → 125 across the flats and 71 → 176.777 along the diagonal; check at x = 43.75: 79.438
+    and 87.528 (points files regenerated);
+  - the round flanges follow the standard flange (12 beyond the 3 mm wall, bolts 6 beyond it): Ø172 outside, 6 bolts on
+    Ø160 (was Ø182 and Ø170; Proposed). D1's mid-section screw flange is 226 across the flats (was 231);
+  - the ring and the whole diffuser exported on 2026-11-26 are at Ø152 and are redrawn, with screen 12a's frame
+    (drawn, not exported). The diffuser had not been cut yet.
+- Rationale: the sizing meant to match the collar from the start (`fan_in_d`: "match the S6 collar's inside diameter,
+  so the air sees no step"). Before the diffuser is cut, the change costs one parameter and a re-export. The chart
+  allows it with room.
+- Alternatives considered: **B**, keep the diffuser at Ø152 and widen the ring's bore in a cone from 141 to 152 (about
+  45–65 mm more length); **C**, keep the 5.5 mm step (under about 1 Pa of loss at 13 m/s, estimate, but a sharp edge
+  just ahead of screen 12a).
+- Evidence / source: the owner's measurements and sketch of 2026-12-15 (the session log of that day);
+  [Mehta1977 notes](resources/notes/Mehta1977.md), Figs. 5 and 7; [diffuser sheet](cad/sizing/diffuser.md).
+- Status: Accepted (owner, 2026-12-15). The flange sizes are Proposed. How the socket grips the collar: D-035, decided
+  the same day.
+
+## D-035: Fan inlet ring: a slotted socket held by one of the fan's own clamps
+
+- Date: 2026-12-15
+- Question: How does the printed fan inlet ring hold the S6's collar? The owner's design (2026-11-08) is the collar,
+  wrapped in one layer of 1/16 in neoprene, sliding snugly into a printed socket, with duct tape over the joint. The
+  collar tapers (144.5–145 mm at its tip, widening to about 147 mm over about 42 mm; D-034), and its size is known to
+  about ±1 mm (calipers 145, a tape wrap 143.5), while a plain socket has to fit to about 0.5 mm.
+- Decision (owner: "lets go with the slotted socket and one clamp"): the socket keeps the neoprene wrap and the duct
+  tape, and gets slots, so one clamp around its outside squeezes it onto the collar. **The clamp is one of the circular
+  duct clamps that came with the S6** (owner); the clamps the owner bought separately are for gluing. The owner checked
+  that it opens and closes around the socket's outside (about 155–157 mm).
+- Proposed details (agent, 2026-12-15):
+  - the ring printed in PETG-CF, the material planned for clamped parts ([buy list](docs/buy_list.md) §2), so it does
+    not creep under the clamp;
+  - four slots about 3 mm wide, from the socket's mouth to about 5 mm above its floor, so the floor stays a whole ring;
+  - socket inside: at the floor, the collar's tip (145) + 2 × 1.6 + about 0.3 = 148.5; at the mouth, the collar's
+    outside 27 mm from its tip + 2 × 1.6 + about 0.5 (that diameter still to measure); a 3 mm wall; a lip about 1 mm
+    high at the mouth so the clamp cannot slide off;
+  - the floor is a ledge stepping in to the Ø142 bore, so the collar's tip rests on it (D-034);
+  - coupon C7 becomes a full-depth slice of the socket with its slots, in PETG-CF, tried with the clamp.
+- Rationale: it grips the tapered collar whatever its exact size within about ±1 mm, with a clamp already on hand and
+  four slots of extra CAD. It keeps the neoprene between the fan and the tunnel, and the fan comes out by loosening one
+  clamp.
+- Alternatives considered: the plain socket (a fit to about 0.5 mm, likely several test rings); a flexible rubber
+  sleeve from the collar to a printed stub, with two clamps (the best vibration isolation, but both clamps, a sleeve
+  material not on hand and about 30–50 mm more length). The sleeve stays the upgrade if fan vibration shows in the
+  wind-on readings.
+- Also measured (owner, 2026-12-15, sketch): **the fan's axis is 110.5 mm above the bottom of its base**, replacing the
+  first estimate of 90–93 mm. The base is 130 × 141 mm, 141 along the flow, with mounting holes (their size and spacing
+  still to measure). So the fan stand's top sits 64.5 mm above the bench, bumper feet included
+  ([supports sheet](cad/sizing/supports.md)).
+- Evidence / source: the owner's messages and sketches of 2026-12-15 (the session log of that day); D-034;
+  [diffuser sheet](cad/sizing/diffuser.md); [sizing README](cad/sizing/README.md).
+- Status: Accepted (owner, 2026-12-15). The sizes are Proposed; the socket's mouth waits on the collar's outside
+  diameter 27 mm from the tip.
+- Note 2026-12-15 (later the same day): the base's holes were measured (four Ø11.49 and four 4.55 × 5.90, rows 80.3
+  apart; [supports sheet](cad/sizing/supports.md)). The base is riveted to the fan, and **the owner chose to hold it on
+  the stand with four printed pegs in its large holes** ("i think we just go with the simplest option"), over bolts
+  through the small holes with nuts on top. Pegs 6 mm tall (owner, the same day, over the 4 first proposed); the
+  other peg and platform sizes are Proposed.

@@ -60,7 +60,7 @@ the settling chamber.
 5. Use several screens of K between about 1 and 2 rather than one strong screen (pp. 66–67). More than about 4–5
    screens in a diffuser is undesirable (p. 73).
 
-**Fig. 5 read at A = 3.44, this project's diffuser** (our reading of the page image, ±1°):
+**Fig. 5 read at A = 3.44, this project's diffuser until 2026-12-15** (our reading of the page image, ±1°):
 
 | Screens in the diffuser | Largest 2θ allowed |
 |---|---|
@@ -68,6 +68,17 @@ the settling chamber.
 | 1 | about 28° |
 | 2 | about 46° |
 | 3 | about 53° |
+
+**Fig. 5 read at A = 4.0, for the Ø142 inlet** (agent, 2026-12-15, [D-034](../../DECISIONS.md); our reading of the
+page image with a pixel grid, ±1°; **owner check pending**, TODO P0). The diffuser's area ratio is now 3.95:
+
+| Screens in the diffuser | Largest 2θ allowed |
+|---|---|
+| 2 | about 43° |
+| 3 | about 48° |
+
+The same method read about 0.5° above the owner-checked values at A = 3.4. The redrawn diffuser's 2θ is 34.3°
+across the flats, well inside both. Fig. 7's rule, A < 1.14·K_sum + 1, needs K_sum ≥ 2.6 at A = 3.95.
 
 **Screens** (§3.1, §6.2):
 

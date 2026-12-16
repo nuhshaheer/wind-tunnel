@@ -19,7 +19,11 @@ Emboss each hole's size beside it (for example "3.9") so the pieces can't get mi
 
 - **C6: sting hole and sting-lock clamp:** the fit of the 1/8 in brass sting in the printed mount (D-015), and the 5.0
   bore of the sting shield, where the sting must never touch. Waits on the balance sheet.
-- **C7: fan ring slice:** a 10 tall ring sized from the measured fan collar (buy list §1). Waits on the fan.
+- **C7: fan ring socket:** the socket's full depth (about 30 tall, with its floor ledge, four slots and the lip at
+  the mouth), in PETG-CF, sized from the measured collar ([D-035](../../DECISIONS.md); sizes in the
+  [README](README.md)). Wrap the collar in the neoprene, push the socket on with the clamp loose, then tighten.
+  **Pass:** it slides on by hand with the clamp loose, sits square on the collar's tip, and holds firmly once tightened,
+  with no finger cracked. Waits on the collar's outside diameter 27 from its tip.
 
 ## Record the results
 

@@ -1,10 +1,12 @@
 """Points files for Fusion 360: the diffuser's two loft rails and the sting shield's cross-section.
 
-Inputs (see cad/sizing/diffuser.md and cad/sizing/balance.md; all Proposed):
-    Diffuser (D-026): round inlet, inside diameter 152 mm (6 in fan outlet; check against the S6's collar on arrival),
-    to a 250 mm square exit, 175 mm long. The half-width grows along a smooth S-curve (zero slope at both ends):
+Inputs (see cad/sizing/diffuser.md and cad/sizing/balance.md):
+    Diffuser (D-026): round inlet, inside diameter 142 mm (owner, 2026-12-15: matched to the S6's measured collar,
+    141 mm inside at its tip; was 152 mm, the nominal 6 in), to a 250 mm square exit, 175 mm long. The half-width
+    grows along a smooth S-curve (zero slope at both ends):
         h(x) = h0 + (h1 - h0) * (3u^2 - 2u^3),  u = x / 175,
-    across the flats (h0 = 76 -> h1 = 125) and along the diagonal (h0 = 76 -> h1 = 125*sqrt(2) = 176.78).
+    across the flats (h0 = 71 -> h1 = 125) and along the diagonal (h0 = 71 -> h1 = 125*sqrt(2) = 176.78).
+    The S-curve shape and the sting shield's sizes are Proposed.
     Sting shield: a symmetric NACA 4-digit section, chord 22.5 mm, thickness 7.5 mm (t/c = 1/3), bore centred at
     30 % chord (6.75 mm behind the nose), where the half-thickness is 3.75 mm.
 
@@ -29,7 +31,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 L_DIFF = 175.0
-H0 = 76.0
+H0 = 71.0            # half the inlet's inside diameter, fan_in_d / 2 (142 mm since 2026-12-15)
 H1_FLAT = 125.0
 H1_DIAG = 125.0 * math.sqrt(2)
 
@@ -88,7 +90,10 @@ def main():
         for x, y in outline:
             f.write(f'{x / 10:.5f},{y / 10:.5f},0\n')
 
-    print(f'diffuser: {len(xs)} rail points each; flats 76 -> 125, diagonal 76 -> {H1_DIAG:.2f} mm')
+    print(f'diffuser: {len(xs)} rail points each; flats {H0:g} -> {H1_FLAT:g}, diagonal {H0:g} -> {H1_DIAG:.2f} mm')
+    for x in (43.75, 87.5):
+        print(f'diffuser check at x = {x}: flats {H0 + (H1_FLAT - H0) * smooth(x / L_DIFF):.3f}, '
+              f'diagonal {H0 + (H1_DIAG - H0) * smooth(x / L_DIFF):.3f} mm')
     # 3u^2 - 2u^3 is B2 + B3 in the cubic Bernstein basis: control points every L/3, two at h0 and two at h1.
     for name, h1 in (('flats', H1_FLAT), ('diagonal', H1_DIAG)):
         cps = [(0.0, H0), (L_DIFF / 3, H0), (2 * L_DIFF / 3, h1), (L_DIFF, h1)]
