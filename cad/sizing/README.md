@@ -14,10 +14,10 @@ Proposed, Tentative, Accepted or TBD. Exported models go in `cad/`, not here.
 | Test section (items 40–49) | [test_section.md](test_section.md) | | Layout, window and taps Accepted (D-024, 2026-11-26); details Proposed |
 | Floor inserts, shield, sealed box, balance module, image sting (items 53–75) | [balance.md](balance.md) | `profiles.py` → `shield_section_cm.csv` | Box (D-028) and image sting (D-029) Accepted; sizes Proposed |
 | Heights, feet, fan stand, probe stand, small parts | [supports.md](supports.md) | | Fan (D-025) and probe route (D-030) Accepted; the rest Proposed |
-| Test coupons | [coupons.md](coupons.md) | | Proposed, 2026-11-26; C1–C5 ready to draw, C6–C7 later |
+| Test coupons | [coupons.md](coupons.md) | | C1–C4 drawn and checked 2026-12-29 (as Test 1–4), not printed; C5 from the first corner piece; C7 can be drawn; C6 later |
 
 Every part of the tunnel now has a sheet (2026-11-26). Order to draw: coupons C1–C5 first, then the contraction, test
-section, settling chamber, diffuser, balance and supports. The fan ring (C7) waits on the fan.
+section, settling chamber, diffuser, balance and supports. The fan ring is finished (2026-12-29).
 The owner started on 2026-11-26 from the fan end instead: the diffuser, the fan ring (on the 6 in placeholder) and
 settling chamber C1. The coupons are still printed before any big part, and the sizes they settle change only the
 parameters below.
@@ -61,7 +61,8 @@ sheets' starting values. The coupon named beside each one replaces it.
 | `ring_clear` | 0.5 | print clearance on the socket's diameter | coupon C7 |
 | `side_bolt` | 45 | J250 side bolts, distance from the seam (from the middle of the side) | Proposed |
 
-**Fan inlet ring socket** (item 10, owner's design, 2026-11-08). **To redraw from the measured collar (2026-12-15,
+**Fan inlet ring socket** (item 10, owner's design, 2026-11-08). **Drawn and checked 2026-12-29
+([diffuser sheet](diffuser.md#as-drawn-2026-12-29)).** How its sizes came about: **to redraw from the measured collar (2026-12-15,
 [D-034](../../DECISIONS.md)):** the collar is 145 outside at its tip and widens toward the fan, so a plain straight socket
 fits it at one depth only (a slotted one, squeezed by the clamp, takes up the difference: 2026-12-16 below). The socket's floor becomes a ledge stepping in to the Ø142 bore, so the collar's tip rests
 on it (the drawn step to Ø152 would let a Ø145 collar slide through). **It is slotted and held by one of the S6's own

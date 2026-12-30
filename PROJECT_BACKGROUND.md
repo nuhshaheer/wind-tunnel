@@ -30,7 +30,7 @@ Source: the original README, written 2026-10-25 and kept in [README.md](README.m
   signal conditioning built from an ECE kit (LM741/LM348 op-amps, LM317 regulator). The whole kit (WPI ECE2010
   Lab 2) is listed from its packing list in [docs/experimental_setup.md](docs/experimental_setup.md#parts-on-hand)
   (2026-11-01). Since 2026-11-17 the proposed circuit needs no op-amps or regulators, only the kit's capacitors and
-  resistors, because every sensor sends numbers ([D-018](DECISIONS.md), Tentative).
+  resistors, because every sensor sends numbers ([D-018](DECISIONS.md), Accepted 2026-11-26).
 - [Confirmed] The owner wants to design the sensor interface circuit: design it, maybe test it on a breadboard, then
   turn it into a PCB (2026-11-01). The agent drew it on 2026-11-17 at the owner's request (sheets 11–12 of the
   drawing package); the owner breadboards it and draws the PCB.
@@ -390,7 +390,7 @@ What this implies [Proposed by the agent, 2026-11-05; not confirmed by the owner
      off after every swap. **Decided 2026-11-09 ([D-015](DECISIONS.md)):** the sting stands in a printed mount on the
      cell's top end, clamped by the owner's thumb-screw sting lock; balls are changed with the sting lifted out, and
      the separate hold-still pin is dropped. Overload stops stay. Each ball is press-fit on its own full-length 1/8 in
-     brass sting, swapped whole, with no 5/32 in sleeve ([D-016](DECISIONS.md), Tentative, 2026-11-09).
+     brass sting, swapped whole, with no 5/32 in sleeve ([D-016](DECISIONS.md), Accepted 2026-11-26).
 4. Calibrate the load cell with known masses across the expected force range (build step 5). Apply the load in the
    drag direction at the sphere's position. Proposed 2026-11-08/09: lay the removable balance module on its side so
    gravity acts in the drag direction, and hang the masses in a pan from a printed attachment on its own sting

@@ -108,9 +108,21 @@ checked the exports by cutting sections through the meshes (millimetres, closed 
 
 Three diffuser rounds that day: the outside loft still started at the old Ø158, which left the wall 8 thick at the
 inlet (5.5 at mid-length); then the chamfer under the round flange kept its fixed 7, which left a flat 5 wide ring
-under the flange (it would sag when D1 prints with that flange on top); then it passed. Then:
+under the flange (it would sag when D1 prints with that flange on top); then it passed.
 
-Still to draw: the cut at the middle of the curve, **x = 87.5 from where the curve starts (95.5 from the round flange's
+## As drawn (2026-12-29)
+
+Both parts of the fan joint are finished and replace the 2026-12-16 exports (`scripts/check_mesh.py`; CAD geometry only,
+nothing printed):
+
+| Part | As drawn | Status |
+|---|---|---|
+| Fan inlet ring (export 15:53) | One closed body, 40 long, 116.99 cm³. Socket Ø150.5 inside, Ø156.5 outside, 27 deep; lip Ø158.5 over the first 2; four slots 3.0 wide and 22 long from the mouth, 90° apart, leaving 5 of whole socket below; the outside straight at Ø156.5 from the lip to the flange; Ø142 bore; flange Ø178, 6 thick, 6 × Ø3.4 on Ø166 | Matches the sheet |
+| Diffuser, whole (export 17:32) | One closed body, 189 overall, 606.7 cm³. Round flange Ø178, 8 thick, 6 × Ø4.0 × 6 deep on Ø166; one straight chamfer 14.96 down to the wall, no flat ring. The inside, wall (3.00) and square end are as on 2026-12-16 | Matches the sheet |
+| The two together | `match` of the ring's holes (z = 37) and the diffuser's (z = −5): 6 of 6, largest centre offset 0.000 | Line up |
+
+Still to draw: **screen 12a's frame** (one ring 2 thick, Ø142 inside, Ø178 outside, 6 × Ø3.4 on Ø166, printed twice).
+Then the cut at the middle of the curve, **x = 87.5 from where the curve starts (95.5 from the round flange's
 face)**. There the flanges go around the wall, with no straight length added, because the wall is at its steepest. D1
 gets the 6 mm screw flange (no chamfer: it stands on it), D2 the 8 mm insert flange (with the 45° chamfer under it). Then
 D2 is cut into four corner pieces.

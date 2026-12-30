@@ -9,13 +9,14 @@ Owner tasks are physical or account actions that an agent cannot do.
 ## P0: Now
 
 - [ ] **Owner: CAD from the sizing sheets, test coupons first** ([D-017](DECISIONS.md); sheets of 2026-11-26).
-  - First draw and print coupons C1–C5 ([cad/sizing/coupons.md](cad/sizing/coupons.md)) with the real print settings,
-    and report the sizes that work. C1 needs an M3 heat-set insert tip (T18 tips bought by 2026-12-12; check that one
+  - **Print test pieces 1–4 now** (coupons C1–C4, drawn and checked 2026-12-29:
+    [cad/sizing/coupons.md](cad/sizing/coupons.md)) with the real print settings, write the settings down, and report
+    the sizes that work. C5 is drawn from the first finished corner piece. Test 1 (C1) needs an M3 heat-set insert tip (T18 tips bought by 2026-12-12; check that one
     is an insert tip).
   - Then the parts, in the order of [cad/sizing/README.md](cad/sizing/README.md): the contraction (inlet ring and
     one-piece part), the test section (front body, extension, top panel, image panel, floor inserts), the settling
-    chamber, the diffuser, the balance (box, door, module, mount, shield), the supports. The fan's inlet ring is being
-    redrawn (2026-12-16) with a straight socket that needs no further collar measurement (note on D-035).
+    chamber, the diffuser, the balance (box, door, module, mount, shield), the supports. The fan's inlet ring is
+    finished (2026-12-29).
   - **In progress (started 2026-11-26,
     [log](docs/sessions/2026-11-26-pdfs-decisions-register-and-cad-start.md)).** The owner is drawing the parts
     first and will print the coupons before any big part. **Exported as 3MF to `cad/main cad files/` and checked by the
@@ -25,9 +26,9 @@ Owner tasks are physical or account actions that an agent cannot do.
     - the diffuser, whole: 189 overall, the 175 curve plus its end flanges (owner kept it);
     - the fan inlet ring: a straight Ø156.1 socket 27 deep (owner kept it), on the 6 in collar placeholder.
 
-    **Redrawn at Ø142 on 2026-12-16 (D-034; [log](docs/sessions/2026-12-16-diffuser-and-fan-ring-redraw.md)):** the
-    diffuser passes its check (third round), but its round flange is to redo at Ø178 with holes on Ø166, decided after
-    that export (note on D-034). The ring is in progress (below).
+    **Redrawn at Ø142 (D-034) on 2026-12-16 and finished 2026-12-29
+    ([log](docs/sessions/2026-12-30-fan-joint-finished-and-test-pieces.md)):** the diffuser with its Ø178 round flange, and
+    the fan ring. Both pass, and their six holes line up.
 
     **Exported and checked 2026-11-27** ([log](docs/sessions/2026-11-27-cad-checker-c2-c3-contraction.md); with `scripts/check_mesh.py`, `/check-cad`):
     - settling chamber C2, whole (passed first time);
@@ -38,14 +39,9 @@ Owner tasks are physical or account actions that an agent cannot do.
 
     Screen 12a's frame: drawn at Ø152 on 2026-11-26 but never exported, and the owner could not find it (2026-12-16), so
     it is drawn new. Next:
-    - **first, finish the fan ring** (export of 14:06, 2026-12-16; [diffuser sheet](cad/sizing/diffuser.md), "As drawn
-      (2026-12-16)"): the outside between the socket's floor and the flange back from Ø158.5 to **Ø156.5**; the lip at
-      the mouth (Ø158.5, 2 long); the four slots (3 wide, 22 long from the mouth, 90° apart). Already right: socket
-      Ø150.5 / Ø156.5, 27 deep; Ø142 bore; flange Ø178 with 6 × Ø3.4 on Ø166; one body;
-    - **the diffuser's round flange at Ø178, holes Ø4 × 6 deep on Ø166, chamfer 15** (note on D-034); then `match` its
-      holes against the ring's;
-    - **screen 12a's frame:** two layers 2 thick, Ø142 inside, Ø178 outside, 6 × Ø3.4 on Ø166, holes at the same angles
-      as the flanges';
+    - **first, screen 12a's frame** (steps given 2026-12-29; not exported yet): one flat ring, Ø142 inside, Ø178
+      outside, 2 thick, 6 × Ø3.4 evenly spaced on Ø166, printed twice (the screen is glued between the two). Export as
+      `Screen 1 Frame.3mf`; the agent then runs `match` against the ring (z = 37) and the diffuser (z = −5);
     - the corner-piece cuts, with the tongue and groove in the seam faces ([D-033](DECISIONS.md); sizes and Fusion
       steps in the [flange sheet](cad/sizing/flanges.md#the-corner-pieces-d-023)): C2 first (simplest), then C1, C3 (its
       mist-port piece is its own model) and the contraction's inlet ring;
@@ -58,7 +54,7 @@ Owner tasks are physical or account actions that an agent cannot do.
       stick-on feet on, four Ø11.0 pegs 6 tall with a 1 × 45° chamfer at ±40.18 along and ±52.47 across
       ([supports sheet](cad/sizing/supports.md); note on D-035). Waits on one foot's height;
     - coupon C7, a full-depth slice of the finished fan ring in PETG-CF, tried on the fan with its clamp
-      ([coupons.md](cad/sizing/coupons.md)). ~~Waits on the collar's outside 27 mm in from its tip~~: not needed since
+      ([coupons.md](cad/sizing/coupons.md)); can be drawn now (the ring is finished). ~~Waits on the collar's outside 27 mm in from its tip~~: not needed since
       the straight socket (2026-12-16).
   - **Owner, before drawing the spacers and 12d's frame:** choose what the spacers push on. Proposed: four small corner
     tabs on the upstream layer of 12d's frame, spacers 50 long
@@ -76,7 +72,11 @@ Owner tasks are physical or account actions that an agent cannot do.
     up), and the coupons fit.
 - [ ] **Owner: run the S6 on its own while it can still be returned** (new 2026-12-15; note on D-025). It arrived
   before the tunnel can run, so check it now: it starts, runs at all 10 speed levels, no rattle or rubbing. Note the
-  seller's return deadline (and, if you like, the order date, seller and price paid). Outcome: recorded in the fan row
+  seller's return deadline (and, if you like, the order date, seller and price paid). **No anemometer is needed**
+  (asked 2026-12-29): "10 speeds" means the controller's 10 settings, and the check is only that each one runs. Optional
+  (Proposed, agent): a rough speed from the SDP810 with the brass tube facing the flow on High and Low open to the room:
+  speed in m/s ≈ 1.26 × √(reading in Pa). The free jet should average about 12–13 m/s at full speed (estimate), or
+  90–105 Pa; the sensor's range ends at 125 Pa (about 14 m/s). Outcome: recorded in the fan row
   of [docs/experimental_setup.md](docs/experimental_setup.md#flow-generation-and-control). Verify: all 10 levels
   reported, or a return started before the deadline.
 - [ ] **Owner: confirm the T18 tips** (2026-11-26; [shopping list](docs/shopping_list.md), "Tools for the build").
@@ -777,3 +777,12 @@ Owner tasks are physical or account actions that an agent cannot do.
   on Ø166 and flanges Ø178 on the fan ring, the diffuser and screen 12a's frame, because on Ø160 the socket blocked
   every screw head by 1.0 mm (agent's 2026-12-15 sizing error, found by measuring the ring). The ring's socket is
   straight, Ø150.5 inside (note on [D-035](DECISIONS.md)), so the collar measurement 27 mm in is no longer needed.
+- [x] 2026-12-16: Owner committed and pushed the redraw session as `f3298bb`; `/catchup` confirmed `UP_TO_DATE` on
+  2026-12-29 ([session log](docs/sessions/2026-12-30-fan-joint-finished-and-test-pieces.md)).
+- [x] 2026-12-29: **The fan ring finished** (owner draws, agent measures the 3MF): outside straight at Ø156.5, lip Ø158.5
+  over the first 2, four slots 3 wide and 22 long, 90° apart. CAD geometry only, not printed
+  ([diffuser sheet](cad/sizing/diffuser.md), "As drawn (2026-12-29)").
+- [x] 2026-12-29: **The diffuser's round flange finished:** Ø178, 6 × Ø4 × 6 deep on Ø166, chamfer 14.96 deep with no flat
+  ring; the inside unchanged. `check_mesh.py match` against the ring: 6 of 6, largest offset 0.000. CAD geometry only.
+- [x] 2026-12-29: **Coupons C1–C4 drawn and checked** as `Test 1` to `Test 4`; each matches the sheet. Not printed
+  ([coupons.md](cad/sizing/coupons.md), "As drawn (2026-12-29)").

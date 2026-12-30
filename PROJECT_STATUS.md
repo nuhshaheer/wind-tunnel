@@ -1,18 +1,17 @@
 # Project Status
 
-**Last updated:** 2026-12-16
-**Last commit:** `a4e45f8` (2026-12-15, the S6's arrival, the Ø142 diffuser inlet and the fan stand), pushed by the
-owner to `origin/main` (`UP_TO_DATE` at the 2026-12-16 catch-up and wrap).
+**Last updated:** 2026-12-30
+**Last commit:** `f3298bb` (2026-12-16, the diffuser at the Ø142 inlet and the fan joint's bolts on Ø166), pushed by the
+owner to `origin/main` (`UP_TO_DATE` at the 2026-12-29 catch-up and the 2026-12-30 wrap).
 - The repo is https://github.com/nuhshaheer/wind-tunnel, **public since 2026-11-26** ([D-031](DECISIONS.md); account
   renamed from `nuhshaheer-2007` on 2026-11-02; the old URL redirects).
-- **Not committed yet (2026-12-16, [log](docs/sessions/2026-12-16-diffuser-and-fan-ring-redraw.md)):** the diffuser
-  re-exported at the Ø142 inlet and checked; the fan ring re-exported, in progress; notes on D-034 (the round joint's
-  bolts on Ø166, flanges Ø178) and D-035 (a straight Ø150.5 socket); the sheets brought up to date. CAD and
-  documentation only.
+- **Not committed yet (session of 2026-12-29, wrapped 2026-12-30, [log](docs/sessions/2026-12-30-fan-joint-finished-and-test-pieces.md)):**
+  the fan ring finished; the diffuser's round flange redone, matching the ring; test pieces 1–4 (coupons C1–C4) drawn.
+  All six exports checked. CAD and documentation only.
 
-**Current stage:** pre-build, **sized (build step 1 done 2026-11-26), CAD in progress (owner, started 2026-11-26; the diffuser and fan ring redrawn 2026-12-16),
-sensor shield built and working (2026-12-12).** Every printed part has a dimension sheet in [cad/sizing/](cad/sizing/README.md) (decisions D-022 to D-031), with points files for Fusion 360, and the [drawing package](docs/drawings/README.md) is at revision F. The owner draws the CAD (D-017). **Exported and checked (2026-11-26/27, `cad/main cad files/`, 3MF):** the honeycomb, settling chambers C1, C2 and C3 (each whole, still to split into corner pieces; C3 with its four S taps and the mist port), the whole diffuser (redrawn at the Ø142 inlet 2026-12-16, D-034; its round flange to redo at Ø178 with holes on
-Ø166; still to cut at its mid joint), the fan inlet ring (being redrawn 2026-12-16 as a straight slotted socket, D-035), and the contraction in two parts (inlet ring 0–82, still to split; one-piece part 82–250), glued at 82 ([D-032](DECISIONS.md)). Each export is checked with `scripts/check_mesh.py` (`/check-cad`): all match the sheets, with the owner's kept changes. Also drawn, not exported: screen 12a's frame. Test coupons C1–C5 come before any big part is printed. The layout is decided and **a full buy list exists
+**Current stage:** pre-build, **sized (build step 1 done 2026-11-26), CAD in progress (owner, started 2026-11-26; the fan ring, the diffuser's round flange and test pieces 1–4 finished 2026-12-29),
+sensor shield built and working (2026-12-12).** Every printed part has a dimension sheet in [cad/sizing/](cad/sizing/README.md) (decisions D-022 to D-031), with points files for Fusion 360, and the [drawing package](docs/drawings/README.md) is at revision F. The owner draws the CAD (D-017). **Exported and checked (2026-11-26/27, `cad/main cad files/`, 3MF):** the honeycomb, settling chambers C1, C2 and C3 (each whole, still to split into corner pieces; C3 with its four S taps and the mist port), the whole diffuser (at the Ø142 inlet, D-034, its round flange finished 2026-12-29;
+still to cut at its mid joint), the fan inlet ring (a straight slotted socket, D-035, finished 2026-12-29), and the contraction in two parts (inlet ring 0–82, still to split; one-piece part 82–250), glued at 82 ([D-032](DECISIONS.md)). Each export is checked with `scripts/check_mesh.py` (`/check-cad`): all match the sheets, with the owner's kept changes. Coupons C1–C4 are drawn and checked as `Test 1` to `Test 4` (2026-12-29) and ready to print; C5 is not drawn. Coupons C1–C5 come before any big part is printed. Next to draw: screen 12a's frame. The layout is decided and **a full buy list exists
 ([docs/buy_list.md](docs/buy_list.md), about $315–505 before tax and shipping). Everything ordered on 2026-11-09/10 has
 arrived (owner, 2026-11-17): all the sensors and boards, the screen, tubing and fittings, brass, balls, acrylic,
 fasteners, tools, 4 kg of black PLA. Most arrival checks are not done yet. **The S6 fan is bought and has arrived
@@ -94,7 +93,7 @@ This is the authoritative snapshot of the project. Status labels used below:
 ## Decisions: what is decided and what is not
 
 **Read this before treating anything as settled.** Checked against every Status line in [DECISIONS.md](DECISIONS.md) on
-2026-12-16. Older text elsewhere in this file (the history tables in §2, the open questions in §10, session logs) may
+2026-12-30. Older text elsewhere in this file (the history tables in §2, the open questions in §10, session logs) may
 quote an earlier status. Where it disagrees with this section, this section and DECISIONS.md win.
 
 Rules for agents:
@@ -110,7 +109,7 @@ Rules for agents:
   - update this section;
   - correct every document that quotes the old status, all in the same session.
 
-### Decided: every DECISIONS.md entry (none is Tentative as of 2026-12-16)
+### Decided: every DECISIONS.md entry (none is Tentative as of 2026-12-30)
 
 | ID | Decision | Status |
 |---|---|---|
@@ -285,7 +284,7 @@ Budget: no fixed budget (owner, 2026-11-01), but price-conscious. **The full buy
 [docs/buy_list.md](docs/buy_list.md), totals about $315–505 before tax and shipping** (2026-11-09; the low end
 with the VEVOR fan), plus up to about $100 for items that may already be in the house. Everything ordered on
 2026-11-09/10 has arrived (owner, 2026-11-17). The owner's tracker, [docs/shopping_list.md](docs/shopping_list.md) (2026-11-10), lists what is
-still to buy: the fan ($53.90 or $99), and up to about
+still to buy. The fan is bought (S6, arrived 2026-12-15; price paid not recorded). Left: up to about
 $65–100 of "check house" items if none are at home (our sums of the listed prices; many are typical prices, not
 checked).
 
@@ -298,15 +297,15 @@ checked).
 | Serial capture (`scripts/serial_capture.ps1`) | **Implemented 2026-11-26 and used once** ([D-021](DECISIONS.md), Accepted 2026-11-26): records every line from the Mega to a new CSV with the PC's time in front; refuses to overwrite; Windows PowerShell 5.1, nothing to install. EXP-002 run02: 20,180 lines over 32 min, steady 95 ms interval. No automated test. Close the Arduino IDE first (it holds COM3) |
 | Drawing package ([docs/drawings/](docs/drawings/README.md)) | Implemented 2026-11-09; a preliminary, pre-sizing design, not checked against anything built. **Revision C, 2026-11-10:** one full-length sting per ball, no sleeve or separate stems (D-016); stainless short M3 screws at the balance; the shield attached to the sphere floor insert; every parts-list status as ordered; the unused draft sheet code deleted (the page rebuilt byte-identical before the content changes). `python docs/drawings/page.py` rebuilds the page (standard library only). Checked: every callout has a parts-list row and every part is drawn (`parts never drawn: []`). The owner's private published copy on claude.ai matched revision B and has not been republished as C or D (owner's call; TODO P0). **Revision D, 2026-11-17:** electrical sheets 11 (system block diagram) and 12 (interface schematic, electrical parts list, net list); sheet 9's wiring note and HX711 pins point to sheet 12; parts-list statuses Ordered → On hand. `wtlib.py` gained an electrical key and title-block fields, refactored first with byte-identical output. **Sheet 12 revision E, 2026-11-23:** the connectors in each part's pin order (straight cables), a five-pin J3, C1 on the shield, the HX711 in board order with its pad names (D-020); sheets 1–11 unchanged; the last text-only edits could not be previewed (Edge stopped writing screenshots). **Revision F, 2026-11-26: sized** from D-022 to D-031 (stations, joints, bolt patterns, seams, taps, window and black wall, sealed box, image run as view H, cradles; parts list with items 55–57; TBD register cut to measurements and test prints; findings resolved). Every changed sheet previewed and the overlaps fixed; `parts never drawn: []`. **Not rebuilt for D-033 (2026-11-30):** item 98 still shows filament pins in the corner-piece seams, not the tongue and groove; listed as a known difference in the [drawings README](docs/drawings/README.md) |
 | Sizing sheets ([cad/sizing/](cad/sizing/README.md)) | **Implemented 2026-11-26** (documentation): one dimension sheet per part (contraction, flanges, coupons, test section, diffuser, settling chamber, balance, supports) and two standard-library scripts, `contraction.py` and `profiles.py`, which write the Fusion points files in cm (ImportSplineCSV reads cm) and mm copies. Not checked against anything built; hole sizes wait on the test coupons. **Updated 2026-11-30 for D-033:** the tongue-and-groove sizes, Fusion steps and gluing order in the [flange sheet](cad/sizing/flanges.md#the-corner-pieces-d-023), coupon C5 now tests that fit |
-| Owner's CAD exports (`cad/main cad files/`, 3MF from Fusion 360) | **2026-12-16:** the diffuser re-exported at the Ø142 inlet and passing in its third round (inside within 0.05 of the S-curve, wall 3.00); its round flange then changed to Ø178 with holes on Ø166, to redo. The fan ring re-exported with a straight Ø150.5 socket and the new flange, in progress: one wall diameter to correct, the lip and four slots to add ([diffuser sheet](cad/sizing/diffuser.md)). **In progress (2026-11-26/27):** the honeycomb, settling chambers C1–C3, the whole diffuser, the fan inlet ring and the contraction (two parts), drawn by the owner (D-017). Each checked by measuring the mesh: sizes, walls, flanges, every hole's size, position and depth, chamfers, curves against their equations (the contraction's inside within 0.029 mm), and mating holes lining up. All match the sheets, with the owner's kept changes (diffuser 189 overall, socket 27 deep; [diffuser sheet](cad/sizing/diffuser.md)). Still whole: C1–C3 and the contraction's inlet ring are to be cut into corner pieces, with the tongue and groove in the seam faces (D-033); the diffuser is to be cut at its mid joint. Nothing printed |
+| Owner's CAD exports (`cad/main cad files/`, 3MF from Fusion 360) | **2026-12-29, all measured from the meshes:** the fan ring finished (lip, four slots, Ø156.5 outside); the diffuser's round flange finished (Ø178, 6 × Ø4 × 6 deep on Ø166, chamfer 14.96), its six holes matching the ring's with 0.000 offset ([diffuser sheet](cad/sizing/diffuser.md)); coupons C1–C4 drawn as `Test 1.3mf` to `test 4.3mf`, all matching [coupons.md](cad/sizing/coupons.md). 2026-12-16: the diffuser re-exported at the Ø142 inlet (inside within 0.05 of the S-curve, wall 3.00). **In progress (2026-11-26/27):** the honeycomb, settling chambers C1–C3, the whole diffuser, the fan inlet ring and the contraction (two parts), drawn by the owner (D-017). Each checked by measuring the mesh: sizes, walls, flanges, every hole's size, position and depth, chamfers, curves against their equations (the contraction's inside within 0.029 mm), and mating holes lining up. All match the sheets, with the owner's kept changes (diffuser 189 overall, socket 27 deep; [diffuser sheet](cad/sizing/diffuser.md)). Still whole: C1–C3 and the contraction's inlet ring are to be cut into corner pieces, with the tongue and groove in the seam faces (D-033); the diffuser is to be cut at its mid joint. Nothing printed |
 | CAD checker (`scripts/check_mesh.py`, `/check-cad`) | **Implemented and tested 2026-11-27** (owner's request: "why not make a skill"): `info`, `layers`, `cut`, `match` on 3MF meshes, standard library; 15 unit tests in `tests/test_check_mesh.py`; procedure in `.claude/skills/check-cad/SKILL.md`. Reproduces the 2026-11-26 checks of the first four exports, and reads holes at their drawn size (Ø4.000 where the old area method read 3.98). Fixed the same day to notice small bosses on flat walls |
 | Electronics walk-through ([docs/electronics_walkthrough.md](docs/electronics_walkthrough.md)) | Written 2026-11-17 for a beginner: the ideas needed, how the wiring and pins were decided, reading the schematic, power, the breadboard bring-up steps (Planned), breadboard to PCB, self-check questions, resources. Documentation only. Corrected 2026-11-18 from the delivered parts (HX711 pad names, SDP810 pin view, BME280 cable and first checks); steps 1–3 done on the bench 2026-11-23; §7 and §10 updated 2026-11-23 for the shield PCB (pin order, connector type, KiCad) |
 | Shield PCB (`PCB/arduino_shield/`, KiCad 10) | **Built 2026-12-12 and Verified for function** (one of five boards, soldered by the owner; [tests](docs/experimental_setup.md#assembly-and-tests-2026-12-12)). Designed 2026-11-23, ordered 2026-11-26: drawn by the owner from KiCad's Arduino Mega shield template ([D-020](DECISIONS.md)). Final ERC: 69 warnings, all the template's labels on unused pins, 0 errors. Final DRC with schematic parity: 0 unconnected items, 0 parity issues, 9 harmless warnings. Gerbers (7 layers) and drill files in `gerbers/`, checked by the agent (layers, outline 101.6 × 53.34 mm, 112 pads and 113 mask openings per side, 118 holes); ordered from JLCPCB with these files (zip checked byte for byte), received by 2026-12-12. **2026-11-26:** title block filled in (revision 1); a KiCad local-history restore that night changed only the title block, one note's position and the plot settings (copper, nets and outline compared with `397c671`: identical). Agents check it with `kicad-cli` on a copy (commands in the [session log](docs/sessions/2026-11-23-sensor-shield-pcb.md#5-commands-and-scripts-executed)) |
 | Weighing form ([docs/forms/calibration-mass-weighing.xlsx](docs/forms/calibration-mass-weighing.xlsx)) | Implemented 2026-11-19 and used once ([EXP-001](docs/data_catalog.md#exp-001-calibration-mass-weighing)): one sheet in Times New Roman (owner's request), the balance details, three readings per piece, and mean, spread and mean − nominal by formula; Excel computed them on the owner's copy. Reset to a blank template after the filled copy was filed in `data/raw/`. Built by an agent script in the scratchpad (not kept) |
 | `scripts/sync_status.py`: Git sync check for agents | Verified by `tests/test_sync_status.py` (10 tests on throwaway local repos: behind, ahead, diverged, local-change collisions, empty remote). States seen live so far, each correct for the situation: `NO_COMMITS_YET`, `UP_TO_DATE`, `FETCH_FAILED`, `AHEAD` (the last two on 2026-10-31, in the owner's terminal) |
 | `scripts/check_docs.py`: documentation consistency check | Verified by `tests/test_check_docs.py` (10 tests) and clean runs on this repo |
-| `/catchup` | Verified 2026-10-29 by a fresh agent. States exercised live so far: `NO_COMMITS_YET` (2026-10-29) and `UP_TO_DATE` (2026-10-30, 2026-10-31, 2026-11-01, 2026-11-02, 2026-11-05, 2026-11-08, 2026-11-09, 2026-11-10, 2026-11-15, 2026-11-17, 2026-11-19, 2026-11-22, 2026-11-23, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-30, 2026-12-12, 2026-12-15, 2026-12-16); the others are covered by unit tests. |
-| `/wrap` | Verified 2026-10-31. Run by an agent that did not write the skill, with `check_docs.py` at 0 failures. The owner committed and pushed with the commands it gave (`cc51fff..5bc60f0`, then `b710093`, `7db221f`, `9b42a07`, `748dae9`, `8fda08f`, `c04de1b`, `b22a45b`, `36f39eb`, `d7f5cdf`, `0351407`, `b08a151`, `0558370`, `507f71c`, `c768e2c`, `f4fa904`, `f5616a3`, `2ac0809`, `5cb8b7a`, `ce69a57`, `8904785`, `ff2ac6e`, `fd20afe`, `604ee42`, `1ffd4a1`, `f10f315`, `397c671`, `ac895a3`, `f210b9e`, `83d6fad`, `163e568`, `81e1b2a`, `97953af`, `52c7cb0` and `a4e45f8`; `UP_TO_DATE` afterwards). One content error in its first run was corrected by the second ([log](docs/sessions/2026-10-31-literature-review-and-design-inputs.md)). |
+| `/catchup` | Verified 2026-10-29 by a fresh agent. States exercised live so far: `NO_COMMITS_YET` (2026-10-29) and `UP_TO_DATE` (2026-10-30, 2026-10-31, 2026-11-01, 2026-11-02, 2026-11-05, 2026-11-08, 2026-11-09, 2026-11-10, 2026-11-15, 2026-11-17, 2026-11-19, 2026-11-22, 2026-11-23, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-30, 2026-12-12, 2026-12-15, 2026-12-16, 2026-12-29); the others are covered by unit tests. |
+| `/wrap` | Verified 2026-10-31. Run by an agent that did not write the skill, with `check_docs.py` at 0 failures. The owner committed and pushed with the commands it gave (`cc51fff..5bc60f0`, then `b710093`, `7db221f`, `9b42a07`, `748dae9`, `8fda08f`, `c04de1b`, `b22a45b`, `36f39eb`, `d7f5cdf`, `0351407`, `b08a151`, `0558370`, `507f71c`, `c768e2c`, `f4fa904`, `f5616a3`, `2ac0809`, `5cb8b7a`, `ce69a57`, `8904785`, `ff2ac6e`, `fd20afe`, `604ee42`, `1ffd4a1`, `f10f315`, `397c671`, `ac895a3`, `f210b9e`, `83d6fad`, `163e568`, `81e1b2a`, `97953af`, `52c7cb0`, `a4e45f8` and `f3298bb`; `UP_TO_DATE` afterwards). One content error in its first run was corrected by the second ([log](docs/sessions/2026-10-31-literature-review-and-design-inputs.md)). |
 | No-push guard (`.claude/settings.json`) | Verified 2026-10-29: `git push -h` was blocked by Claude Code for both the Bash and PowerShell tools. |
 
 Dependencies: Python 3 standard library only, developed with Python 3.13 on Windows 11.
@@ -655,6 +654,16 @@ bring-up of every sensor (2026-11-23) and the 2026-11-26 breadboard checks are r
     blocked every screw head by 1.0 mm. **The owner chose Ø166 bolts and Ø178 flanges** for the ring, the diffuser
     and screen 12a's frame (note on [D-034](DECISIONS.md)). Screen 12a's frame was never exported and is drawn new.
     See [the session log](docs/sessions/2026-12-16-diffuser-and-fan-ring-redraw.md).
+  - Committed and pushed as `f3298bb` (2026-12-16).
+- 2026-12-29 (wrapped 2026-12-30): the fan-to-diffuser joint finished and four test pieces drawn (CAD only; nothing
+  printed, run or measured).
+  - `/catchup`: `UP_TO_DATE` at `f3298bb`. Found: the docs still called the 2026-12-16 session uncommitted; the README
+    and §3 still had the fan to buy; PROJECT_BACKGROUND called D-016 and D-018 Tentative. All corrected at the wrap.
+  - Answered: the fan's return check needs no anemometer; an optional rough speed can come from the SDP810
+    ([TODO.md](TODO.md) P0, the S6 task).
+  - **The fan ring** passed in its second export of the day, **the diffuser's round flange** also in its second, and their six
+    holes line up (0.000 offset). **Coupons C1–C4** passed first time. The owner took "C1–C4" for the contraction, so
+    they are called Test 1 to Test 4. See [the session log](docs/sessions/2026-12-30-fan-joint-finished-and-test-pieces.md).
 
 ## 7. Data and analyses
 
@@ -712,16 +721,15 @@ Estimates are spread across these files; all are **calculations from assumed val
 
 ## 9. Bugs, equipment issues, blockers
 
-- **Not blocked: the sizing is done and the CAD is in progress (2026-12-16).**
-  - The owner is drawing the parts first. Exported and checked: honeycomb, C1–C3, diffuser (Ø142 inlet, 2026-12-16),
-    contraction (two parts). **In progress:** the fan ring (straight socket; one wall diameter to correct, the lip and
-    slots to add). **To redo:** the diffuser's round flange at Ø178 with holes on Ø166 (note on D-034). Next: those,
+- **Not blocked: the sizing is done and the CAD is in progress (2026-12-29).**
+  - The owner is drawing the parts first. Exported and checked: honeycomb, C1–C3, contraction (two parts), and since
+    2026-12-29 the fan ring, the diffuser with its new round flange, and test pieces 1–4 (coupons C1–C4). Next:
     screen 12a's frame (drawn new), the corner-piece cuts with the tongue and groove (D-033), the diffuser's mid cut,
     the fan stand, then the test section.
-  - Printing waits on test coupons C1–C5, and C1 needs an M3 heat-set insert tip (T18 tips bought by 2026-12-12;
+  - Printing the big parts waits on test coupons C1–C5 (C1–C4 ready to print, 2026-12-29), and C1 needs an M3 heat-set insert tip (T18 tips bought by 2026-12-12;
     whether one is an insert tip is to confirm).
   - **The S6 arrived 2026-12-15**, before the tunnel can run (note on D-025), so its return window will probably close
-    first. Run it on its own soon (starts, all 10 speed levels, no rattle; owner task). Its return deadline is not
+    first (not reported as run by 2026-12-29). Run it on its own soon (starts, all 10 speed levels, no rattle; owner task). Its return deadline is not
     recorded.
   - The buy list is complete ([docs/buy_list.md](docs/buy_list.md)); orders are tracked in
     [docs/shopping_list.md](docs/shopping_list.md).
@@ -1104,18 +1112,16 @@ design are summarized in the notes under `resources/notes/`. Worth noting:
 See [TODO.md](TODO.md) for the full list. In order:
 
 1. **Owner:**
-   - commit and push this session ([commands](docs/sessions/2026-12-16-diffuser-and-fan-ring-redraw.md#13-manual-git-commands-as-given-to-the-owner));
+   - commit and push this session ([commands](docs/sessions/2026-12-30-fan-joint-finished-and-test-pieces.md#13-manual-git-commands-as-given-to-the-owner));
    - **run the S6 on its own** at all 10 speed levels while it can still be returned, and note the return deadline;
      measure one stick-on foot's height (the stand's block). The collar 27 mm in is no longer needed (2026-12-16);
    - send the agent the T18 tips' names or a photo, so it can check that one is an M3 heat-set insert tip (coupon C1
      needs it); a heat gun is optional;
-   - **CAD (D-017), in progress** (exported and checked: honeycomb, C1–C3, the diffuser at Ø142 (2026-12-16),
-     contraction in two parts; the fan ring in progress):
-     - **first, finish the fan ring:** the outside from the socket's floor to the flange back to Ø156.5 (it is
-       Ø158.5), the lip at the mouth (Ø158.5, 2 long) and the four slots (3 wide, 22 long, 90° apart)
-       ([diffuser sheet](cad/sizing/diffuser.md), "As drawn (2026-12-16)");
-     - **then the diffuser's round flange:** Ø178, holes Ø4 × 6 deep on Ø166, chamfer 15 (note on D-034); and screen
-       12a's frame, drawn new: Ø142 inside, Ø178 outside, 2 thick, 6 × Ø3.4 on Ø166;
+   - **CAD (D-017), in progress** (exported and checked: honeycomb, C1–C3, contraction in two parts; since
+     2026-12-29 the fan ring, the diffuser's new round flange and test pieces 1–4):
+     - **first, screen 12a's frame** (steps given 2026-12-29, not exported yet): Ø142 inside, Ø178 outside, 2 thick,
+       6 × Ø3.4 on Ø166; drawn once, printed twice; export as `Screen 1 Frame.3mf`;
+     - **print test pieces 1–4** (coupons C1–C4) and report the sizes that work ([coupons.md](cad/sizing/coupons.md));
      - then the corner-piece cuts: C2 first (simplest), then C1, C3 (its mist-port piece is its own model) and the
        contraction's inlet ring, with the tongue and groove in the seam faces ([D-033](DECISIONS.md), [flange sheet](cad/sizing/flanges.md));
      - the diffuser cut at the middle of its curve (87.5 from the curve's start), flanges around the wall there;
@@ -1123,11 +1129,11 @@ See [TODO.md](TODO.md) for the full list. In order:
      - then the screen frames and spacers, the test section (its front flange's pins to match the contraction's
        exit), the balance and the supports ([cad/sizing/README.md](cad/sizing/README.md));
      - export each part as 3MF to `cad/main cad files/` and say so: the agent runs `/check-cad`;
-     - print and report test coupons C1–C5 before any big part, with C4 standing on its edge and C5 testing the
+     - before any big part, also draw and print coupon C5 (from a finished corner piece), which tests the
        tongue-and-groove fit and the ClearWeld glue, after a timed dry rehearsal of the halves step
        ([cad/sizing/coupons.md](cad/sizing/coupons.md));
-     - coupon C7 (a full-depth slice of the finished fan ring, PETG-CF, tried on the fan with its clamp) and the fan
-       stand, a block with four Ø11 pegs 6 tall ([supports sheet](cad/sizing/supports.md)), once the foot is measured;
+     - coupon C7 (a full-depth slice of the fan ring, PETG-CF, tried on the fan with its clamp; can be drawn now that
+       the ring is finished) and the fan stand, a block with four Ø11 pegs 6 tall ([supports sheet](cad/sizing/supports.md)), once the foot is measured;
      - check the agent's Fig. 5 reading at A = 4.0 ([TODO.md](TODO.md) P0, the document checklists);
    - **close the bring-up** (TODO P0): the Adafruit BME280 Library version, which wire moved when the BME280 reset;
      mark the SDP810's High barb;
@@ -1152,6 +1158,6 @@ See [TODO.md](TODO.md) for the full list. In order:
 - Local path: `C:\Users\nuhbm\OneDrive\Desktop\nuhs projects\2 - Wind Tunnel`
 - Remote: `origin` → https://github.com/nuhshaheer/wind-tunnel (**public since 2026-11-26**, D-031; holds `cc51fff`, `5bc60f0`, `b710093`,
   `7db221f`, `9b42a07`, `748dae9`, `8fda08f`, `c04de1b`, `b22a45b`, `36f39eb`, `d7f5cdf`, `0351407`, `b08a151`,
-  `0558370`, `507f71c`, `c768e2c`, `f4fa904`, `f5616a3`, `2ac0809`, `5cb8b7a`, `ce69a57`, `8904785`, `ff2ac6e`, `fd20afe`, `604ee42`, `1ffd4a1`, `f10f315`, `397c671`, `ac895a3`, `f210b9e`, `83d6fad`, `163e568`, `81e1b2a`, `97953af`, `52c7cb0` and `a4e45f8`). The account was `nuhshaheer-2007` until
-  2026-11-02, and the old URL redirects. The local `origin` points at the new URL (checked 2026-11-02, 2026-11-15, 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-22, 2026-11-23, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-30, 2026-12-12, 2026-12-15 and 2026-12-16).
+  `0558370`, `507f71c`, `c768e2c`, `f4fa904`, `f5616a3`, `2ac0809`, `5cb8b7a`, `ce69a57`, `8904785`, `ff2ac6e`, `fd20afe`, `604ee42`, `1ffd4a1`, `f10f315`, `397c671`, `ac895a3`, `f210b9e`, `83d6fad`, `163e568`, `81e1b2a`, `97953af`, `52c7cb0`, `a4e45f8` and `f3298bb`). The account was `nuhshaheer-2007` until
+  2026-11-02, and the old URL redirects. The local `origin` points at the new URL (checked 2026-11-02, 2026-11-15, 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-22, 2026-11-23, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-30, 2026-12-12, 2026-12-15, 2026-12-16 and 2026-12-30).
 - Branch: `main`
