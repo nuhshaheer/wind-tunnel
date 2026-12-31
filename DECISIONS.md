@@ -323,6 +323,11 @@ Template:
 - Status: Accepted (owner, 2026-11-09). Supersedes D-005's joining method. Sizes Proposed or TBD.
 - **Note, 2026-11-27:** one exception. The contraction's joint at x = 82 mm is glued, not bolted, because screws cannot
   be put in behind its sloping wall (D-032). Every other joint stays bolted.
+- **Note, 2026-12-31: the insert hole is Ø4.1 × 6 deep (owner, from Test 1).** At 3.8, 3.9 and 4.0 the insert pushed up
+  too much plastic; only 4.1 ended flush (PLA, 0.2 layers, 4 walls, 15 % infill). Every insert hole drawn so far was
+  changed from 4.0 the same day. Not reported: whether the insert holds a firmly tightened screw. The bolt holes stay
+  Ø3.4 (Proposed, agent; Test 2 showed 3.3 also passes a screw). Also settled that day: magnet pockets Ø8.2 (D-014) and
+  the wall taps' sockets Ø3.4 (D-023). [Results](cad/sizing/coupons.md#results-of-test-1-to-test-4-owner-2026-12-31).
 
 ## D-014: Model access: the top panel lifts off on magnets; replaceable floor inserts under the model
 
@@ -949,6 +954,8 @@ Template:
 - **Note, 2026-12-01:** the owner bought J-B Weld ClearWeld, a 5-minute epoxy, for every glued joint (D-033's note of
   2026-12-01). This joint is the largest, so rehearse it dry with a stopwatch first; if that is too slow, glue this
   joint with a slow epoxy (for example J-B Weld Original, which sets in 4–6 h).
+- **Note, 2026-12-31:** coupon C5 no longer tests the Ø2.0 × 5 pin hole (note on D-033), so it needs its own small test
+  before the contraction is printed.
 
 ## D-033: Corner-piece seams: a printed tongue and groove, glued with a slow two-part epoxy
 
@@ -1015,6 +1022,13 @@ Template:
   batch for each step, push the tongues home within about 2 minutes of mixing, and glue the two C5 slices with it
   first. If a rehearsal is too slow, use a slow epoxy for that step (for example J-B Weld Original). Procedure in the
   [flange sheet](cad/sizing/flanges.md#the-corner-pieces-d-023).
+- **Note, 2026-12-31: coupon C5 is now `Test 5`, a small wall strip (owner: "yes lets do the tiny test 5").** The owner
+  asked why the slice was needed; it would have saved only about 15 % of the plastic of a whole C2 corner. Test 5 is a
+  40 × 3 × 30 strip with the real tongue and groove, printed twice. The rest of C5's job goes to the first two real C2
+  corners. The owner will probably try the strips dry, without glue, so the C5 glue test named in the Status line moves
+  to a practice run before the first real chamber is glued. The sizes stay Proposed until Test 5's result. In settling
+  chamber C3 the tongue goes on the seam nearest the pressure tap.
+  [Test 5](cad/sizing/coupons.md#test-5-the-seam-strip-2026-12-31).
 
 ## D-034: Diffuser inlet Ø142, matched to the S6's measured collar
 

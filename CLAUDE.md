@@ -53,7 +53,7 @@ All three are plain Markdown procedures, so an agent without slash-command suppo
 python scripts/sync_status.py --fetch          # where local stands vs GitHub (read-only apart from fetch)
 python scripts/sync_status.py --fetch --pull   # also fast-forward when strictly behind and safe
 python scripts/check_docs.py                   # documentation consistency, size and secret checks
-python scripts/check_mesh.py layers FILE.3mf   # measure a CAD export (also info, cut, match; used by /check-cad)
+python scripts/check_mesh.py layers FILE.3mf   # measure a CAD export (also info, cut, match, corners; used by /check-cad)
 python -m unittest discover -s tests -v        # tests for the three scripts
 ```
 
@@ -97,6 +97,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\serial_capture.ps1 -
   points files in cm and the two standard-library scripts that make them) is in `cad/sizing/`; change a number there and
   rerun the script, never hand-edit a points file. Downloaded designs (bench fixtures only)
   go unchanged in `cad/third-party/<name>/` with their licence and source file (note on D-017, 2026-11-24).
+  Bambu Studio projects the agent makes from the exports go in `cad/print plates/` (how: the
+  [2026-12-31 log](docs/sessions/2026-12-31-test-pieces-and-chamber-corners.md) §5).
 - PCB designs go in `PCB/<name>/` as KiCad 10 projects drawn by the owner (D-020); manufacturing files in
   `PCB/<name>/gerbers/`. KiCad's `.history/`, lock files, `.kicad_prl` and upload zips are ignored by Git. Agents check
   a design with `kicad-cli` (`C:/Program Files/KiCad/10.0/bin/kicad-cli.exe`: net list, ERC, DRC with

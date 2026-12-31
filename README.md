@@ -1,6 +1,6 @@
 # Wind Tunnel
 
-> **Status (2026-12-30): pre-build, sized; CAD in progress.** The tunnel is not built, but it is fully sized (build step
+> **Status (2026-12-31): pre-build, sized; CAD in progress.** The tunnel is not built, but it is fully sized (build step
 > 1, 2026-11-26): every printed part has a dimension sheet, with points files for Fusion 360, in
 > [cad/sizing/](cad/sizing/README.md), and the [drawing package](docs/drawings/README.md) is at revision F. The
 > parts ordered on 2026-11-09/10 and the fan (2026-12-15; not run yet) have arrived. The sensor shield, a PCB I designed in KiCad
@@ -9,9 +9,10 @@
 > [docs/electronics_walkthrough.md](docs/electronics_walkthrough.md). Data so far: the calibration weights' true masses
 > (EXP-001, 2026-11-19) and the load cell on a printed bench scale (EXP-002, 2026-11-26: 13,727.5 counts/g, straight
 > within 0.025 g; its zero is the limit; Preliminary). Drawn and checked in CAD (`cad/main cad files/`, measured with
-> `scripts/check_mesh.py`): the settling chamber, honeycomb, contraction, diffuser, fan inlet ring and four small test
-> pieces. No tunnel part is printed yet. Next: print the test pieces, draw the screen frames, the corner-piece cuts and
-> the test section, and write a combined logging sketch.
+> `scripts/check_mesh.py`): the settling chamber (cut into its corner pieces), honeycomb, contraction, diffuser, fan
+> inlet ring, the first screen frame and five small test pieces. The first four test pieces are printed and set the hole
+> sizes (2026-12-31); no tunnel part is printed yet. Next: the seam test (Test 5), the first two real corner pieces, the
+> other corner cuts, screen frames and test section, and a combined logging sketch.
 > The authoritative current state is [PROJECT_STATUS.md](PROJECT_STATUS.md); the next tasks are in [TODO.md](TODO.md).
 > The complete parts list is [docs/buy_list.md](docs/buy_list.md), and the order tracker is
 > [docs/shopping_list.md](docs/shopping_list.md).
@@ -25,7 +26,7 @@ A small wind tunnel with my own instrumentation: flow conditioning, a pitot tube
 ## Why it matters
 Of the three projects, this is the only one that shows me as a mechanical engineer doing fluids, which is the work aerospace companies hire MEs into.
 
-## Hardware (as of 2026-12-30)
+## Hardware (as of 2026-12-31)
 
 The tunnel: an open-circuit blower with the fan at the front, a 100 mm × 100 mm test section, 3D-printed in bolted
 segments, with a 13 m/s target top speed ([DECISIONS.md](DECISIONS.md) D-005, D-007, D-008, D-010, D-013).
@@ -106,6 +107,7 @@ data/README.md            Data layout and rules (raw vs processed, naming, units
 firmware/                 Arduino sketches for the Mega 2560 (one folder per sketch); index in firmware/README.md
 PCB/arduino_shield/       The owner's KiCad 10 project for the sensor shield (D-020); gerbers/ holds the manufacturing files
 cad/                      CAD: sizing/ holds the dimension sheets, "main cad files/" the owner's Fusion exports (3MF);
+                          "print plates/" Bambu Studio projects ready to slice, made from those exports;
                           third-party/ holds downloaded designs with their licence (a TAL221 bench scale)
 resources/                Reference papers (PDFs) with reading notes; index and naming rules in resources/README.md
 scripts/                  Helper scripts used by /catchup and /wrap, and serial_capture.ps1 (records the Mega's output to CSV)
@@ -140,7 +142,7 @@ python analysis/exp002_bench_scale.py      # EXP-002: load cell on the bench sca
 ## Requirements and checks
 
 The helper scripts need only Python 3 (standard library; Python 3.9 or newer expected) and Git. The tests pass on
-Python 3.11 on Windows 11 (last run 2026-12-30); earlier sessions used 3.13. `scripts/serial_capture.ps1` needs only
+Python 3.11 on Windows 11 (last run 2026-12-31); earlier sessions used 3.13. `scripts/serial_capture.ps1` needs only
 Windows PowerShell 5.1 ([DECISIONS.md](DECISIONS.md) D-021).
 
 ```bash

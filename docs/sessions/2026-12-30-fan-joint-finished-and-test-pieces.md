@@ -2,7 +2,7 @@
 
 - **Session ID:** 8c557c27-7115-49f4-8643-940e35abc782 (scratchpad folder `760495956758`)
 - **Agent:** Claude Opus 5.6 (Claude Code, VS Code extension)
-- **Commit:** not committed yet
+- **Commit:** `d8eae4c`
 
 The work was done on 2026-12-29; `/wrap` ran early on 2026-12-30.
 

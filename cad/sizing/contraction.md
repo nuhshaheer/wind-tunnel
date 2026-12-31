@@ -129,7 +129,7 @@ The owner drew the contraction in Fusion and exported it as two parts; the agent
 |---|---|---|
 | Inside wall | Within 0.029 of the equation at 11 stations (87.500 exactly at x = 125); square at every station with sharp corners | Matches |
 | Wall | 3.0 square to the surface (3.000 at the ends, 3.438 measured across the axis at x = 125) | Matches |
-| `Contraction Part 2.3mf`: inlet ring, x 0–82 | Inlet flange 280 square, 8 thick, 12 × Ø4.0 × 6 on the J250 pattern, straight 45° chamfer 12 tall under it; flange at 82: 249.7 square, 6 thick, 4 × Ø2.0 × 5 pin holes | Matches; one closed body; still whole (the four corner pieces are still to cut) |
+| `Contraction Part 2.3mf`: inlet ring, x 0–82 | Inlet flange 280 square, 8 thick, 12 × Ø4.0 × 6 on the J250 pattern (**Ø4.1 since 2026-12-31**, Test 1; nothing else changed), straight 45° chamfer 12 tall under it; flange at 82: 249.7 square, 6 thick, 4 × Ø2.0 × 5 pin holes | Matches; one closed body; still whole (the four corner pieces are still to cut) |
 | `Contraction Part 1.3mf`: one-piece part, x 82–250 | Flange at 82 as on Part 2 (pin holes line up, offset 0.000); exit flange 130 square, 6 thick, 8 × Ø3.4 through, 2 × Ø3.2 pin holes through, no chamfer | Matches; one closed body; 249.7 × 249.7 × 168, fits the bed |
 
 How it was modelled after two false starts ([session log](../../docs/sessions/2026-11-27-cad-checker-c2-c3-contraction.md) §8): one sketch holding the

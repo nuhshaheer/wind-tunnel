@@ -5,6 +5,7 @@
     python scripts/check_mesh.py layers FILE [--axis z]
     python scripts/check_mesh.py cut FILE AT [AT ...] [--axis z] [--rays 0,45] [--centre X,Y] [--list]
     python scripts/check_mesh.py match FILE_A AT_A FILE_B AT_B [--axis z] [--rotate DEG] [--mirror x|y] [--tol 0.5]
+    python scripts/check_mesh.py corners PIECE WHOLE AT [AT ...] [--rest PIECE_2] [--axis z]
 
 Used by the /check-cad skill (.claude/skills/check-cad/SKILL.md). Standard library only.
 
@@ -22,6 +23,11 @@ cut     the full section at chosen planes: every outline, opening and hole, with
         at which rays from the centre cross the walls (inside and outside radii); --list prints every hole.
 match   compares the hole centres on two mating faces, one section in each file, after an optional mirror and
         rotation of the second.
+corners closes a section from its four corner pieces (D-023) and compares it with the whole section: PIECE where it was
+        drawn plus three copies turned by 90 degrees about the axis (copies of PIECE_2 if given, for a section with one
+        special piece). At each plane it samples the seams every 0.1 mm and the rest every 1 mm, and reports areas:
+        overlap (two pieces in one place), glue gap (empty inside a seam), outside (plastic the whole section does not
+        have) and rest differs (away from the seams). Exit 0 if only the glue gap is not zero.
 
 How sizes are read: a loop with 4 right-angled corners is "rect W x H"; a regular hexagon is "hex F across flats";
 12 or more vertices all at one distance from the centre is "round D", taken from the vertices, which lie on the
@@ -770,6 +776,68 @@ def print_match(path_a, at_a, path_b, at_b, axis, rotate, mirror, tol):
     return 0 if pairs and not ua and not ub else 1
 
 
+def corner_fit(piece, rest, whole, axis, c):
+    """Areas (mm^2) from closing PIECE and three turned copies of REST at AXIS = c, compared with WHOLE.
+
+    Returns (overlap, gap, outside, rest): three lists with one value per seam (0, 90, 180, 270 deg), and one number.
+    """
+    def cut(bodies):
+        loops, open_chains = section(bodies, axis, c)
+        if open_chains or not loops:
+            raise ValueError(f"no closed section at {axis} = {c:g}")
+        return loops
+
+    def solid(loops, q):
+        return sum(L.contains(q) for L in loops) % 2 == 1
+    turn = [lambda x, y: (x, y), lambda x, y: (-y, x), lambda x, y: (-x, -y), lambda x, y: (y, -x)]
+    w, first, others = cut(whole), cut(piece), cut(rest)
+    placed = [first, others, others, others]
+
+    def count(q):  # how many pieces have plastic at q: turn q back into each piece's own position
+        return sum(solid(placed[k], turn[-k % 4](*q)) for k in range(4))
+    step, half = 0.1, 2.5
+    overlap, gap, outside = [], [], []
+    for k in range(4):
+        hits = ray_hits(w, (0.0, 0.0), 90.0 * k)
+        lo, hi = min(hits) - 1.0, max(hits) + 1.0
+        o = g = x = 0
+        for i in range(int((hi - lo) / step)):
+            for j in range(int(2 * half / step)):
+                q = turn[k](lo + 0.013 + i * step, -half + 0.017 + j * step)
+                n, s = count(q), solid(w, q)
+                o += n > 1
+                g += n == 0 and s
+                x += n > 0 and not s
+        overlap.append(o * step * step)
+        gap.append(g * step * step)
+        outside.append(x * step * step)
+    x0, y0 = min(L.box[0] for L in w) - 2, min(L.box[1] for L in w) - 2
+    x1, y1 = max(L.box[2] for L in w) + 2, max(L.box[3] for L in w) + 2
+    differs = 0
+    for i in range(int(x1 - x0)):
+        for j in range(int(y1 - y0)):
+            q = (x0 + 0.51 + i, y0 + 0.53 + j)
+            if min(abs(q[0]), abs(q[1])) >= half:
+                differs += count(q) != int(solid(w, q))
+    return overlap, gap, outside, float(differs)
+
+
+def print_corners(path, path_whole, positions, path_rest, axis):
+    piece, whole = load_3mf(path)[1], load_3mf(path_whole)[1]
+    rest = load_3mf(path_rest)[1] if path_rest else piece
+    print(f"{path} and three turned copies of {path_rest or 'it'}, against {path_whole} (mm2; seams at 0, 90, 180, 270 deg)")
+    bad = 0
+    for c in positions:
+        overlap, gap, outside, differs = corner_fit(piece, rest, whole, axis, c)
+        def row(v):
+            return "/".join(f"{a:.2f}" for a in v)
+        wrong = any(overlap) or any(outside) or differs
+        bad += bool(wrong)
+        print(f"  {axis} = {c:g}: overlap {row(overlap)}, glue gap {row(gap)}, outside {row(outside)}, "
+              f"rest differs {differs:g}" + ("  <-- look" if wrong else ""))
+    return 1 if bad else 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Measure a 3MF export (read-only).")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -794,6 +862,12 @@ def main(argv=None):
     p.add_argument("--rotate", type=float, default=0.0)
     p.add_argument("--mirror", choices=["x", "y"])
     p.add_argument("--tol", type=float, default=0.5)
+    p = sub.add_parser("corners")
+    p.add_argument("piece")
+    p.add_argument("whole")
+    p.add_argument("at", nargs="+", type=float)
+    p.add_argument("--rest", help="the other three pieces, when PIECE is a special one")
+    p.add_argument("--axis", default="z", choices=list(AXES))
     args = ap.parse_args(argv)
     try:
         if args.cmd == "info":
@@ -810,6 +884,8 @@ def main(argv=None):
             centre = tuple(float(a) for a in args.centre.split(","))
             print_cut(args.file, args.axis, args.at, rays, centre, args.list)
             return 0
+        if args.cmd == "corners":
+            return print_corners(args.piece, args.whole, args.at, args.rest, args.axis)
         return print_match(args.file_a, args.at_a, args.file_b, args.at_b, args.axis, args.rotate, args.mirror,
                            args.tol)
     except (OSError, ValueError, KeyError) as exc:

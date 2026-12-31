@@ -36,6 +36,26 @@ def box(x0, y0, z0, x1, y1, z1):
     return v, t
 
 
+def prism(outline, z0=0.0, z1=30.0):
+    """The side faces of an outline [(x, y), ...] pulled up along z (no end caps: enough for sections)."""
+    n = len(outline)
+    v = [(x, y, z) for z in (z0, z1) for x, y in outline]
+    t = [f for i in range(n) for f in ((i, (i + 1) % n, n + (i + 1) % n), (i, n + (i + 1) % n, n + i))]
+    return v, t
+
+
+def corner(tongue_w=1.0, hand=1):
+    """A quarter of a square tube, 50 inside with 3 walls: a groove on the seam at y = 0, a tongue on the one at x = 0."""
+    a, b = 26.5 - tongue_w / 2, 26.5 + tongue_w / 2
+    pts = [(25, 0), (25.85, 0), (25.85, 1.8), (27.15, 1.8), (27.15, 0), (28, 0), (28, 28),
+           (0, 28), (0, b), (-1.5, b), (-1.5, a), (0, a), (0, 25), (25, 25)]
+    return prism(pts if hand > 0 else [(y, x) for x, y in reversed(pts)])
+
+
+def square(half):
+    return prism([(half, -half), (half, half), (-half, half), (-half, -half)])
+
+
 def write_3mf(path, bodies, item_transform=None, as_component=False):
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<model unit="millimeter" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><resources>']
@@ -199,6 +219,28 @@ class CheckMeshTest(unittest.TestCase):
         self.assertEqual(sorted((i, j) for i, j, _ in pairs), [(0, 0), (1, 1)])
         self.assertAlmostEqual(max(d for _, _, d in pairs), 0.02, places=6)
         self.assertEqual((ua, ub), ([2], [2]))
+
+    # ---- closing a section from four corner pieces
+
+    def test_corners_close_with_only_the_glue_gap(self):
+        whole = self.make([square(28), square(25)], "whole.3mf")
+        code, out = self.run_main(["corners", self.make([corner()]), whole, "10", "20"])
+        self.assertEqual(code, 0, out)
+        _, p = check_mesh.load_3mf(self.make([corner()]))
+        _, w = check_mesh.load_3mf(whole)
+        overlap, gap, outside, rest = check_mesh.corner_fit(p, p, w, "z", 10.0)
+        self.assertEqual((overlap, outside, rest), ([0.0] * 4, [0.0] * 4, 0.0))
+        for g in gap:  # groove 1.3 x 1.8 less tongue 1.0 x 1.5
+            self.assertAlmostEqual(g, 0.84, delta=0.05)
+
+    def test_corners_find_a_fat_tongue_and_a_wrong_handed_piece(self):
+        whole = self.make([square(28), square(25)], "whole.3mf")
+        good = self.make([corner()], "good.3mf")
+        code, out = self.run_main(["corners", self.make([corner(tongue_w=1.6)], "fat.3mf"), whole, "10"])
+        self.assertEqual(code, 1, out)
+        self.assertIn("<-- look", out)
+        code, out = self.run_main(["corners", good, whole, "10", "--rest", self.make([corner(hand=-1)], "left.3mf")])
+        self.assertEqual(code, 1, out)
 
     # ---- command line
 

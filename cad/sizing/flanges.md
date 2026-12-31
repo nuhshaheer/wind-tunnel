@@ -4,8 +4,8 @@
 (D-033, 2026-11-30): a printed tongue and groove, glued with epoxy (J-B Weld ClearWeld, bought by the owner); its
 sizes are Proposed.** These build on decisions that are already Accepted:
 bolted flanges with M3 screws into brass heat-set inserts and foam tape between the faces (D-013), the 250 mm settling
-chamber (D-022), and the four-corner-piece split (D-023). The hole sizes are only starting values: the
-[test coupons](coupons.md) set the real ones. All dimensions are in mm.
+chamber (D-022), and the four-corner-piece split (D-023). The insert hole is settled
+(Ø4.1, Test 1, owner, 2026-12-31); the tongue and groove wait on Test 5 ([test coupons](coupons.md)). All dimensions are in mm.
 
 **Inserts** (seller's table, owner's photo, 2026-11-26; one is still to be checked with calipers): Kadrick M3, 0.5 mm
 pitch, Ø4.5 top (d1), Ø3.9 bottom (d2), 5 mm long. The kit has 230 M3 inserts: 50 each of 3, 4 and 5 mm, and 40 each
@@ -20,8 +20,8 @@ The joint is drawn to scale in the last section of the owner's private page "Spl
 |---|---|---|
 | Flange width | 12 beyond the outside of the 3 mm wall (15 from the inside face) | room for the Ø4.5 insert and a screw head |
 | Bolt line | 6 beyond the wall's outside (9 from the inside face) | about 3.75 of plastic on each side of the insert; a head up to Ø7 (with washer) clears the wall |
-| **Insert flange** (each section's upstream end) | 8 thick. M3 × 5 inserts pressed in from the joint face, flush. Hole about Ø4.0 × 6 deep (coupon C1) | the extra 1 mm of depth takes melted plastic; 2 mm of floor stays behind the hole |
-| **Screw flange** (each section's downstream end) | 6 thick. Clearance holes about Ø3.4 (coupon C2). Its back face must be flat: the screw heads sit on it | |
+| **Insert flange** (each section's upstream end) | 8 thick. M3 × 5 inserts pressed in from the joint face, flush. Hole **Ø4.1** × 6 deep (Test 1, owner, 2026-12-31: at 4.0 and below the plastic pushed up) | the extra 1 mm of depth takes melted plastic; 2 mm of floor stays behind the hole |
+| **Screw flange** (each section's downstream end) | 6 thick. Clearance holes Ø3.4 (Test 2, 2026-12-31: 3.3 works for one screw; 3.4 kept for slack with 12 per joint, Proposed, agent). Its back face must be flat: the screw heads sit on it | |
 | Screws | **M3 × 12 stainless** (on hand: the assortment has M3 × 6, 8, 10, 12, 16, 20, 25 and 30; owner, 2026-11-26): 6 flange + about 2 squeezed tape leaves about 4 of thread in the insert (about 2.8 if the tape hardly squeezes), and the tip cannot reach the bottom of the 6 deep hole. Where a screen frame is clamped in the joint, add its thickness and take the next length up (16 or 20) | D-013 |
 | Seal | Foam weatherstrip tape, **1/4 in (6.4) wide** (owner, 2026-11-26), on the screw flange's face, **inside the bolt line**: from about 0.3 to 6.7 out from the inside edge (the clearance holes start at 7.3). If it touches a hole, the screw simply goes through it. It must never stick out into the duct | |
 
@@ -112,7 +112,7 @@ downstream, so behind D1's screw flange the wall narrows away from the bolt line
   - **Tongue on one seam face, groove on the other, at the same end of every piece.** The four pieces stay identical
     (one model, printed four times), every seam gets one tongue and one groove, and a piece put in the wrong way
     meets tongue against tongue and won't close.
-  - **Sizes (Proposed, agent, 2026-11-30; coupon C5):** tongue `tongue_w` 1.0 wide, standing `tongue_out` 1.5 out of
+  - **Sizes (Proposed, agent, 2026-11-30; tested by [Test 5](coupons.md#test-5-the-seam-strip-2026-12-31), printing 2026-12-31):** tongue `tongue_w` 1.0 wide, standing `tongue_out` 1.5 out of
     the face, from 1.0 to 2.0 out from the inside face. Groove `groove_w` 1.3 wide and `groove_depth` 1.8 deep, from
     0.85 to 2.15. That leaves 0.15 each side and 0.3 at the tip for the epoxy, and 0.85 of plastic beside the groove:
     two lines from a 0.4 mm nozzle, the joint's weak point. Both run the full length of the seam, through the flanges,
@@ -127,9 +127,10 @@ downstream, so behind D1's screw flange the wall narrows away from the bolt line
     every seam and the joint at 82, with mixing waste (estimate), so the two syringes are plenty.
     - **Five minutes is the limit, so first (Proposed, agent):** rehearse the halves step dry with a stopwatch: coat four
       faces, close, tape, check both diagonals. Under about 4 minutes is fine. Rehearse the joint at 82 the same way.
-      Then glue the two C5 slices with ClearWeld as the real test.
+      Then glue the two Test 5 strips with ClearWeld as the real test (the owner will
+      probably try them dry only, 2026-12-31, so do this before the first real chamber).
     - **If a rehearsal is too slow,** use a slow epoxy for that step, for example J-B Weld Original (sets in 4–6 h; a
-      thick paste, so check on C5 that the tongue still goes fully in). Devcon 2 Ton (working time 8–12 min, ITW data
+      thick paste, so check on the Test 5 strips that the tongue still goes fully in). Devcon 2 Ton (working time 8–12 min, ITW data
       sheet) was the first suggestion but was hard to find on Amazon (2026-11-30).
     - **Not:** foaming polyurethane glue (Gorilla Glue's original), super glue, or J-B Weld 50133 Plastic Bonder (a
       two-part urethane; the owner chose epoxy).
@@ -150,13 +151,14 @@ downstream, so behind D1's screw flange the wall narrows away from the bolt line
     6. Check the insert-flange face with a straightedge, then sand the inside seam flush (220 → 400 grit).
   - **Replaced (2026-11-26 plan, Proposed, superseded by D-033):** two Ø1.9–2.0 holes 6 deep in each flange of each
     seam face, at 130 and 136 from the centre line, holding 1.75 mm filament pins (four per seam), glued with 5-minute
-    epoxy. This stays the fallback if coupon C5 fails, with the pins glued into one face first so it is the male face.
+    epoxy. This stays the fallback if Test 5 fails, with the pins glued into one face first so it is the male face.
 - **The S-tap section:** each piece carries one tap about 20 from its seam, at the S station's position along the
   chamber. The boss and the drilling are as tested on coupon C4.
 
 ## Still open
 
-1. **Hole sizes:** from coupons C1 and C2; **the tongue-and-groove fit** from coupon C5.
+1. **The tongue-and-groove fit** from Test 5, and whether a 4.1 insert holds a firmly tightened screw. The hole sizes are
+   settled (2026-12-31), except the owner's word on keeping the bolt holes at 3.4.
 2. **The settling chamber's sections and the screen joints** (settling-chamber sheet, next), with the S ring's position:
    after the last screen (Barlow1999 notes) and at least about 70 before the contraction (Morel1975 notes). So the last
    screen sits at least about 100 before the contraction (Proposed).

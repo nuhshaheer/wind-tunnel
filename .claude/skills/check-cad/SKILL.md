@@ -46,10 +46,14 @@ Then, as needed:
 python scripts/check_mesh.py cut   FILE Z [Z ...] --rays 0,45   # full section; rays give inside/outside radii
 python scripts/check_mesh.py cut   FILE Z --list                 # every hole's centre
 python scripts/check_mesh.py match FILE_A Z_A FILE_B Z_B         # do the holes of two mating faces line up?
+python scripts/check_mesh.py corners PIECE WHOLE Z [Z ...]       # do four corner pieces close into the whole section?
 ```
 
 - Cut **between** planes, not on one (a cut on a face plane is taken just above it, and says so).
 - For `match`, cut each part inside the flange that meets the joint. The command exits 1 if any hole is unmatched.
+- `corners` (added 2026-12-31) turns copies of a corner piece by 90° and compares them with the whole section: only the
+  glue gap (0.84 mm² per seam) should be non-zero. For C3 use the port corner as PIECE and `--rest` for the plain one.
+  A difference where the owner changed something on purpose since the whole export (a hole's size) is expected; say so.
   `--mirror x|y` and `--rotate DEG` handle a part exported the other way round.
 - Curves (diffuser, contraction): compare `cut --rays 0,45` at the sheet's stations with the points file
   (`cad/sizing/profiles_mm.csv`, `contraction_wall_mm.csv`) or the sheet's check values; state the largest difference.
@@ -71,13 +75,18 @@ settled. Check, for every part:
 | Chamfer under the insert flange | a `CHANGING` stretch, outline `straight`, 12 long, outline 12 smaller each side; `curved` means a fillet |
 | No chamfer under screw flanges | the outline steps straight from the flange to the wall |
 | Curves | within about 0.1 of the points file |
-| Mating parts | `match` finds every hole with offset 0.000 |
+| Mating parts | `match` finds every hole with offset 0.000 (`--rotate 90` when two corner pieces were kept from different quarters) |
+| Corner pieces | `corners` against the whole section; in C3 the tongue is on the seam nearest the tap |
 | Bed fit | fits 256, or will once cut into the corner pieces the sheet plans |
 
 Reading the numbers:
 - Holes and round outlines are sized from the mesh vertices, which lie on the true circle, so the reading is the drawn
   diameter (Ø4.000, not the 3.98 an area-based reading gives).
 - On curved or lofted surfaces Fusion's triangles make sizes jitter by about ±0.05; use `cut --rays` for precise values.
+- On a corner piece, `layers` calls the straight chamfer `curved` (up to 3.5 off; seen 2026-12-31, cause not traced).
+  Confirm it with `cut` or `corners` at several heights inside the chamfer before calling it a fillet.
+- For a blind hole, find where it stops with cuts just either side of the sheet's depth. C3's tap sockets passed on
+  2026-11-27 as 1.5 short of the inside face when they were 3.0 short.
 - A part's parameters can change after the coupons (C1–C7); compare with the sheet's current values.
 
 ## Step 4: report to the owner

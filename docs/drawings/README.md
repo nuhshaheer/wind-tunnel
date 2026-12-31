@@ -62,6 +62,8 @@ Earlier: revision D 2026-11-17 with sheet 12 at revision E 2026-11-23; revision 
   - **Added 2026-11-30:** item 98 and the note about the 250 sections show the corner-piece seams with 1.75 mm filament
     pins. They are joined by a printed tongue and groove (tongue on one seam face, groove on the other) and a
     5-minute epoxy, J-B Weld ClearWeld ([D-033](../../DECISIONS.md), [flange sheet](../../cad/sizing/flanges.md)).
+  - **Added 2026-12-31:** from the test pieces, the insert holes are Ø4.1, the magnet pockets Ø8.2 and the tap sockets and
+    the mist port's hole Ø3.4 ([coupons](../../cad/sizing/coupons.md#results-of-test-1-to-test-4-owner-2026-12-31)).
   Redraw these in the next revision, once more parts are drawn.
 - Sessions: [2026-11-09 drawing package](../sessions/2026-11-09-drawing-package.md) (revision B);
   [2026-11-10 consistency audit](../sessions/2026-11-10-consistency-audit.md) (revision C);

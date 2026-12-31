@@ -9,10 +9,18 @@ Owner tasks are physical or account actions that an agent cannot do.
 ## P0: Now
 
 - [ ] **Owner: CAD from the sizing sheets, test coupons first** ([D-017](DECISIONS.md); sheets of 2026-11-26).
-  - **Print test pieces 1–4 now** (coupons C1–C4, drawn and checked 2026-12-29:
-    [cad/sizing/coupons.md](cad/sizing/coupons.md)) with the real print settings, write the settings down, and report
-    the sizes that work. C5 is drawn from the first finished corner piece. Test 1 (C1) needs an M3 heat-set insert tip (T18 tips bought by 2026-12-12; check that one
-    is an insert tip).
+  - **Try Test 5 (the seam strip, printing 2026-12-31).** Without glue: push the tongue straight into the groove. Pass: the
+    ends meet with no gap under light hand pressure, no rattle, flush, no cracked lips. Report tight, snug or loose
+    (tight: groove 1.4; loose: 1.2) ([coupons.md](cad/sizing/coupons.md#test-5-the-seam-strip-2026-12-31)).
+  - **Finish Tests 1 and 4** ([results so far](cad/sizing/coupons.md#results-of-test-1-to-test-4-owner-2026-12-31)):
+    - Test 1: tighten an M3 screw firmly in the 4.1 insert (Test 2 and foam tape on top, M3 × 12). It must not spin or pull up.
+      Asked three times on 2026-12-31, not answered. If it spins, the insert hole changes in every part.
+    - Test 4: say how the undersides of the bosses came out; drill the 3.4 tap from its dimple (0.8–1.0 bit), glue in a
+      20 mm stub, check it for leaks. Needed before C3's corners are printed.
+    - Say whether the bolt holes stay at 3.4 (agent's recommendation) or go to 3.3.
+  - **Then print two C2 corners** (`Settling Chamber 2 Corner.3mf`, standing on the thin flange, no supports) once Test 5
+    and the 4.1 insert pass. They also test the chamfer, the flanges and the full-size fit (the rest of coupon C5) and are
+    kept if good. The agent makes the plate.
   - Then the parts, in the order of [cad/sizing/README.md](cad/sizing/README.md): the contraction (inlet ring and
     one-piece part), the test section (front body, extension, top panel, image panel, floor inserts), the settling
     chamber, the diffuser, the balance (box, door, module, mount, shield), the supports. The fan's inlet ring is
@@ -37,14 +45,17 @@ Owner tasks are physical or account actions that an agent cannot do.
     - the contraction in two parts: the inlet ring (0–82) and the one-piece part (82–250, exit flange with 8 holes and
       2 pin holes), glued at 82 with 4 filament pins ([D-032](DECISIONS.md)).
 
-    Screen 12a's frame: drawn at Ø152 on 2026-11-26 but never exported, and the owner could not find it (2026-12-16), so
-    it is drawn new. Next:
-    - **first, screen 12a's frame** (steps given 2026-12-29; not exported yet): one flat ring, Ø142 inside, Ø178
-      outside, 2 thick, 6 × Ø3.4 evenly spaced on Ø166, printed twice (the screen is glued between the two). Export as
-      `Screen 1 Frame.3mf`; the agent then runs `match` against the ring (z = 37) and the diffuser (z = −5);
-    - the corner-piece cuts, with the tongue and groove in the seam faces ([D-033](DECISIONS.md); sizes and Fusion
-      steps in the [flange sheet](cad/sizing/flanges.md#the-corner-pieces-d-023)): C2 first (simplest), then C1, C3 (its
-      mist-port piece is its own model) and the contraction's inlet ring;
+    **Exported and checked 2026-12-31** ([log](docs/sessions/2026-12-31-test-pieces-and-chamber-corners.md)): screen 12a's
+    frame (`Frame 1.3mf`, print two); C1, C2 and C3 cut into corner pieces with the tongue and groove (C3 in two models);
+    every insert hole at Ø4.1.
+
+    Next:
+    - **first, the contraction's inlet ring (`Contraction Part 2`) cut into four corner pieces**, with the tongue and groove
+      in the seam faces ([D-033](DECISIONS.md); [flange sheet](cad/sizing/flanges.md#the-corner-pieces-d-023)). Its walls
+      are curved, so the tongue and groove follow the inside edge (project it, offset it). Offered to the owner
+      2026-12-31, steps not given yet. Check with `check_mesh.py corners` against the whole part;
+    - a small test for the Ø2.0 × 5 filament-pin holes (D-032), before the contraction is printed: coupon C5 no longer
+      covers it;
     - the diffuser cut at the middle of its curve: 87.5 from the curve's start, 95.5 from the round flange's face.
       Flanges go around the wall there with no straight length added; D2's insert flange gets the chamfer, D1's screw
       flange doesn't. Then D2 into four corner pieces;
@@ -79,7 +90,7 @@ Owner tasks are physical or account actions that an agent cannot do.
   90–105 Pa; the sensor's range ends at 125 Pa (about 14 m/s). Outcome: recorded in the fan row
   of [docs/experimental_setup.md](docs/experimental_setup.md#flow-generation-and-control). Verify: all 10 levels
   reported, or a return started before the deadline.
-- [ ] **Owner: confirm the T18 tips** (2026-11-26; [shopping list](docs/shopping_list.md), "Tools for the build").
+- [ ] **Owner: say which T18 tip was used for the inserts** (2026-12-31: it worked on all four holes of Test 1). (2026-11-26; [shopping list](docs/shopping_list.md), "Tools for the build").
   **Bought by 2026-12-12 (owner):** the AstroAI 6000-count multimeter, flush cutters, and T18 tips ("idk which specifc
   ones you wanted me to buy, so i jus picked some"). Still: send the agent the tips' names or a photo, so it can check
   that one is an **M3 heat-set insert tip** (a blunt cylinder for pressing inserts, not a pointed or chisel soldering
@@ -107,7 +118,7 @@ Owner tasks are physical or account actions that an agent cannot do.
 - [ ] **Owner: report what is on hand and send the part details the sizing needs** (new 2026-11-10; every ordered part
   arrived by 2026-11-17, see Done). Send the agent:
   - ~~the heat-set inserts' length and outside diameter~~ **answered 2026-11-26: Kadrick M3 × 5, Ø4.5 top, Ø3.9
-    bottom** (seller's table; one caliper check is still worthwhile); the hole is settled on coupon C1;
+    bottom** (seller's table; one caliper check is still worthwhile); the hole is settled: Ø4.1 (Test 1, 2026-12-31);
   - ~~which acrylic sheets were bought~~ **answered 2026-11-10: four 8 × 12 in sheets** (owner); each gives one window
     up to about 305 mm long;
   - ~~the SDP810 part number on the Mouser order~~ **answered 2026-11-10: Mouser 403-SDP810-125PA, maker's part
@@ -786,3 +797,15 @@ Owner tasks are physical or account actions that an agent cannot do.
   ring; the inside unchanged. `check_mesh.py match` against the ring: 6 of 6, largest offset 0.000. CAD geometry only.
 - [x] 2026-12-29: **Coupons C1–C4 drawn and checked** as `Test 1` to `Test 4`; each matches the sheet. Not printed
   ([coupons.md](cad/sizing/coupons.md), "As drawn (2026-12-29)").
+- [x] 2026-12-30: Owner committed and pushed the fan-joint session as `d8eae4c`; `/catchup` confirmed `UP_TO_DATE` on
+  2026-12-31 ([session log](docs/sessions/2026-12-31-test-pieces-and-chamber-corners.md)).
+- [x] 2026-12-31: **Test pieces 1–4 printed and tried** (owner; P1S, 0.2 layers, 4 walls, 15 % infill, PLA): insert hole
+  4.1, bolt hole 3.3 works (3.4 kept, Proposed), magnet pocket 8.2, tap socket 3.4. The sheets and every insert hole drawn
+  so far updated. Judged by hand; the open checks are in P0
+  ([results](cad/sizing/coupons.md#results-of-test-1-to-test-4-owner-2026-12-31)).
+- [x] 2026-12-31: **Screen 12a's frame drawn and checked** (`Frame 1.3mf`): `match` 6 of 6 with the fan ring and with the
+  diffuser, offset 0.000. CAD geometry only ([diffuser sheet](cad/sizing/diffuser.md)).
+- [x] 2026-12-31: **Settling chambers C1–C3 cut into corner pieces** with the tongue and groove, and checked with
+  `check_mesh.py corners`: four pieces close into each whole section, no overlap. C3's tap sockets corrected to 9 deep.
+  CAD geometry only ([settling-chamber sheet](cad/sizing/settling_chamber.md#corner-pieces-as-drawn-2026-12-31)).
+- [x] 2026-12-31: **`check_mesh.py corners` added** with two tests, from the session's scratch scripts; `/check-cad` updated.

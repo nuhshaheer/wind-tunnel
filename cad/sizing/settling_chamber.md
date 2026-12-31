@@ -44,6 +44,9 @@ stubs join through three barbed tees into one line: the High side of the SDP810 
 from C3's front face and 20 beside each seam, all the same way round. Each: a Ø8 boss 8 proud, a Ø3.3 socket for the
 1/8 in brass stub stopping 1.5 short of the inside face, and a Ø0.9 hole through that last 1.5 (drilled out after
 printing, as on coupon C4). The bosses clear the chamfer under the insert flange by 1.
+**Corrected 2026-12-31:** the export measures the socket 8 deep, stopping **3.0** short of the inside face, not 1.5. The
+2026-11-27 check read it wrong. **Changed in the corner pieces (2026-12-31):** socket **Ø3.4** (Test 4) and **9 deep**,
+leaving 2.0 like Test 4; the Ø0.9 hole goes through those 2.0. The whole `Settling Chamber 3.3mf` keeps the old sizes.
 
 ## Coarse grid (2026-11-22 proposal #8, at the end of the validation)
 
@@ -90,8 +93,8 @@ is needed. Recalibrate S − E with the grid in (Proposed).
   12d's frame then becomes its own model; 12b, 12c and 12e stay plain.
 - **C1 as drawn** (owner, exported 2026-11-26, checked by the agent): one body, 125 long, 250 inside, 3 wall, the 8 insert
   flange with 12 × Ø4.0 × 6 deep holes and the 45° chamfer under it (12 × 12), the 6 screw flange with 12 × Ø3.4
-  through, the four corner blocks at x = 17–25. Its insert holes line up with the diffuser's exit flange. Still to
-  do: cut it into four corner pieces with the tongue and groove in the seams (D-033).
+  through, the four corner blocks at x = 17–25. Its insert holes line up with the diffuser's exit flange. Cut into
+  corner pieces 2026-12-31 (below).
 - **The S-tap boss clears the chamfer by about 1 mm.** In section C3 the insert flange (8) and its chamfer (12) take the
   first 20 along the wall from the x = 175 joint face. A Ø8 boss centred at x = 200 (25 into the section) starts at 21.
   Check it in the CAD, or let the boss merge into the chamfer. **As drawn: 1 mm clear** (2026-11-27).
@@ -101,7 +104,31 @@ is needed. Recalibrate S − E with the grid in (Proposed).
 - **C3 as drawn** (owner, exported 2026-11-27, three rounds): one body, 280 × 280 × 100, flanges as C2, back holes
   Ø3.4 (first drawn Ø3.2), four S taps as above (first one only, with a Ø6 boss and a Ø4.15 socket) and the mist port
   as above (first a solid Ø6 stub; in the second round one tap boss was a separate body, joined with Combine). Its
-  insert holes line up with C2's (offset 0.000). Still to do for C1–C3: cut into corner pieces with the tongue and groove in the seams (D-033).
+  insert holes line up with C2's (offset 0.000). C1–C3 were cut into corner pieces on
+  2026-12-31 (below).
+
+## Corner pieces as drawn (2026-12-31)
+
+Cut by the owner from the whole sections, exported to `cad/main cad files/` and checked with `scripts/check_mesh.py`
+(`info`, `layers`, `cut`, `match`, `corners`). **CAD geometry only: nothing printed. These files, not the whole sections,
+are the ones to print**; the whole sections still have Ø4.0 insert holes.
+
+| File | Print | One closed body | Holes |
+|---|---|---|---|
+| `Settling Chamber 1 Corner.3mf` | 4 | 141.5 × 140 × 125, 158.66 cm³ | 3 × Ø4.1 × 6, 3 × Ø3.4 through |
+| `Settling Chamber 2 Corner.3mf` | 4 | 141.5 × 140 × 50, 101.54 cm³ | the same |
+| `Settling Chamber 3 Port Corner.3mf` | 1 | 141.5 × 140 × 100, 140.02 cm³ | the same; tap Ø3.4 × 9 deep; mist port Ø3.4 through |
+| `Settling Chamber 3  Corner.3mf` (two spaces in the name) | 3 | 141.5 × 140 × 100, 139.77 cm³ | the same; tap Ø3.4 × 9 deep; no port |
+
+- Tongue 1.0 wide, 1.0 to 2.0 from the inside face, 1.5 out; groove 1.3 wide, 0.85 to 2.15, 1.8 deep; both full height.
+- **Four pieces close into the whole section** at every height cut (`corners`): no overlap, no plastic outside, 0.84 mm²
+  of glue room in each seam. C3 differs from the whole one only at the taps and the port, as changed on purpose.
+- C1's corner blocks and the straight chamfers are unchanged. The bolt holes of neighbouring sections line up (0.000).
+- **In C3 the tongue is on the seam nearest the tap** in both models. The tap sits 20 to one side of the wall's middle, so
+  a piece with the tongue on the other end would not close. In C1 and C2 either end works, as long as all four are the
+  same piece; C2's is the mirror image of C1's, which doesn't matter.
+- The mist port's hole went from Ø3.3 to Ø3.4 because the same 1/8 in brass passes through it (Test 4).
+- Print after Test 5 passes, starting with two C2 corners, which also test the chamfer, flanges and full-size fit.
 
 ## Length
 

@@ -121,8 +121,13 @@ nothing printed):
 | Diffuser, whole (export 17:32) | One closed body, 189 overall, 606.7 cm³. Round flange Ø178, 8 thick, 6 × Ø4.0 × 6 deep on Ø166; one straight chamfer 14.96 down to the wall, no flat ring. The inside, wall (3.00) and square end are as on 2026-12-16 | Matches the sheet |
 | The two together | `match` of the ring's holes (z = 37) and the diffuser's (z = −5): 6 of 6, largest centre offset 0.000 | Line up |
 
-Still to draw: **screen 12a's frame** (one ring 2 thick, Ø142 inside, Ø178 outside, 6 × Ø3.4 on Ø166, printed twice).
-Then the cut at the middle of the curve, **x = 87.5 from where the curve starts (95.5 from the round flange's
+**2026-12-31 (CAD only):**
+- The round flange's six insert holes changed from Ø4.0 to **Ø4.1**, 6 deep (Test 1); nothing else changed (606.68 cm³).
+- **Screen 12a's frame drawn and checked**, `Frame 1.3mf`: one closed body, Ø142.0 inside, Ø178.0 outside, 2.0 thick,
+  6 × Ø3.4 on Ø166, 17.98 cm³. Its holes match the ring's (z = 37) and the diffuser's (z = −5), 6 of 6 each, offset 0.000.
+  Print two; the screen is glued between them.
+
+Still to draw: the cut at the middle of the curve, **x = 87.5 from where the curve starts (95.5 from the round flange's
 face)**. There the flanges go around the wall, with no straight length added, because the wall is at its steepest. D1
 gets the 6 mm screw flange (no chamfer: it stands on it), D2 the 8 mm insert flange (with the 45° chamfer under it). Then
 D2 is cut into four corner pieces.

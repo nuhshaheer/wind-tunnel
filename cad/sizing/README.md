@@ -14,7 +14,7 @@ Proposed, Tentative, Accepted or TBD. Exported models go in `cad/`, not here.
 | Test section (items 40–49) | [test_section.md](test_section.md) | | Layout, window and taps Accepted (D-024, 2026-11-26); details Proposed |
 | Floor inserts, shield, sealed box, balance module, image sting (items 53–75) | [balance.md](balance.md) | `profiles.py` → `shield_section_cm.csv` | Box (D-028) and image sting (D-029) Accepted; sizes Proposed |
 | Heights, feet, fan stand, probe stand, small parts | [supports.md](supports.md) | | Fan (D-025) and probe route (D-030) Accepted; the rest Proposed |
-| Test coupons | [coupons.md](coupons.md) | | C1–C4 drawn and checked 2026-12-29 (as Test 1–4), not printed; C5 from the first corner piece; C7 can be drawn; C6 later |
+| Test coupons | [coupons.md](coupons.md) | | C1–C4 (Test 1–4) printed and tried 2026-12-31: insert hole 4.1, magnet pocket 8.2, tap socket 3.4; C5 replaced by the small `Test 5`, printing; C7 can be drawn; C6 later |
 
 Every part of the tunnel now has a sheet (2026-11-26). Order to draw: coupons C1–C5 first, then the contraction, test
 section, settling chamber, diffuser, balance and supports. The fan ring is finished (2026-12-29).
@@ -36,21 +36,22 @@ sheets' starting values. The coupon named beside each one replaces it.
 | `ins_fl_t` | 8 | insert flange thickness (upstream end of every section) | Proposed |
 | `scr_fl_t` | 6 | screw flange thickness (downstream end) | Proposed |
 | `chamfer` | 12 | 45° chamfer under the insert flange (12 out, 12 down) | Proposed |
-| `ins_hole_d` | 4.0 | hole for the M3 × 5 heat-set inserts | coupon C1 |
-| `ins_hole_depth` | 6 | its depth | coupon C1 |
-| `clr_d` | 3.4 | M3 clearance hole | coupon C2 |
-| `pin_d` | 2.0 | holes for the 1.75 mm filament pins at the glued joint at 82 (J220, D-032) | coupon C5 |
-| `pin_depth` | 5 | their depth (J220). The corner-piece seams use the tongue and groove below instead of pins (D-033) | coupon C5 |
-| `tongue_w` | 1.0 | tongue in one seam face of each corner piece, full length (D-033) | coupon C5 |
-| `tongue_out` | 1.5 | how far it stands out of the face | coupon C5 |
-| `tongue_off` | 1.0 | from the inside face to the tongue (so it spans 1.0 to 2.0) | coupon C5 |
-| `groove_w` | 1.3 | groove in the other seam face (0.15 clearance each side) | coupon C5 |
-| `groove_depth` | 1.8 | its depth (0.3 at the tip for epoxy) | coupon C5 |
-| `groove_off` | 0.85 | from the inside face to the groove (so it spans 0.85 to 2.15) | coupon C5 |
-| `mag_d` | 8.3 | pocket for the 8 × 2 magnets | coupon C3 |
-| `mag_depth` | 2.2 | its depth | coupon C3 |
-| `tap_sock_d` | 3.3 | socket for the 1/8 in brass tap stub | coupon C4 |
-| `tap_boss_d` | 8 | pressure-tap boss | coupon C4 |
+| `ins_hole_d` | **4.1** | hole for the M3 × 5 heat-set inserts. Was 4.0 | settled by Test 1 (owner, 2026-12-31; PLA, [settings](coupons.md#results-of-test-1-to-test-4-owner-2026-12-31)); a tightened screw not reported yet |
+| `ins_hole_depth` | 6 | its depth | as on Test 1 |
+| `clr_d` | 3.4 | M3 clearance hole | Test 2: 3.3 already works (owner, 2026-12-31); 3.4 kept for slack (Proposed, agent) |
+| `pin_d` | 2.0 | holes for the 1.75 mm filament pins at the glued joint at 82 (J220, D-032) | its own small test, before the contraction is printed (Test 5 doesn't cover it) |
+| `pin_depth` | 5 | their depth (J220). The corner-piece seams use the tongue and groove below instead of pins (D-033) | the same test |
+| `tongue_w` | 1.0 | tongue in one seam face of each corner piece, full length (D-033) | Test 5 |
+| `tongue_out` | 1.5 | how far it stands out of the face | Test 5 |
+| `tongue_off` | 1.0 | from the inside face to the tongue (so it spans 1.0 to 2.0) | Test 5 |
+| `groove_w` | 1.3 | groove in the other seam face (0.15 clearance each side) | Test 5 |
+| `groove_depth` | 1.8 | its depth (0.3 at the tip for epoxy) | Test 5 |
+| `groove_off` | 0.85 | from the inside face to the groove (so it spans 0.85 to 2.15) | Test 5 |
+| `mag_d` | **8.2** | pocket for the 8 × 2 magnets. Was 8.3 | settled by Test 3 (owner, 2026-12-31) |
+| `mag_depth` | 2.2 | its depth | as on Test 3 |
+| `tap_sock_d` | **3.4** | socket for the 1/8 in brass tap stub. Was 3.3 | settled by Test 4 (owner, 2026-12-31) |
+| `tap_sock_depth` | 9 | from the boss's outer end, leaving 2.0 to the duct's inside | as on Test 4; the leak test is still to do |
+| `tap_boss_d` | 8 | pressure-tap boss | as on Test 4 |
 | `sc_in` | 250 | settling chamber inside, square | D-022 (Accepted) |
 | `ts_in` | 100 | test section inside at the contraction exit | D-008 (Accepted) |
 | `con_len` | 250 | contraction length | D-022 (Accepted) |
@@ -124,7 +125,11 @@ Every export in `cad/main cad files/` is checked against its sheet by measuring 
 python scripts/check_mesh.py info   "cad/main cad files/Settling Chamber 2.3mf"   # bodies, closed, size, bed fit
 python scripts/check_mesh.py layers "cad/main cad files/Settling Chamber 2.3mf"   # flanges, holes, chamfers, curves
 python scripts/check_mesh.py match  "cad/main cad files/Settling Chamber 1.3mf" -114 "cad/main cad files/Settling Chamber 2.3mf" 5
+python scripts/check_mesh.py corners "cad/main cad files/Settling Chamber 2 Corner.3mf" "cad/main cad files/Settling Chamber 2.3mf" -39 -24 -5 1
 ```
+
+`corners` (2026-12-31) closes a section from its four corner pieces and compares it with the whole one. Bambu Studio
+projects ready to slice are in `cad/print plates/`.
 
 It reproduces the 2026-11-26 checks of the first four exports (the honeycomb's 1,777 cells at 6.000 across the flats,
 6.400 apart; C1's flanges, holes and straight chamfer; the diffuser curve at x = 43.75, 87.5 and 131.25, to 0.001), and
